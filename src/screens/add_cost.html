@@ -1,0 +1,400 @@
+<main class="relative pt-16 bg-surface-canvas min-h-screen w-full px-space-xl py-space-lg"><div class="flex flex-col w-full gap-space-lg">
+<!-- Top Segment: Overview & Tab Switcher -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<!-- Tab Controls (Segmented Control Pill Style) -->
+<div class="inline-flex p-1 bg-surface-container rounded-[0.75rem] w-fit">
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-[0.75rem] bg-primary text-on-primary font-label-md text-label-md transition-all shadow-xs" id="tabMealCost" onclick="switchCostTab('meal')" type="button">
+<span class="material-symbols-outlined text-[18px]">shopping_cart</span>
+<span>Meal Cost (Bazaar)</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-[0.75rem] text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" id="tabOtherCost" onclick="switchCostTab('other')" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+<span>Other Cost (Utilities &amp; Individual)</span>
+</button>
+</div>
+<!-- Active Cycle Quick Context -->
+<div class="flex items-center gap-space-xs text-text-secondary font-tabular-data text-tabular-data">
+<span class="material-symbols-outlined text-[18px] text-primary">event_available</span>
+<span>Cycle: <strong class="text-text-primary font-semibold">1 Oct – 31 Oct 2024</strong></span>
+<span class="mx-space-xs">•</span>
+<span class="text-secondary font-medium">Meal Rate est. ৳58.40</span>
+</div>
+</div>
+<!-- Active Month Cost Overview Metrics Bar -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md bg-surface-card p-space-lg rounded-xl shadow-xs">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-surface-mint-subtle flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">local_grocery_store</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">Total Meal Cost (Bazaar)</span>
+<div class="flex items-baseline gap-space-xs mt-0.5">
+<span class="font-headline-md text-headline-md text-text-primary tracking-tight">৳24,800</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">48 bzs logged</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md bg-surface-canvas/60 p-space-sm rounded-lg md:bg-transparent md:p-0">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[24px]">corporate_fare</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">Total Shared Utilities</span>
+<div class="flex items-baseline gap-space-xs mt-0.5">
+<span class="font-headline-md text-headline-md text-text-primary tracking-tight">৳5,320</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Divided / 8 members</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md bg-surface-canvas/60 p-space-sm rounded-lg md:bg-transparent md:p-0">
+<div class="w-12 h-12 rounded-xl bg-error-container/40 flex items-center justify-center text-status-danger shrink-0">
+<span class="material-symbols-outlined text-[24px]">person_off</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">Individual Other Cost</span>
+<div class="flex items-baseline gap-space-xs mt-0.5">
+<span class="font-headline-md text-headline-md text-status-danger tracking-tight">৳1,450</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Direct debits</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Split Layout (Left: Form | Right: Ledger) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- LEFT COLUMN: Form (5 Cols on large) -->
+<div class="lg:col-span-5 bg-surface-card rounded-xl p-space-lg shadow-xs flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]" id="formHeaderIcon">add_shopping_cart</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary" id="formHeading">New Bazaar Entry</h2>
+</div>
+<span class="px-space-xs py-0.5 rounded-[0.125rem] text-[11px] font-label-sm font-semibold tracking-wide uppercase bg-surface-mint-subtle text-primary" id="formBadge">Meal Ledger</span>
+</div>
+<form class="flex flex-col gap-space-md" id="costEntryForm" onsubmit="event.preventDefault(); handleCostSubmit();">
+<!-- Cost Category Selection -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary font-medium flex items-center justify-between" for="costCategory">
+<span>Category / Type</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Tax compliant</span>
+</label>
+<div class="relative">
+<select class="w-full h-9 px-space-sm bg-surface-card text-text-primary font-body-md text-body-md rounded-lg appearance-none focus:outline-hidden focus:bg-surface-subtle transition-all cursor-pointer" id="costCategory">
+<!-- Dynamically populated or toggled via JS -->
+<option value="vegetables">Fresh Vegetables &amp; Greens</option>
+<option selected="" value="meat_fish">Fish, Meat &amp; Poultry</option>
+<option value="rice_spices">Rice, Lentils (Daal) &amp; Spices</option>
+<option value="cooking_oil">Cooking Oil, Salt &amp; Condiments</option>
+<option value="daily_grocery">Daily Breakfast / Dairy &amp; Bread</option>
+<option value="emergency_snack">Evening Mess Snacks</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-2 text-[20px] text-text-secondary">arrow_drop_down</span>
+</div>
+</div>
+<!-- 2-Column: Date & Amount -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary font-medium" for="expenseDate">Expense Date</label>
+<div class="relative">
+<input class="w-full h-9 px-space-sm bg-surface-card text-text-primary font-tabular-data text-tabular-data rounded-lg focus:outline-hidden focus:bg-surface-subtle transition-all" id="expenseDate" type="date" value="2024-10-24"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary font-medium" for="expenseAmount">Cost Amount (৳)</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 font-semibold text-text-secondary text-[14px]">৳</span>
+<input class="w-full h-9 pl-7 pr-space-sm bg-surface-card text-text-primary font-tabular-data text-tabular-data font-semibold rounded-lg focus:outline-hidden focus:bg-surface-subtle transition-all" id="expenseAmount" placeholder="0.00" required="" step="5" type="number"/>
+</div>
+</div>
+</div>
+<!-- Purchaser / Bazaar Performer -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary font-medium" for="expensePurchaser">Purchaser / Shopper</label>
+<div class="relative">
+<select class="w-full h-9 px-space-sm bg-surface-card text-text-primary font-body-md text-body-md rounded-lg appearance-none focus:outline-hidden focus:bg-surface-subtle transition-all cursor-pointer" id="expensePurchaser">
+<option selected="" value="101">Tanvir Hasan (You - Manager)</option>
+<option value="102">Mahfuzur Rahman (Room 2A)</option>
+<option value="103">Kamrul Islam (Room 3B)</option>
+<option value="104">Sadman Sakib (Room 1A)</option>
+<option value="105">Zubayer Ahmed (Room 4C)</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-2 text-[20px] text-text-secondary">arrow_drop_down</span>
+</div>
+</div>
+<!-- Conditional Specific Target for Other Cost (Hidden in Meal Mode) -->
+<div class="hidden flex-col gap-1" id="individualMemberTargetWrap">
+<label class="font-label-md text-label-md text-text-primary font-medium flex items-center justify-between" for="targetMember">
+<span>Bill Target / Liability</span>
+<span class="font-label-sm text-label-sm text-status-warning font-medium">Individual Cost</span>
+</label>
+<div class="relative">
+<select class="w-full h-9 px-space-sm bg-surface-card text-text-primary font-body-md text-body-md rounded-lg appearance-none focus:outline-hidden focus:bg-surface-subtle transition-all cursor-pointer" id="targetMember">
+<option value="shared_all">Whole Mess (Shared by all 8 Members)</option>
+<option value="102">Mahfuzur Rahman (AC Unit extra / Penalty)</option>
+<option value="103">Kamrul Islam (Room 3B - Extra key copy)</option>
+<option value="104">Sadman Sakib (Late Guest Meal charge)</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-2 text-[20px] text-text-secondary">arrow_drop_down</span>
+</div>
+</div>
+<!-- Payment Source (Paid From) -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary font-medium">Disbursed From</label>
+<div class="grid grid-cols-2 gap-space-sm">
+<label class="cursor-pointer flex items-center gap-space-xs p-space-sm rounded-lg bg-surface-canvas hover:bg-surface-subtle transition-colors">
+<input checked="" class="text-primary focus:ring-0" name="paidFrom" type="radio" value="mess_cash"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary font-medium">Mess Fund</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Cash in drawer (৳4,120)</span>
+</div>
+</label>
+<label class="cursor-pointer flex items-center gap-space-xs p-space-sm rounded-lg bg-surface-canvas hover:bg-surface-subtle transition-colors">
+<input class="text-primary focus:ring-0" name="paidFrom" type="radio" value="out_of_pocket"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary font-medium">Out-of-Pocket</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Shopper will be credited</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Itemized Breakdown -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary font-medium flex items-center justify-between" for="itemBreakdown">
+<span>Itemized Breakdown</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Comma or newline separated</span>
+</label>
+<textarea class="w-full p-space-sm bg-surface-card text-text-primary font-body-md text-body-md rounded-lg focus:outline-hidden focus:bg-surface-subtle transition-all resize-none" id="itemBreakdown" placeholder="e.g. Broiler chicken 4.5kg @ ৳210 = ৳945, Rui fish 2kg @ ৳340 = ৳680, Onions 2kg = ৳130" rows="3"></textarea>
+</div>
+<!-- Attachment / Voucher Upload Minimal Zone -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary font-medium">Voucher / Receipt Proof</label>
+<div class="flex items-center gap-space-md p-space-sm bg-surface-canvas rounded-lg">
+<div class="w-10 h-10 rounded-lg bg-surface-subtle flex items-center justify-center text-text-secondary shrink-0">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+<div class="flex-1 min-w-0">
+<input class="hidden" id="voucherFile" onchange="updateFileLabel(this)" type="file"/>
+<label class="cursor-pointer inline-flex items-center gap-1 font-label-md text-label-md text-primary font-medium hover:underline" for="voucherFile">
+<span id="fileNameLabel">Upload slip photo / snapshot</span>
+</label>
+<p class="font-label-sm text-label-sm text-text-secondary truncate">PNG, JPG, HEIC up to 5MB (Optional)</p>
+</div>
+</div>
+</div>
+<!-- Submit Button -->
+<div class="pt-space-xs">
+<button class="w-full h-10 px-space-md bg-primary hover:bg-primary-container text-on-primary rounded-lg font-label-md text-label-md font-semibold flex items-center justify-center gap-space-xs transition-colors shadow-xs" type="submit">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span id="submitButtonText">Record Meal Cost</span>
+</button>
+</div>
+</form>
+</div>
+<!-- RIGHT COLUMN: Expense Ledger & Verification Table (7 Cols on large) -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<!-- Table Header & Filters Toolbar -->
+<div class="bg-surface-card p-space-md rounded-xl shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-sm text-headline-sm text-text-primary">Recorded Expenses</span>
+<span class="px-space-xs py-0.5 rounded-[0.75rem] bg-surface-subtle text-text-secondary font-label-sm text-label-sm">Active Cycle</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<!-- Search / Filter Category -->
+<div class="relative">
+<select class="h-8 pl-space-sm pr-6 bg-surface-canvas text-text-primary font-label-sm text-label-sm rounded-lg appearance-none focus:outline-hidden cursor-pointer" id="tableCategoryFilter" onchange="filterTable()">
+<option value="all">All Records</option>
+<option value="meal">Meal Costs only</option>
+<option value="other">Other / Shared only</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-1.5 top-1.5 text-[16px] text-text-secondary">arrow_drop_down</span>
+</div>
+<!-- Quick Export or Refresh -->
+<button class="h-8 px-space-sm bg-surface-canvas hover:bg-surface-subtle text-text-secondary hover:text-text-primary rounded-lg font-label-sm text-label-sm flex items-center gap-1 transition-colors" title="Export Ledger to CSV" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span class="hidden sm:inline">Export</span>
+</button>
+</div>
+</div>
+<!-- Ledger Table Card -->
+<div class="bg-surface-card rounded-xl shadow-xs overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-canvas text-text-secondary font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-sm px-space-md">Date &amp; Details</th>
+<th class="py-space-sm px-space-sm">Shopper</th>
+<th class="py-space-sm px-space-sm">Type</th>
+<th class="py-space-sm px-space-md text-right">Amount (৳)</th>
+<th class="py-space-sm px-space-sm text-center">Status</th>
+<th class="py-space-sm px-space-md text-right">Action</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md divide-y-0" id="expenseLedgerBody">
+<!-- Row 1: Broiler Chicken & Beef -->
+<tr class="cost-row hover:bg-surface-canvas/80 transition-colors" data-type="meal">
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-tabular-data text-tabular-data font-semibold text-text-primary">24 Oct 2024</span>
+<span class="font-body-sm text-body-sm text-text-secondary line-clamp-1">Broiler chicken 6kg, Beef 2kg bone-in, Coriander</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="font-label-md text-label-md text-text-primary">Tanvir H.</span>
+<span class="block font-label-sm text-label-sm text-text-secondary">Mess Cash</span>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] text-[11px] font-label-sm font-semibold bg-surface-mint-subtle text-primary">Meat/Fish</span>
+</td>
+<td class="py-space-md px-space-md text-right font-tabular-data text-tabular-data font-bold text-text-primary">
+                  ৳2,940
+                </td>
+<td class="py-space-md px-space-sm text-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+</span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="p-1 hover:bg-surface-subtle text-text-secondary rounded-[0.125rem] transition-colors" title="View Voucher Receipt" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: High Speed Wifi Bill -->
+<tr class="cost-row hover:bg-surface-canvas/80 transition-colors" data-type="other">
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-tabular-data text-tabular-data font-semibold text-text-primary">22 Oct 2024</span>
+<span class="font-body-sm text-body-sm text-text-secondary line-clamp-1">Dot Internet 40Mbps Monthly Shared Subscription</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="font-label-md text-label-md text-text-primary">Mahfuzur</span>
+<span class="block font-label-sm text-label-sm text-status-warning">Out-of-pocket</span>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] text-[11px] font-label-sm font-semibold bg-surface-container text-on-surface-variant">Wifi Utility</span>
+</td>
+<td class="py-space-md px-space-md text-right font-tabular-data text-tabular-data font-bold text-text-primary">
+                  ৳1,200
+                </td>
+<td class="py-space-md px-space-sm text-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+</span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="p-1 hover:bg-surface-subtle text-text-secondary rounded-[0.125rem] transition-colors" title="View Voucher Receipt" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Fresh Bazaar (Vegetables & Eggs) -->
+<tr class="cost-row hover:bg-surface-canvas/80 transition-colors" data-type="meal">
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-tabular-data text-tabular-data font-semibold text-text-primary">21 Oct 2024</span>
+<span class="font-body-sm text-body-sm text-text-secondary line-clamp-1">Potatoes 10kg, Eggs 2 crates (60 pcs), Green chilies</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="font-label-md text-label-md text-text-primary">Kamrul I.</span>
+<span class="block font-label-sm text-label-sm text-text-secondary">Mess Cash</span>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] text-[11px] font-label-sm font-semibold bg-surface-mint-subtle text-primary">Vegetables</span>
+</td>
+<td class="py-space-md px-space-md text-right font-tabular-data text-tabular-data font-bold text-text-primary">
+                  ৳1,480
+                </td>
+<td class="py-space-md px-space-sm text-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+</span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="p-1 hover:bg-surface-subtle text-text-secondary rounded-[0.125rem] transition-colors" title="View Voucher Receipt" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Cook Salary Part 1 -->
+<tr class="cost-row hover:bg-surface-canvas/80 transition-colors" data-type="other">
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-tabular-data text-tabular-data font-semibold text-text-primary">15 Oct 2024</span>
+<span class="font-body-sm text-body-sm text-text-secondary line-clamp-1">Amina Khala (Cook advance payment)</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="font-label-md text-label-md text-text-primary">Tanvir H.</span>
+<span class="block font-label-sm text-label-sm text-text-secondary">Mess Cash</span>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] text-[11px] font-label-sm font-semibold bg-surface-container text-on-surface-variant">Cook Salary</span>
+</td>
+<td class="py-space-md px-space-md text-right font-tabular-data text-tabular-data font-bold text-text-primary">
+                  ৳2,500
+                </td>
+<td class="py-space-md px-space-sm text-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+</span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="p-1 hover:bg-surface-subtle text-text-secondary rounded-[0.125rem] transition-colors" title="View Voucher Receipt" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 5: LP Gas Cylinder -->
+<tr class="cost-row hover:bg-surface-canvas/80 transition-colors" data-type="other">
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-tabular-data text-tabular-data font-semibold text-text-primary">12 Oct 2024</span>
+<span class="font-body-sm text-body-sm text-text-secondary line-clamp-1">Bashundhara LP Gas 12kg Refill</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="font-label-md text-label-md text-text-primary">Sadman S.</span>
+<span class="block font-label-sm text-label-sm text-status-warning">Out-of-pocket</span>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] text-[11px] font-label-sm font-semibold bg-surface-container text-on-surface-variant">Gas Refill</span>
+</td>
+<td class="py-space-md px-space-md text-right font-tabular-data text-tabular-data font-bold text-text-primary">
+                  ৳1,450
+                </td>
+<td class="py-space-md px-space-sm text-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+</span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="p-1 hover:bg-surface-subtle text-text-secondary rounded-[0.125rem] transition-colors" title="View Voucher Receipt" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Ledger Footer Summary -->
+<div class="p-space-md bg-surface-canvas/60 flex items-center justify-between text-text-secondary font-tabular-data text-tabular-data">
+<span>Showing latest 5 of 62 transactions</span>
+<a class="font-label-md text-label-md text-primary font-medium hover:underline flex items-center gap-1" href="#">
+<span>View Complete Active Ledger</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Quick Helpful Guide Box -->
+<div class="bg-surface-mint-subtle/50 p-space-md rounded-xl flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">info</span>
+<div class="flex flex-col text-on-surface-variant font-body-sm text-body-sm">
+<span class="font-semibold text-text-primary">How Mess Rates are calculated:</span>
+<span>Meal costs are strictly aggregated and divided against members' total meals count. Other utility expenses (Wifi, Cook, Rent) are evenly distributed per person regardless of meal consumption.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>

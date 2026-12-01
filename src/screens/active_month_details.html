@@ -1,0 +1,771 @@
+<main class="relative pt-16 bg-surface-canvas min-h-screen w-full px-space-xl py-space-lg"><div class="flex flex-col w-full gap-space-lg">
+<!-- Top Command & Action Bar -->
+<section class="bg-surface-card rounded-xl p-space-lg shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-headline-md text-headline-md text-text-primary tracking-tight">October 2024 — Active Cycle Audit</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[0.75rem] bg-surface-mint-subtle text-primary font-label-sm text-label-sm font-semibold">
+<span class="w-2 h-2 rounded-[0.75rem] bg-primary animate-pulse"></span>
+          Day 18 of 31 • Cycle In-Progress
+        </span>
+</div>
+</div>
+<!-- Export Action Triggers -->
+<div class="flex items-center gap-space-sm flex-wrap w-full md:w-auto">
+<button class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-xs focus:outline-hidden" id="btn-open-pdf" onclick="document.getElementById('pdf-modal').classList.remove('hidden')" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Download Audit Report (PDF)</span>
+</button>
+</div>
+</section>
+<!-- Interactive View Switcher Tabs -->
+<div class="bg-surface-card rounded-xl p-1.5 shadow-xs overflow-x-auto">
+<div class="flex items-center gap-1 min-w-max text-text-secondary" id="tab-nav">
+<button class="tab-btn px-4 py-2 rounded-lg font-label-md text-label-md bg-surface-mint-subtle text-primary font-bold flex items-center gap-2 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">calculate</span>
+<span>Summary &amp; Balance Matrix</span>
+</button>
+<button class="tab-btn px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-surface-subtle text-text-secondary flex items-center gap-2 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">checklist_rtl</span>
+<span>Meal Log Sheet (Daily)</span>
+</button>
+<button class="tab-btn px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-surface-subtle text-text-secondary flex items-center gap-2 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>Deposit Log (৳38,500)</span>
+</button>
+<button class="tab-btn px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-surface-subtle text-text-secondary flex items-center gap-2 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">shopping_cart</span>
+<span>Meal Cost Bazaar (18 Entries)</span>
+</button>
+<button class="tab-btn px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-surface-subtle text-text-secondary flex items-center gap-2 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Shared &amp; Individual Other Costs</span>
+</button>
+</div>
+</div>
+<!-- KPI Key Indicators Matrix -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- Dynamic Rate Card -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-xs flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary font-semibold">Active Meal Rate</span>
+<span class="material-symbols-outlined text-primary text-[20px]">trending_up</span>
+</div>
+<div class="mt-2 flex flex-col">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-primary tracking-tight font-bold">৳46.85</span>
+<span class="font-body-sm text-body-sm text-text-secondary">/ meal</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary mt-1">Formula: Total Bazaar ÷ Invoiced Meals</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-primary"></div>
+</div>
+<!-- Total Bazaar Card -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-xs flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary font-semibold">Total Bazaar Cost</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">storefront</span>
+</div>
+<div class="mt-2 flex flex-col">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-text-primary tracking-tight font-bold">৳24,800</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">18 Days</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary mt-1">Daily Avg: ৳1,377.70</span>
+</div>
+<div class="w-full bg-surface-subtle h-1 rounded-[0.75rem] mt-2 overflow-hidden">
+<div class="bg-secondary h-full rounded-[0.75rem]" style="width: 58%;"></div>
+</div>
+</div>
+<!-- Shared Utilities Card -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-xs flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary font-semibold">Shared Utilities</span>
+<span class="material-symbols-outlined text-text-secondary text-[20px]">group_work</span>
+</div>
+<div class="mt-2 flex flex-col">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-text-primary tracking-tight font-bold">৳5,320</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary mt-1">Gas, Chef, Wifi, Cleaner (Fixed)</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary mt-2">Per Member: ৳443.33 (12 pax)</span>
+</div>
+<!-- Total Invoiced Meals Card -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-xs flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary font-semibold">Invoiced Meals</span>
+<span class="material-symbols-outlined text-text-secondary text-[20px]">soup_kitchen</span>
+</div>
+<div class="mt-2 flex flex-col">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-text-primary tracking-tight font-bold">642.5</span>
+<span class="font-body-sm text-body-sm text-text-secondary">served</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary mt-1">L: 284.5 • D: 358.0</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary mt-2">98.2% attendance ledger</span>
+</div>
+<!-- Mess Fund Reconciliation Card -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-xs flex flex-col justify-between bg-surface-mint-subtle">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Mess Vault Surplus</span>
+<span class="material-symbols-outlined text-primary text-[20px]">account_balance</span>
+</div>
+<div class="mt-2 flex flex-col">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-primary tracking-tight font-bold">+৳8,380</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold mt-1">Total Deposits: ৳38,500</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary mt-2">Spent to Date: ৳30,120</span>
+</div>
+</div>
+<!-- Primary Section: Audit & Reconciliation Ledger Matrix -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- Main Table Container (12 Cols on XL) -->
+<div class="xl:col-span-12 flex flex-col gap-space-sm bg-surface-card rounded-xl shadow-xs p-space-lg">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm pb-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary tracking-tight">Active Cycle Reconciliation Matrix</h2>
+</div>
+<div class="flex items-center gap-space-sm self-stretch sm:self-auto">
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined text-text-secondary text-[18px] absolute left-2.5 top-2.5">search</span>
+<input class="w-full pl-8 pr-3 py-1.5 text-body-sm bg-surface-canvas rounded-lg text-text-primary placeholder-text-secondary focus:outline-hidden focus:bg-surface-card shadow-inner" id="member-search" oninput="filterHisabTable()" placeholder="Search member or room..." type="text"/>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-subtle text-text-secondary font-label-md text-label-md hover:text-text-primary hover:bg-surface-variant flex items-center gap-1" title="Sort columns" type="button">
+<span class="material-symbols-outlined text-[16px]">swap_vert</span>
+<span>Sort</span>
+</button>
+</div>
+</div>
+<!-- High Density Table -->
+<div class="overflow-x-auto rounded-lg">
+<table class="w-full text-left border-collapse" id="audit-table">
+<thead>
+<tr class="bg-surface-canvas text-text-secondary font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-3 font-semibold">#</th>
+<th class="py-3 px-3 font-semibold">Member &amp; Room</th>
+<th class="py-3 px-3 font-semibold text-right">Invoiced Meals</th>
+<th class="py-3 px-3 font-semibold text-right">Meal Cost (৳)</th>
+<th class="py-3 px-3 font-semibold text-right">Indiv. Cost (৳)</th>
+<th class="py-3 px-3 font-semibold text-right">Shared (৳)</th>
+<th class="py-3 px-3 font-semibold text-right">Total Net Cost (৳)</th>
+<th class="py-3 px-3 font-semibold text-right">Deposit (৳)</th>
+<th class="py-3 px-3 font-semibold text-right">Balance Due / Refund</th>
+<th class="py-3 px-3 font-semibold text-center">Status</th>
+<th class="py-3 px-3 font-semibold text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 font-tabular-data text-tabular-data text-text-primary" id="table-body">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-canvas transition-colors">
+<td class="py-2.5 px-3 text-body-sm text-text-secondary">01</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-[0.75rem] bg-primary-fixed flex items-center justify-center text-primary font-bold text-label-sm">TH</div>
+<div class="flex flex-col">
+<span class="font-medium text-text-primary leading-tight">Tanvir Hasan</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Room 401-A • Manager</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-3 text-right font-medium">54.0</td>
+<td class="py-2.5 px-3 text-right">2,529.90</td>
+<td class="py-2.5 px-3 text-right text-text-secondary">0.00</td>
+<td class="py-2.5 px-3 text-right">443.33</td>
+<td class="py-2.5 px-3 text-right font-semibold">2,973.23</td>
+<td class="py-2.5 px-3 text-right text-primary font-medium">3,500.00</td>
+<td class="py-2.5 px-3 text-right font-semibold text-secondary">+৳526.77</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] bg-surface-mint-subtle text-secondary font-label-sm text-label-sm font-semibold">Refund Due</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-subtle" title="View Breakup" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-canvas transition-colors">
+<td class="py-2.5 px-3 text-body-sm text-text-secondary">02</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-[0.75rem] bg-surface-container-high flex items-center justify-center text-text-primary font-bold text-label-sm">RA</div>
+<div class="flex flex-col">
+<span class="font-medium text-text-primary leading-tight">Rafiq Ahmed</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Room 401-B</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-3 text-right font-medium">62.0</td>
+<td class="py-2.5 px-3 text-right">2,904.70</td>
+<td class="py-2.5 px-3 text-right text-text-secondary">150.00</td>
+<td class="py-2.5 px-3 text-right">443.33</td>
+<td class="py-2.5 px-3 text-right font-semibold">3,498.03</td>
+<td class="py-2.5 px-3 text-right text-primary font-medium">3,500.00</td>
+<td class="py-2.5 px-3 text-right font-semibold text-text-secondary">+৳1.97</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] bg-surface-subtle text-text-secondary font-label-sm text-label-sm font-medium">Settled</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-subtle" title="View Breakup" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-canvas transition-colors">
+<td class="py-2.5 px-3 text-body-sm text-text-secondary">03</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-[0.75rem] bg-surface-container-high flex items-center justify-center text-text-primary font-bold text-label-sm">SI</div>
+<div class="flex flex-col">
+<span class="font-medium text-text-primary leading-tight">Saiful Islam</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Room 402-A</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-3 text-right font-medium">58.5</td>
+<td class="py-2.5 px-3 text-right">2,740.73</td>
+<td class="py-2.5 px-3 text-right text-text-secondary">320.00</td>
+<td class="py-2.5 px-3 text-right">443.33</td>
+<td class="py-2.5 px-3 text-right font-semibold">3,504.06</td>
+<td class="py-2.5 px-3 text-right text-primary font-medium">3,000.00</td>
+<td class="py-2.5 px-3 text-right font-semibold text-status-danger">-৳504.06</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">Payable Due</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-subtle" title="View Breakup" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-canvas transition-colors">
+<td class="py-2.5 px-3 text-body-sm text-text-secondary">04</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-[0.75rem] bg-surface-container-high flex items-center justify-center text-text-primary font-bold text-label-sm">MC</div>
+<div class="flex flex-col">
+<span class="font-medium text-text-primary leading-tight">Mahmudul Chowdhury</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Room 402-B</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-3 text-right font-medium">45.0</td>
+<td class="py-2.5 px-3 text-right">2,108.25</td>
+<td class="py-2.5 px-3 text-right text-text-secondary">0.00</td>
+<td class="py-2.5 px-3 text-right">443.33</td>
+<td class="py-2.5 px-3 text-right font-semibold">2,551.58</td>
+<td class="py-2.5 px-3 text-right text-primary font-medium">3,000.00</td>
+<td class="py-2.5 px-3 text-right font-semibold text-secondary">+৳448.42</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] bg-surface-mint-subtle text-secondary font-label-sm text-label-sm font-semibold">Refund Due</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-subtle" title="View Breakup" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-canvas transition-colors">
+<td class="py-2.5 px-3 text-body-sm text-text-secondary">05</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-[0.75rem] bg-surface-container-high flex items-center justify-center text-text-primary font-bold text-label-sm">AH</div>
+<div class="flex flex-col">
+<span class="font-medium text-text-primary leading-tight">Anisul Haque</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Room 403-A</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-3 text-right font-medium">60.0</td>
+<td class="py-2.5 px-3 text-right">2,811.00</td>
+<td class="py-2.5 px-3 text-right text-text-secondary">80.00</td>
+<td class="py-2.5 px-3 text-right">443.33</td>
+<td class="py-2.5 px-3 text-right font-semibold">3,334.33</td>
+<td class="py-2.5 px-3 text-right text-primary font-medium">4,000.00</td>
+<td class="py-2.5 px-3 text-right font-semibold text-secondary">+৳665.67</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] bg-surface-mint-subtle text-secondary font-label-sm text-label-sm font-semibold">Refund Due</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-subtle" title="View Breakup" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-canvas transition-colors">
+<td class="py-2.5 px-3 text-body-sm text-text-secondary">06</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-[0.75rem] bg-surface-container-high flex items-center justify-center text-text-primary font-bold text-label-sm">JR</div>
+<div class="flex flex-col">
+<span class="font-medium text-text-primary leading-tight">Jubayer Rahman</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Room 403-B</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-3 text-right font-medium">51.0</td>
+<td class="py-2.5 px-3 text-right">2,389.35</td>
+<td class="py-2.5 px-3 text-right text-text-secondary">0.00</td>
+<td class="py-2.5 px-3 text-right">443.33</td>
+<td class="py-2.5 px-3 text-right font-semibold">2,832.68</td>
+<td class="py-2.5 px-3 text-right text-primary font-medium">2,500.00</td>
+<td class="py-2.5 px-3 text-right font-semibold text-status-danger">-৳332.68</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">Payable Due</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-subtle" title="View Breakup" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 7 -->
+<tr class="hover:bg-surface-canvas transition-colors">
+<td class="py-2.5 px-3 text-body-sm text-text-secondary">07</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-[0.75rem] bg-surface-container-high flex items-center justify-center text-text-primary font-bold text-label-sm">TM</div>
+<div class="flex flex-col">
+<span class="font-medium text-text-primary leading-tight">Tariqul Mir</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Room 404-A</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-3 text-right font-medium">48.0</td>
+<td class="py-2.5 px-3 text-right">2,248.80</td>
+<td class="py-2.5 px-3 text-right text-text-secondary">220.00</td>
+<td class="py-2.5 px-3 text-right">443.33</td>
+<td class="py-2.5 px-3 text-right font-semibold">2,912.13</td>
+<td class="py-2.5 px-3 text-right text-primary font-medium">3,500.00</td>
+<td class="py-2.5 px-3 text-right font-semibold text-secondary">+৳587.87</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] bg-surface-mint-subtle text-secondary font-label-sm text-label-sm font-semibold">Refund Due</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-subtle" title="View Breakup" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 8 -->
+<tr class="hover:bg-surface-canvas transition-colors">
+<td class="py-2.5 px-3 text-body-sm text-text-secondary">08</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-[0.75rem] bg-surface-container-high flex items-center justify-center text-text-primary font-bold text-label-sm">SB</div>
+<div class="flex flex-col">
+<span class="font-medium text-text-primary leading-tight">Samiul Bashar</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Room 404-B</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-3 text-right font-medium">56.0</td>
+<td class="py-2.5 px-3 text-right">2,623.60</td>
+<td class="py-2.5 px-3 text-right text-text-secondary">0.00</td>
+<td class="py-2.5 px-3 text-right">443.33</td>
+<td class="py-2.5 px-3 text-right font-semibold">3,066.93</td>
+<td class="py-2.5 px-3 text-right text-primary font-medium">3,000.00</td>
+<td class="py-2.5 px-3 text-right font-semibold text-status-danger">-৳66.93</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">Payable Due</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-subtle" title="View Breakup" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 9 -->
+<tr class="hover:bg-surface-canvas transition-colors">
+<td class="py-2.5 px-3 text-body-sm text-text-secondary">09</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-[0.75rem] bg-surface-container-high flex items-center justify-center text-text-primary font-bold text-label-sm">NH</div>
+<div class="flex flex-col">
+<span class="font-medium text-text-primary leading-tight">Nazmul Huda</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Room 405-A</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-3 text-right font-medium">52.5</td>
+<td class="py-2.5 px-3 text-right">2,459.63</td>
+<td class="py-2.5 px-3 text-right text-text-secondary">190.00</td>
+<td class="py-2.5 px-3 text-right">443.33</td>
+<td class="py-2.5 px-3 text-right font-semibold">3,092.96</td>
+<td class="py-2.5 px-3 text-right text-primary font-medium">3,500.00</td>
+<td class="py-2.5 px-3 text-right font-semibold text-secondary">+৳407.04</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] bg-surface-mint-subtle text-secondary font-label-sm text-label-sm font-semibold">Refund Due</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-subtle" title="View Breakup" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 10 -->
+<tr class="hover:bg-surface-canvas transition-colors">
+<td class="py-2.5 px-3 text-body-sm text-text-secondary">10</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-[0.75rem] bg-surface-container-high flex items-center justify-center text-text-primary font-bold text-label-sm">FK</div>
+<div class="flex flex-col">
+<span class="font-medium text-text-primary leading-tight">Fahim Kazi</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Room 405-B</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-3 text-right font-medium">55.0</td>
+<td class="py-2.5 px-3 text-right">2,576.75</td>
+<td class="py-2.5 px-3 text-right text-text-secondary">0.00</td>
+<td class="py-2.5 px-3 text-right">443.33</td>
+<td class="py-2.5 px-3 text-right font-semibold">3,020.08</td>
+<td class="py-2.5 px-3 text-right text-primary font-medium">3,000.00</td>
+<td class="py-2.5 px-3 text-right font-semibold text-status-danger">-৳20.08</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">Payable Due</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-subtle" title="View Breakup" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 11 -->
+<tr class="hover:bg-surface-canvas transition-colors">
+<td class="py-2.5 px-3 text-body-sm text-text-secondary">11</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-[0.75rem] bg-surface-container-high flex items-center justify-center text-text-primary font-bold text-label-sm">ER</div>
+<div class="flex flex-col">
+<span class="font-medium text-text-primary leading-tight">Enamur Reza</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Room 406-A</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-3 text-right font-medium">47.5</td>
+<td class="py-2.5 px-3 text-right">2,225.38</td>
+<td class="py-2.5 px-3 text-right text-text-secondary">0.00</td>
+<td class="py-2.5 px-3 text-right">443.33</td>
+<td class="py-2.5 px-3 text-right font-semibold">2,668.71</td>
+<td class="py-2.5 px-3 text-right text-primary font-medium">4,500.00</td>
+<td class="py-2.5 px-3 text-right font-semibold text-secondary">+৳1,831.29</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] bg-surface-mint-subtle text-secondary font-label-sm text-label-sm font-semibold">Refund Due</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-subtle" title="View Breakup" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 12 -->
+<tr class="hover:bg-surface-canvas transition-colors">
+<td class="py-2.5 px-3 text-body-sm text-text-secondary">12</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-[0.75rem] bg-surface-container-high flex items-center justify-center text-text-primary font-bold text-label-sm">KS</div>
+<div class="flex flex-col">
+<span class="font-medium text-text-primary leading-tight">Kamrul Sakib</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Room 406-B</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-3 text-right font-medium">53.0</td>
+<td class="py-2.5 px-3 text-right">2,483.05</td>
+<td class="py-2.5 px-3 text-right text-text-secondary">310.00</td>
+<td class="py-2.5 px-3 text-right">443.33</td>
+<td class="py-2.5 px-3 text-right font-semibold">3,236.38</td>
+<td class="py-2.5 px-3 text-right text-primary font-medium">4,500.00</td>
+<td class="py-2.5 px-3 text-right font-semibold text-secondary">+৳1,263.62</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] bg-surface-mint-subtle text-secondary font-label-sm text-label-sm font-semibold">Refund Due</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-subtle" title="View Breakup" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+</tbody>
+<!-- Audit Ledger Summary / Grand Totals Footer -->
+<tfoot>
+<tr class="bg-surface-canvas font-bold text-text-primary text-tabular-data">
+<td class="py-3 px-3" colspan="2">GRAND AUDIT TOTALS (12 Members)</td>
+<td class="py-3 px-3 text-right">642.5</td>
+<td class="py-3 px-3 text-right">৳24,800.00</td>
+<td class="py-3 px-3 text-right">৳1,270.00</td>
+<td class="py-3 px-3 text-right">৳5,320.00</td>
+<td class="py-3 px-3 text-right">৳31,390.00</td>
+<td class="py-3 px-3 text-right text-primary">৳38,500.00</td>
+<td class="py-3 px-3 text-right text-secondary">+৳7,110.00</td>
+<td class="py-3 px-3 text-center">
+<span class="inline-flex px-2 py-0.5 rounded-[0.75rem] bg-surface-mint-subtle text-primary font-label-sm text-label-sm">Balanced</span>
+</td>
+<td class="py-3 px-3"></td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+</div>
+<!-- Operational Health Breakdown Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Bazaar Disbursements Breakdown -->
+<div class="bg-surface-card rounded-xl p-space-lg shadow-xs flex flex-col justify-between">
+<div class="flex items-center justify-between pb-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Bazaar Breakdown</h3>
+<span class="material-symbols-outlined text-text-secondary text-[20px]">receipt_long</span>
+</div>
+<div class="flex flex-col gap-2.5 my-2">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-text-secondary">Poultry &amp; Fish Supply</span>
+<span class="font-semibold text-text-primary">৳12,450.00 (50.2%)</span>
+</div>
+<div class="w-full bg-surface-subtle h-1.5 rounded-[0.75rem] overflow-hidden">
+<div class="bg-primary h-full rounded-[0.75rem]" style="width: 50.2%;"></div>
+</div>
+<div class="flex items-center justify-between text-body-sm mt-1">
+<span class="text-text-secondary">Rice, Lentils &amp; Cooking Oil</span>
+<span class="font-semibold text-text-primary">৳7,800.00 (31.5%)</span>
+</div>
+<div class="w-full bg-surface-subtle h-1.5 rounded-[0.75rem] overflow-hidden">
+<div class="bg-secondary h-full rounded-[0.75rem]" style="width: 31.5%;"></div>
+</div>
+<div class="flex items-center justify-between text-body-sm mt-1">
+<span class="text-text-secondary">Fresh Vegetables &amp; Spices</span>
+<span class="font-semibold text-text-primary">৳4,550.00 (18.3%)</span>
+</div>
+<div class="w-full bg-surface-subtle h-1.5 rounded-[0.75rem] overflow-hidden">
+<div class="bg-status-warning h-full rounded-[0.75rem]" style="width: 18.3%;"></div>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-text-secondary pt-2">All 18 purchases recorded with physical cash slips verified by Auditor Rafiq Ahmed.</p>
+</div>
+<!-- Utilities Equal Split Breakdown -->
+<div class="bg-surface-card rounded-xl p-space-lg shadow-xs flex flex-col justify-between">
+<div class="flex items-center justify-between pb-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Shared Utilities (Fixed)</h3>
+<span class="material-symbols-outlined text-text-secondary text-[20px]">bolt</span>
+</div>
+<div class="flex flex-col gap-2 text-body-sm text-text-secondary my-1">
+<div class="flex items-center justify-between py-1 bg-surface-canvas px-2.5 rounded-[0.125rem]">
+<span>Cook Salary (Master Chef)</span>
+<span class="font-semibold text-text-primary">৳3,500.00</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-canvas px-2.5 rounded-[0.125rem]">
+<span>LP Gas Cylinder Refill</span>
+<span class="font-semibold text-text-primary">৳1,150.00</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-canvas px-2.5 rounded-[0.125rem]">
+<span>High-speed Mesh WiFi</span>
+<span class="font-semibold text-text-primary">৳450.00</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-canvas px-2.5 rounded-[0.125rem]">
+<span>Dishwashing &amp; Dustbin Trash Bag</span>
+<span class="font-semibold text-text-primary">৳220.00</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-label-sm text-label-sm text-text-secondary">Total Shared: ৳5,320</span>
+<span class="font-label-md text-label-md font-bold text-primary">৳443.33 / person</span>
+</div>
+</div>
+<!-- Cycle Completion Projection -->
+<div class="bg-surface-card rounded-xl p-space-lg shadow-xs flex flex-col justify-between">
+<div class="flex items-center justify-between pb-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Projection &amp; Burn-Rate</h3>
+<span class="material-symbols-outlined text-text-secondary text-[20px]">timelapse</span>
+</div>
+<div class="flex flex-col gap-2 my-2">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-secondary">Days Elapsed</span>
+<span class="font-label-md text-label-md font-bold text-text-primary">18 / 31 (58%)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-secondary">Projected Final Rate</span>
+<span class="font-label-md text-label-md font-bold text-secondary">~৳47.50 / meal</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-secondary">Projected Month End Surplus</span>
+<span class="font-label-md text-label-md font-bold text-primary">৳1,450.00</span>
+</div>
+<div class="p-2 rounded-[0.125rem] bg-surface-mint-subtle text-primary font-body-sm text-body-sm mt-1">
+          Vault is sound. No mid-month auxiliary collection call required.
+        </div>
+</div>
+<div class="flex items-center gap-2 pt-2">
+<span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Audited by Tanvir Hasan (Manager)</span>
+</div>
+</div>
+</div>
+<!-- Download PDF Audit Modal & Interactive Print Preview Overlay -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/40 p-space-md hidden backdrop-blur-[2px]" id="pdf-modal">
+<div class="bg-surface-card rounded-xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+<!-- Modal Header -->
+<div class="px-space-lg py-space-md bg-surface-canvas flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">verified_user</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">Official Hostel Ledger &amp; Audit Preview</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-xs" onclick="triggerPdfDownload()" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Save as PDF</span>
+</button>
+<button class="p-1 rounded-lg hover:bg-surface-subtle text-text-secondary hover:text-text-primary" onclick="document.getElementById('pdf-modal').classList.add('hidden')" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+<!-- Printable Document Canvas -->
+<div class="overflow-y-auto p-space-xl flex-1 bg-surface-canvas" id="printable-area">
+<div class="bg-surface-card p-8 rounded-lg shadow-xs max-w-3xl mx-auto flex flex-col gap-6">
+<!-- Emblem & Institutional Header -->
+<div class="flex items-center justify-between pb-4 border-b border-surface-subtle">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-primary flex items-center justify-center text-on-primary font-bold text-headline-sm">
+                GH
+              </div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-text-primary tracking-tight">Greenwood Hall Student Union</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Resident Mess &amp; Kitchen Management Committee • Unit 4B</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md font-bold uppercase tracking-wider text-primary">AUDIT REPORT</span>
+<span class="block font-tabular-data text-body-sm text-text-secondary">Ref: GH-4B-2024-10</span>
+<span class="block font-tabular-data text-body-sm text-text-secondary">Cycle: Oct 01 - Oct 18, 2024</span>
+</div>
+</div>
+<!-- Document Financial Digest Summary -->
+<div class="grid grid-cols-4 gap-4 p-4 rounded-lg bg-surface-canvas text-center">
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Active Rate</span>
+<p class="font-headline-sm text-headline-sm text-primary font-bold">৳46.85</p>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Meals Count</span>
+<p class="font-headline-sm text-headline-sm text-text-primary font-bold">642.5</p>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Total Bazaar</span>
+<p class="font-headline-sm text-headline-sm text-text-primary font-bold">৳24,800</p>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Mess Fund Surplus</span>
+<p class="font-headline-sm text-headline-sm text-secondary font-bold">+৳8,380</p>
+</div>
+</div>
+<!-- Mini Condensed Ledger for Audit Review -->
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary font-bold mb-2">Member Breakdown Summary</span>
+<div class="overflow-hidden rounded-lg">
+<table class="w-full text-left text-body-sm border-collapse">
+<thead class="bg-surface-canvas text-text-secondary font-label-sm uppercase">
+<tr>
+<th class="py-2 px-2.5">Member</th>
+<th class="py-2 px-2.5 text-right">Meals</th>
+<th class="py-2 px-2.5 text-right">Net Cost (৳)</th>
+<th class="py-2 px-2.5 text-right">Paid (৳)</th>
+<th class="py-2 px-2.5 text-right">Reconciled Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-subtle font-tabular-data">
+<tr>
+<td class="py-1.5 px-2.5 font-medium">Tanvir Hasan (401-A)</td>
+<td class="py-1.5 px-2.5 text-right">54.0</td>
+<td class="py-1.5 px-2.5 text-right">2,973.23</td>
+<td class="py-1.5 px-2.5 text-right">3,500.00</td>
+<td class="py-1.5 px-2.5 text-right text-secondary font-semibold">+৳526.77 (Refund)</td>
+</tr>
+<tr>
+<td class="py-1.5 px-2.5 font-medium">Rafiq Ahmed (401-B)</td>
+<td class="py-1.5 px-2.5 text-right">62.0</td>
+<td class="py-1.5 px-2.5 text-right">3,498.03</td>
+<td class="py-1.5 px-2.5 text-right">3,500.00</td>
+<td class="py-1.5 px-2.5 text-right text-text-secondary font-semibold">Settled</td>
+</tr>
+<tr>
+<td class="py-1.5 px-2.5 font-medium">Saiful Islam (402-A)</td>
+<td class="py-1.5 px-2.5 text-right">58.5</td>
+<td class="py-1.5 px-2.5 text-right">3,504.06</td>
+<td class="py-1.5 px-2.5 text-right">3,000.00</td>
+<td class="py-1.5 px-2.5 text-right text-status-danger font-semibold">-৳504.06 (Payable)</td>
+</tr>
+<tr>
+<td class="py-1.5 px-2.5 font-medium">Mahmudul Chowdhury (402-B)</td>
+<td class="py-1.5 px-2.5 text-right">45.0</td>
+<td class="py-1.5 px-2.5 text-right">2,551.58</td>
+<td class="py-1.5 px-2.5 text-right">3,000.00</td>
+<td class="py-1.5 px-2.5 text-right text-secondary font-semibold">+৳448.42 (Refund)</td>
+</tr>
+<tr>
+<td class="py-1.5 px-2.5 font-medium">Anisul Haque (403-A)</td>
+<td class="py-1.5 px-2.5 text-right">60.0</td>
+<td class="py-1.5 px-2.5 text-right">3,334.33</td>
+<td class="py-1.5 px-2.5 text-right">4,000.00</td>
+<td class="py-1.5 px-2.5 text-right text-secondary font-semibold">+৳665.67 (Refund)</td>
+</tr>
+<tr>
+<td class="py-1.5 px-2.5 font-medium">Jubayer Rahman (403-B)</td>
+<td class="py-1.5 px-2.5 text-right">51.0</td>
+<td class="py-1.5 px-2.5 text-right">2,832.68</td>
+<td class="py-1.5 px-2.5 text-right">2,500.00</td>
+<td class="py-1.5 px-2.5 text-right text-status-danger font-semibold">-৳332.68 (Payable)</td>
+</tr>
+<tr>
+<td class="py-1.5 px-2.5 font-medium">Enamur Reza (406-A)</td>
+<td class="py-1.5 px-2.5 text-right">47.5</td>
+<td class="py-1.5 px-2.5 text-right">2,668.71</td>
+<td class="py-1.5 px-2.5 text-right">4,500.00</td>
+<td class="py-1.5 px-2.5 text-right text-secondary font-semibold">+৳1,831.29 (Refund)</td>
+</tr>
+<tr>
+<td class="py-1.5 px-2.5 font-medium">Kamrul Sakib (406-B)</td>
+<td class="py-1.5 px-2.5 text-right">53.0</td>
+<td class="py-1.5 px-2.5 text-right">3,236.38</td>
+<td class="py-1.5 px-2.5 text-right">4,500.00</td>
+<td class="py-1.5 px-2.5 text-right text-secondary font-semibold">+৳1,263.62 (Refund)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<span class="text-body-sm text-text-secondary mt-1 italic text-center">* Displaying prominent audited accounts. Full roster verified in main registry.</span>
+</div>
+<!-- Formal Authentication Sign-off Lines -->
+<div class="grid grid-cols-2 gap-12 pt-12 mt-6">
+<div class="flex flex-col items-center text-center">
+<div class="w-48 h-0.5 bg-text-primary mb-2"></div>
+<span class="font-label-md text-label-md font-bold text-text-primary">Tanvir Hasan</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Elected Mess Manager • Flat 4B</span>
+<span class="font-label-sm text-label-sm text-text-secondary mt-0.5">Signed: 18-Oct-2024</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-48 h-0.5 bg-text-primary mb-2"></div>
+<span class="font-label-md text-label-md font-bold text-text-primary">Prof. Dr. M. R. Karim</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Hall Tutor &amp; Provost Delegate</span>
+<span class="font-label-sm text-label-sm text-text-secondary mt-0.5">Greenwood Hall Administration</span>
+</div>
+</div>
+<!-- Footer Stamp -->
+<div class="pt-4 text-center">
+<span class="font-label-sm text-label-sm text-text-secondary">
+              Generated securely via MessManager Web Ledger System. Audit hash: SHA256-4B-OCT24-89FD3A
+            </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>

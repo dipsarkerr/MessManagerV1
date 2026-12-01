@@ -1,0 +1,706 @@
+<main class="relative pt-16 bg-surface-canvas min-h-screen w-full px-space-xl py-space-lg"><div class="flex flex-col w-full pb-space-xl">
+<!-- Top Operational Banner & Metrics Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md mb-space-lg">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-md flex-wrap">
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Mess Members</h1>
+<div class="inline-flex items-center gap-1.5 px-space-md py-space-xs rounded-[0.75rem] bg-surface-mint-subtle text-primary font-label-md text-label-md font-semibold shadow-xs">
+<span class="w-2 h-2 rounded-[0.75rem] bg-primary animate-pulse"></span>
+          12 Active Residents <span class="text-text-secondary font-normal">(Capacity: 14)</span>
+</div>
+<div class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-[0.75rem] bg-surface-subtle text-text-secondary font-label-sm text-label-sm font-tabular-data">
+          Occupancy: 85.7%
+        </div>
+</div>
+</div>
+<!-- Tab Switching Pills -->
+<div class="flex items-center bg-surface-subtle p-1 rounded-xl shadow-inner self-start lg:self-auto">
+<button class="flex items-center gap-2 px-space-md py-space-xs rounded-lg bg-surface-card text-text-primary font-label-md text-label-md font-semibold shadow-xs transition-all" id="tab-btn-directory" onclick="switchTab('directory')">
+<span class="material-symbols-outlined text-[18px] text-primary">groups</span>
+<span>Directory (12)</span>
+</button>
+<button class="flex items-center gap-2 px-space-md py-space-xs rounded-lg text-text-secondary hover:text-text-primary font-label-md text-label-md font-medium transition-all" id="tab-btn-add" onclick="switchTab('add')">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>Add New Member</span>
+</button>
+</div>
+</div>
+<!-- TAB 1: ACTIVE MEMBERS DIRECTORY -->
+<div class="flex flex-col gap-space-lg" id="view-directory">
+<!-- Filter Strip / Toolbar -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-xs flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-space-md">
+<!-- Search Input -->
+<div class="relative flex-1 min-w-[280px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-[18px]">search</span>
+<input class="w-full h-9 pl-9 pr-space-md bg-surface-canvas rounded-lg text-text-primary font-body-md text-body-md placeholder:text-text-secondary/70 focus:bg-surface-card focus:outline-hidden focus:ring-1 focus:ring-primary transition-all" id="member-search" onkeyup="filterMembers()" placeholder="Filter by name, mobile (+880...), or room (e.g. 401-A)..." type="text"/>
+</div>
+<!-- Quick Segment Filters -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<div class="flex items-center bg-surface-canvas rounded-lg p-0.5">
+<button class="status-btn px-space-sm py-1 rounded-[0.125rem] text-label-sm font-label-sm text-text-primary bg-surface-card shadow-xs font-semibold transition-colors" data-status="all" onclick="setFilterStatus('all')">All (12)</button>
+<button class="status-btn px-space-sm py-1 rounded-[0.125rem] text-label-sm font-label-sm text-text-secondary hover:text-text-primary transition-colors" data-status="active" onclick="setFilterStatus('active')">Active (10)</button>
+<button class="status-btn px-space-sm py-1 rounded-[0.125rem] text-label-sm font-label-sm text-text-secondary hover:text-text-primary transition-colors" data-status="leave" onclick="setFilterStatus('leave')">On Leave (2)</button>
+</div>
+<select class="h-9 px-space-sm bg-surface-canvas rounded-lg text-text-primary font-label-md text-label-md focus:outline-hidden focus:ring-1 focus:ring-primary" id="room-filter" onchange="filterMembers()">
+<option value="">All Rooms</option>
+<option value="401">Room 401 (4)</option>
+<option value="402">Room 402 (4)</option>
+<option value="403">Room 403 (4)</option>
+</select>
+<button class="flex items-center gap-1.5 h-9 px-space-md bg-primary text-on-primary rounded-lg font-label-md text-label-md font-semibold hover:bg-primary-container transition-colors shadow-xs ml-auto xl:ml-0" onclick="switchTab('add')">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add Member</span>
+</button>
+</div>
+</div>
+<!-- Summary Statistics Bar -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md">
+<div class="bg-surface-card p-space-md rounded-xl shadow-xs flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Active Members</span>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-headline-md text-headline-md font-bold text-text-primary">12 / 14</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">2 Vacancies</span>
+</div>
+</div>
+<div class="bg-surface-card p-space-md rounded-xl shadow-xs flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Total Meals </span>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-headline-md text-headline-md font-bold text-text-primary font-tabular-data">486</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Avg 40.5/person</span>
+</div>
+</div>
+<div class="bg-surface-card p-space-md rounded-xl shadow-xs flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Mess Balance</span>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-headline-md text-headline-md font-bold text-secondary font-tabular-data">+৳4,120.50</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">7 Surplus</span>
+</div>
+</div>
+<div class="bg-surface-card p-space-md rounded-xl shadow-xs flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Mess Due</span>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-headline-md text-headline-md font-bold text-status-danger font-tabular-data">-৳1,894.20</span>
+<span class="font-label-sm text-label-sm text-status-danger font-medium">5 Deficits</span>
+</div>
+</div>
+</div>
+<!-- Ledger Table Container -->
+<div class="bg-surface-card rounded-xl shadow-xs overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-canvas text-text-secondary font-label-sm text-label-sm uppercase tracking-wider select-none">
+<th class="py-3 px-space-md font-semibold">Member</th>
+<th class="py-3 px-space-md font-semibold">Room &amp; Bed</th>
+<th class="py-3 px-space-md font-semibold">Contact / Mobile</th>
+<th class="py-3 px-space-md font-semibold">Joined Date</th>
+<th class="py-3 px-space-md font-semibold text-right">Oct Meals</th>
+<th class="py-3 px-space-md font-semibold text-right">Balance Ledger</th>
+<th class="py-3 px-space-md font-semibold text-center">Status</th>
+<th class="py-3 px-space-md font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle font-body-md text-body-md text-text-primary" id="member-table-body">
+<!-- Member 1: Tanvir Hasan (Manager) -->
+<tr class="member-row hover:bg-surface-canvas/60 transition-colors group" data-name="Tanvir Hasan" data-phone="01711904581" data-room="401" data-status="active">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-[0.75rem] bg-primary-container text-on-primary-container font-label-md font-bold flex items-center justify-center shrink-0">TH</div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-text-primary leading-tight truncate">Tanvir Hasan</span>
+<span class="inline-flex items-center text-[10px] uppercase font-bold text-primary tracking-wide">Manager</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">Room 401-A</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">+880 1711-904581</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">01 Jan 2023</td>
+<td class="py-3 px-space-md font-tabular-data text-right font-semibold">44.0</td>
+<td class="py-3 px-space-md text-right font-tabular-data">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[0.75rem] text-label-sm font-semibold bg-surface-emerald-subtle text-secondary">+৳557.87 Refund</span>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-block w-2 h-2 rounded-[0.75rem] bg-secondary" title="Active"></span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-subtle transition-colors" onclick="viewMemberLedger('Tanvir Hasan', '+৳557.87', 44)" title="View Personal Ledger">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" onclick="editMemberModal('Tanvir Hasan', '401-A')" title="Edit Details">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-status-danger hover:bg-error-container/20 transition-colors" onclick="confirmDeactivate('Tanvir Hasan')" title="Deactivate">
+<span class="material-symbols-outlined text-[18px]">person_off</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Member 2: Rafiqul Islam (Auditor) -->
+<tr class="member-row hover:bg-surface-canvas/60 transition-colors group" data-name="Rafiqul Islam" data-phone="01819234812" data-room="401" data-status="active">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-[0.75rem] bg-secondary-fixed text-on-secondary-fixed font-label-md font-bold flex items-center justify-center shrink-0">RI</div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-text-primary leading-tight truncate">Rafiqul Islam</span>
+<span class="inline-flex items-center text-[10px] uppercase font-bold text-secondary tracking-wide">Auditor</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">Room 401-B</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">+880 1819-234812</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">15 Feb 2023</td>
+<td class="py-3 px-space-md font-tabular-data text-right font-semibold">41.5</td>
+<td class="py-3 px-space-md text-right font-tabular-data">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[0.75rem] text-label-sm font-semibold bg-surface-emerald-subtle text-secondary">+৳812.40 Refund</span>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-block w-2 h-2 rounded-[0.75rem] bg-secondary" title="Active"></span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-subtle transition-colors" onclick="viewMemberLedger('Rafiqul Islam', '+৳812.40', 41.5)"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" onclick="editMemberModal('Rafiqul Islam', '401-B')"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-status-danger hover:bg-error-container/20 transition-colors" onclick="confirmDeactivate('Rafiqul Islam')"><span class="material-symbols-outlined text-[18px]">person_off</span></button>
+</div>
+</td>
+</tr>
+<!-- Member 3: Mahir Faisal -->
+<tr class="member-row hover:bg-surface-canvas/60 transition-colors group" data-name="Mahir Faisal" data-phone="01923485761" data-room="401" data-status="active">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-[0.75rem] bg-surface-subtle text-text-primary font-label-md font-bold flex items-center justify-center shrink-0">MF</div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-text-primary leading-tight truncate">Mahir Faisal</span>
+<span class="text-[10px] text-text-secondary uppercase">Resident</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">Room 401-C</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">+880 1923-485761</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">01 Jun 2023</td>
+<td class="py-3 px-space-md font-tabular-data text-right font-semibold">46.0</td>
+<td class="py-3 px-space-md text-right font-tabular-data">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[0.75rem] text-label-sm font-semibold bg-error-container/30 text-status-danger">-৳301.18 Due</span>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-block w-2 h-2 rounded-[0.75rem] bg-secondary" title="Active"></span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-subtle transition-colors" onclick="viewMemberLedger('Mahir Faisal', '-৳301.18', 46)"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" onclick="editMemberModal('Mahir Faisal', '401-C')"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-status-danger hover:bg-error-container/20 transition-colors" onclick="confirmDeactivate('Mahir Faisal')"><span class="material-symbols-outlined text-[18px]">person_off</span></button>
+</div>
+</td>
+</tr>
+<!-- Member 4: Shahriar Ahmed -->
+<tr class="member-row hover:bg-surface-canvas/60 transition-colors group" data-name="Shahriar Ahmed" data-phone="01799882211" data-room="401" data-status="active">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-[0.75rem] bg-surface-subtle text-text-primary font-label-md font-bold flex items-center justify-center shrink-0">SA</div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-text-primary leading-tight truncate">Shahriar Ahmed</span>
+<span class="text-[10px] text-text-secondary uppercase">Resident</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">Room 401-D</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">+880 1799-882211</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">10 Aug 2023</td>
+<td class="py-3 px-space-md font-tabular-data text-right font-semibold">39.0</td>
+<td class="py-3 px-space-md text-right font-tabular-data">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[0.75rem] text-label-sm font-semibold bg-surface-emerald-subtle text-secondary">+৳142.30 Refund</span>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-block w-2 h-2 rounded-[0.75rem] bg-secondary" title="Active"></span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-subtle transition-colors" onclick="viewMemberLedger('Shahriar Ahmed', '+৳142.30', 39)"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" onclick="editMemberModal('Shahriar Ahmed', '401-D')"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-status-danger hover:bg-error-container/20 transition-colors" onclick="confirmDeactivate('Shahriar Ahmed')"><span class="material-symbols-outlined text-[18px]">person_off</span></button>
+</div>
+</td>
+</tr>
+<!-- Member 5: Abrar Hossain -->
+<tr class="member-row hover:bg-surface-canvas/60 transition-colors group" data-name="Abrar Hossain" data-phone="01612445566" data-room="402" data-status="active">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-[0.75rem] bg-surface-subtle text-text-primary font-label-md font-bold flex items-center justify-center shrink-0">AH</div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-text-primary leading-tight truncate">Abrar Hossain</span>
+<span class="text-[10px] text-text-secondary uppercase">Resident</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">Room 402-A</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">+880 1612-445566</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">01 Sep 2023</td>
+<td class="py-3 px-space-md font-tabular-data text-right font-semibold">43.0</td>
+<td class="py-3 px-space-md text-right font-tabular-data">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[0.75rem] text-label-sm font-semibold bg-surface-emerald-subtle text-secondary">+৳420.00 Refund</span>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-block w-2 h-2 rounded-[0.75rem] bg-secondary" title="Active"></span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-subtle transition-colors" onclick="viewMemberLedger('Abrar Hossain', '+৳420.00', 43)"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" onclick="editMemberModal('Abrar Hossain', '402-A')"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-status-danger hover:bg-error-container/20 transition-colors" onclick="confirmDeactivate('Abrar Hossain')"><span class="material-symbols-outlined text-[18px]">person_off</span></button>
+</div>
+</td>
+</tr>
+<!-- Member 6: Nabil Karim -->
+<tr class="member-row hover:bg-surface-canvas/60 transition-colors group" data-name="Nabil Karim" data-phone="01555667788" data-room="402" data-status="leave">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-[0.75rem] bg-status-warning/20 text-status-warning font-label-md font-bold flex items-center justify-center shrink-0">NK</div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-text-primary leading-tight truncate">Nabil Karim</span>
+<span class="text-[10px] text-status-warning uppercase font-semibold">Vacation Leave</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">Room 402-B</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">+880 1555-667788</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">15 Oct 2023</td>
+<td class="py-3 px-space-md font-tabular-data text-right font-semibold">18.0</td>
+<td class="py-3 px-space-md text-right font-tabular-data">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[0.75rem] text-label-sm font-semibold bg-error-container/30 text-status-danger">-৳450.50 Due</span>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-block w-2 h-2 rounded-[0.75rem] bg-status-warning" title="On Leave"></span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-subtle transition-colors" onclick="viewMemberLedger('Nabil Karim', '-৳450.50', 18)"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" onclick="editMemberModal('Nabil Karim', '402-B')"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-status-danger hover:bg-error-container/20 transition-colors" onclick="confirmDeactivate('Nabil Karim')"><span class="material-symbols-outlined text-[18px]">person_off</span></button>
+</div>
+</td>
+</tr>
+<!-- Member 7: Tariq Anam -->
+<tr class="member-row hover:bg-surface-canvas/60 transition-colors group" data-name="Tariq Anam" data-phone="01712998844" data-room="402" data-status="active">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-[0.75rem] bg-surface-subtle text-text-primary font-label-md font-bold flex items-center justify-center shrink-0">TA</div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-text-primary leading-tight truncate">Tariq Anam</span>
+<span class="text-[10px] text-text-secondary uppercase">Resident</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">Room 402-C</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">+880 1712-998844</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">01 Dec 2023</td>
+<td class="py-3 px-space-md font-tabular-data text-right font-semibold">45.0</td>
+<td class="py-3 px-space-md text-right font-tabular-data">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[0.75rem] text-label-sm font-semibold bg-surface-emerald-subtle text-secondary">+৳930.20 Refund</span>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-block w-2 h-2 rounded-[0.75rem] bg-secondary" title="Active"></span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-subtle transition-colors" onclick="viewMemberLedger('Tariq Anam', '+৳930.20', 45)"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" onclick="editMemberModal('Tariq Anam', '402-C')"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-status-danger hover:bg-error-container/20 transition-colors" onclick="confirmDeactivate('Tariq Anam')"><span class="material-symbols-outlined text-[18px]">person_off</span></button>
+</div>
+</td>
+</tr>
+<!-- Member 8: Fahim Murshed -->
+<tr class="member-row hover:bg-surface-canvas/60 transition-colors group" data-name="Fahim Murshed" data-phone="01911223344" data-room="402" data-status="active">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-[0.75rem] bg-surface-subtle text-text-primary font-label-md font-bold flex items-center justify-center shrink-0">FM</div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-text-primary leading-tight truncate">Fahim Murshed</span>
+<span class="text-[10px] text-text-secondary uppercase">Resident</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">Room 402-D</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">+880 1911-223344</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">15 Jan 2024</td>
+<td class="py-3 px-space-md font-tabular-data text-right font-semibold">47.0</td>
+<td class="py-3 px-space-md text-right font-tabular-data">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[0.75rem] text-label-sm font-semibold bg-error-container/30 text-status-danger">-৳612.00 Due</span>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-block w-2 h-2 rounded-[0.75rem] bg-secondary" title="Active"></span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-subtle transition-colors" onclick="viewMemberLedger('Fahim Murshed', '-৳612.00', 47)"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" onclick="editMemberModal('Fahim Murshed', '402-D')"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-status-danger hover:bg-error-container/20 transition-colors" onclick="confirmDeactivate('Fahim Murshed')"><span class="material-symbols-outlined text-[18px]">person_off</span></button>
+</div>
+</td>
+</tr>
+<!-- Member 9: Asif Chowdhury -->
+<tr class="member-row hover:bg-surface-canvas/60 transition-colors group" data-name="Asif Chowdhury" data-phone="01733445588" data-room="403" data-status="active">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-[0.75rem] bg-surface-subtle text-text-primary font-label-md font-bold flex items-center justify-center shrink-0">AC</div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-text-primary leading-tight truncate">Asif Chowdhury</span>
+<span class="text-[10px] text-text-secondary uppercase">Resident</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">Room 403-A</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">+880 1733-445588</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">01 Feb 2024</td>
+<td class="py-3 px-space-md font-tabular-data text-right font-semibold">42.0</td>
+<td class="py-3 px-space-md text-right font-tabular-data">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[0.75rem] text-label-sm font-semibold bg-surface-emerald-subtle text-secondary">+৳620.10 Refund</span>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-block w-2 h-2 rounded-[0.75rem] bg-secondary" title="Active"></span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-subtle transition-colors" onclick="viewMemberLedger('Asif Chowdhury', '+৳620.10', 42)"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" onclick="editMemberModal('Asif Chowdhury', '403-A')"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-status-danger hover:bg-error-container/20 transition-colors" onclick="confirmDeactivate('Asif Chowdhury')"><span class="material-symbols-outlined text-[18px]">person_off</span></button>
+</div>
+</td>
+</tr>
+<!-- Member 10: Zubair Al Mamun -->
+<tr class="member-row hover:bg-surface-canvas/60 transition-colors group" data-name="Zubair Al Mamun" data-phone="01888990011" data-room="403" data-status="leave">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-[0.75rem] bg-status-warning/20 text-status-warning font-label-md font-bold flex items-center justify-center shrink-0">ZM</div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-text-primary leading-tight truncate">Zubair Al Mamun</span>
+<span class="text-[10px] text-status-warning uppercase font-semibold">Semester Break</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">Room 403-B</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">+880 1888-990011</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">15 Mar 2024</td>
+<td class="py-3 px-space-md font-tabular-data text-right font-semibold">12.5</td>
+<td class="py-3 px-space-md text-right font-tabular-data">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[0.75rem] text-label-sm font-semibold bg-error-container/30 text-status-danger">-৳210.50 Due</span>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-block w-2 h-2 rounded-[0.75rem] bg-status-warning" title="On Leave"></span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-subtle transition-colors" onclick="viewMemberLedger('Zubair Al Mamun', '-৳210.50', 12.5)"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" onclick="editMemberModal('Zubair Al Mamun', '403-B')"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-status-danger hover:bg-error-container/20 transition-colors" onclick="confirmDeactivate('Zubair Al Mamun')"><span class="material-symbols-outlined text-[18px]">person_off</span></button>
+</div>
+</td>
+</tr>
+<!-- Member 11: Sazzad Hossain -->
+<tr class="member-row hover:bg-surface-canvas/60 transition-colors group" data-name="Sazzad Hossain" data-phone="01999112233" data-room="403" data-status="active">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-[0.75rem] bg-surface-subtle text-text-primary font-label-md font-bold flex items-center justify-center shrink-0">SH</div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-text-primary leading-tight truncate">Sazzad Hossain</span>
+<span class="text-[10px] text-text-secondary uppercase">Resident</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">Room 403-C</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">+880 1999-112233</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">01 May 2024</td>
+<td class="py-3 px-space-md font-tabular-data text-right font-semibold">44.0</td>
+<td class="py-3 px-space-md text-right font-tabular-data">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[0.75rem] text-label-sm font-semibold bg-surface-emerald-subtle text-secondary">+৳637.63 Refund</span>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-block w-2 h-2 rounded-[0.75rem] bg-secondary" title="Active"></span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-subtle transition-colors" onclick="viewMemberLedger('Sazzad Hossain', '+৳637.63', 44)"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" onclick="editMemberModal('Sazzad Hossain', '403-C')"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-status-danger hover:bg-error-container/20 transition-colors" onclick="confirmDeactivate('Sazzad Hossain')"><span class="material-symbols-outlined text-[18px]">person_off</span></button>
+</div>
+</td>
+</tr>
+<!-- Member 12: Imtiaz Rabbi -->
+<tr class="member-row hover:bg-surface-canvas/60 transition-colors group" data-name="Imtiaz Rabbi" data-phone="01677889900" data-room="403" data-status="active">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-[0.75rem] bg-surface-subtle text-text-primary font-label-md font-bold flex items-center justify-center shrink-0">IR</div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-text-primary leading-tight truncate">Imtiaz Rabbi</span>
+<span class="text-[10px] text-text-secondary uppercase">Resident</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">Room 403-D</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">+880 1677-889900</td>
+<td class="py-3 px-space-md font-tabular-data text-text-secondary">01 Aug 2024</td>
+<td class="py-3 px-space-md font-tabular-data text-right font-semibold">43.0</td>
+<td class="py-3 px-space-md text-right font-tabular-data">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[0.75rem] text-label-sm font-semibold bg-error-container/30 text-status-danger">-৳320.02 Due</span>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-block w-2 h-2 rounded-[0.75rem] bg-secondary" title="Active"></span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-subtle transition-colors" onclick="viewMemberLedger('Imtiaz Rabbi', '-৳320.02', 43)"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" onclick="editMemberModal('Imtiaz Rabbi', '403-D')"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1.5 rounded-lg text-text-secondary hover:text-status-danger hover:bg-error-container/20 transition-colors" onclick="confirmDeactivate('Imtiaz Rabbi')"><span class="material-symbols-outlined text-[18px]">person_off</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination Metadata -->
+<div class="bg-surface-canvas/60 px-space-md py-space-sm flex flex-col sm:flex-row items-center justify-between text-text-secondary font-label-md text-label-md gap-space-xs">
+<span id="showing-indicator">Showing 12 of 12 registered hostel residents</span>
+<div class="flex items-center gap-space-sm font-tabular-data">
+<span>Active Capacity: <strong class="text-text-primary">12/14</strong></span>
+<span>•</span>
+<span class="text-secondary font-medium">Monthly Audit Synchronized</span>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 2: ADD NEW MEMBER VIEW -->
+<div class="hidden flex flex-col gap-space-lg" id="view-add">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Main Registration Form (8 Cols) -->
+<div class="lg:col-span-8 bg-surface-card rounded-xl p-space-xl shadow-xs flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Hostel Resident Onboarding</h2>
+<p class="text-text-secondary font-body-sm text-body-sm mt-0.5">Enrolls student or flatmate into Greenwood Hall 4B ledger cycle.</p>
+</div>
+<span class="px-space-sm py-0.5 rounded-[0.125rem] bg-surface-emerald-subtle text-secondary font-label-sm text-label-sm font-medium">Flat 4B • Cycle Oct '24</span>
+</div>
+<form class="flex flex-col gap-space-md" id="add-member-form" onsubmit="handleMemberSubmit(event)">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Full Name -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary font-medium">Full Name <span class="text-status-danger">*</span></label>
+<input class="h-9 px-space-sm bg-surface-canvas rounded-lg text-text-primary font-body-md text-body-md placeholder:text-text-secondary/60 focus:bg-surface-card focus:outline-hidden focus:ring-1 focus:ring-primary" placeholder="e.g. Shakil Ansar" required="" type="text"/>
+</div>
+<!-- University Student ID -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary font-medium">University / College Student ID</label>
+<input class="h-9 px-space-sm bg-surface-canvas rounded-lg text-text-primary font-body-md text-body-md placeholder:text-text-secondary/60 focus:bg-surface-card focus:outline-hidden focus:ring-1 focus:ring-primary font-tabular-data" placeholder="e.g. 2021-3-60-142" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Mobile Number -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary font-medium">Mobile Number <span class="text-status-danger">*</span></label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary font-tabular-data text-body-md">+880</span>
+<input class="w-full h-9 pl-14 pr-space-sm bg-surface-canvas rounded-lg text-text-primary font-body-md text-body-md placeholder:text-text-secondary/60 focus:bg-surface-card focus:outline-hidden focus:ring-1 focus:ring-primary font-tabular-data" placeholder="1710-000000" required="" type="tel"/>
+</div>
+</div>
+<!-- Room / Bed Number -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary font-medium">Room &amp; Bed Allocation <span class="text-status-danger">*</span></label>
+<select class="h-9 px-space-sm bg-surface-canvas rounded-lg text-text-primary font-body-md text-body-md focus:bg-surface-card focus:outline-hidden focus:ring-1 focus:ring-primary" required="">
+<option value="">Select available bed...</option>
+<option value="402-E">Room 402 - Bed E (Vacant)</option>
+<option value="403-E">Room 403 - Bed E (Vacant)</option>
+<option value="404-A">Room 404 - Bed A (Proposed)</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Initial Deposit -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary font-medium">Initial Security Deposit (৳) <span class="text-status-danger">*</span></label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary font-tabular-data text-body-md">৳</span>
+<input class="w-full h-9 pl-8 pr-space-sm bg-surface-canvas rounded-lg text-text-primary font-body-md text-body-md placeholder:text-text-secondary/60 focus:bg-surface-card focus:outline-hidden focus:ring-1 focus:ring-primary font-tabular-data" min="0" placeholder="3000" required="" step="50" type="number"/>
+</div>
+<span class="text-[11px] text-text-secondary">Standard monthly mess reserve: ৳3,000.00</span>
+</div>
+<!-- Default Meal Preferences -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary font-medium">Default Daily Meals</label>
+<div class="grid grid-cols-3 gap-2 h-9">
+<label class="flex items-center justify-center gap-1.5 bg-surface-canvas rounded-lg cursor-pointer text-text-secondary hover:text-text-primary has-[:checked]:bg-surface-mint-subtle has-[:checked]:text-primary has-[:checked]:font-semibold select-none transition-colors">
+<input checked="" class="w-3.5 h-3.5 accent-primary rounded-[0.125rem]" type="checkbox"/>
+<span class="font-label-sm text-label-sm">B-fast</span>
+</label>
+<label class="flex items-center justify-center gap-1.5 bg-surface-canvas rounded-lg cursor-pointer text-text-secondary hover:text-text-primary has-[:checked]:bg-surface-mint-subtle has-[:checked]:text-primary has-[:checked]:font-semibold select-none transition-colors">
+<input checked="" class="w-3.5 h-3.5 accent-primary rounded-[0.125rem]" type="checkbox"/>
+<span class="font-label-sm text-label-sm">Lunch</span>
+</label>
+<label class="flex items-center justify-center gap-1.5 bg-surface-canvas rounded-lg cursor-pointer text-text-secondary hover:text-text-primary has-[:checked]:bg-surface-mint-subtle has-[:checked]:text-primary has-[:checked]:font-semibold select-none transition-colors">
+<input checked="" class="w-3.5 h-3.5 accent-primary rounded-[0.125rem]" type="checkbox"/>
+<span class="font-label-sm text-label-sm">Dinner</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Emergency Contact -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary font-medium">Emergency Guardian Contact</label>
+<input class="h-9 px-space-sm bg-surface-canvas rounded-lg text-text-primary font-body-md text-body-md placeholder:text-text-secondary/60 focus:bg-surface-card focus:outline-hidden focus:ring-1 focus:ring-primary" placeholder="Name (e.g. Md. Kabir - Father)" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary font-medium">Guardian Phone Number</label>
+<input class="h-9 px-space-sm bg-surface-canvas rounded-lg text-text-primary font-body-md text-body-md placeholder:text-text-secondary/60 focus:bg-surface-card focus:outline-hidden focus:ring-1 focus:ring-primary font-tabular-data" placeholder="+880 1800-000000" type="tel"/>
+</div>
+</div>
+<!-- Notification & Invite Dispatch -->
+<div class="bg-surface-canvas p-space-md rounded-xl flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">sms</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary font-medium">Send Portal Onboarding Invite</span>
+<span class="text-[11px] text-text-secondary">Sends instant SMS login credentials and shared ledger link to member phone.</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-border-subtle peer-focus:outline-hidden rounded-[0.75rem] peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-[0.75rem] after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center justify-end gap-space-sm pt-space-sm">
+<button class="h-9 px-space-md bg-surface-canvas hover:bg-surface-subtle text-text-primary rounded-lg font-label-md text-label-md font-medium transition-colors" onclick="switchTab('directory')" type="button">
+              Cancel
+            </button>
+<button class="h-9 px-space-lg bg-primary hover:bg-primary-container text-on-primary rounded-lg font-label-md text-label-md font-semibold transition-colors shadow-xs flex items-center gap-1.5" type="submit">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Register Member</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Side Information & Ledger Rules (4 Cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Room Availability Visualizer Card -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-xs flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Room Capacity Check</span>
+<span class="font-label-sm text-label-sm font-semibold text-secondary">2 Available</span>
+</div>
+<div class="space-y-2 mt-1">
+<div class="flex items-center justify-between text-label-md font-label-md">
+<span class="text-text-primary font-medium">Room 401</span>
+<span class="text-text-secondary font-tabular-data">4 / 4 Full</span>
+</div>
+<div class="w-full bg-surface-subtle h-2 rounded-[0.75rem] overflow-hidden">
+<div class="bg-primary h-full rounded-[0.75rem]" style="width: 100%"></div>
+</div>
+<div class="flex items-center justify-between text-label-md font-label-md pt-1">
+<span class="text-text-primary font-medium">Room 402</span>
+<span class="text-secondary font-medium font-tabular-data">4 / 5 (1 Spot)</span>
+</div>
+<div class="w-full bg-surface-subtle h-2 rounded-[0.75rem] overflow-hidden">
+<div class="bg-primary h-full rounded-[0.75rem]" style="width: 80%"></div>
+</div>
+<div class="flex items-center justify-between text-label-md font-label-md pt-1">
+<span class="text-text-primary font-medium">Room 403</span>
+<span class="text-secondary font-medium font-tabular-data">4 / 5 (1 Spot)</span>
+</div>
+<div class="w-full bg-surface-subtle h-2 rounded-[0.75rem] overflow-hidden">
+<div class="bg-primary h-full rounded-[0.75rem]" style="width: 80%"></div>
+</div>
+</div>
+</div>
+<!-- Ledger Accountability Notice -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-xs flex flex-col gap-space-xs">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span class="font-label-md text-label-md font-semibold">Ledger Compliance</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
+            Registered flat residents are bound to Flat 4B communal grocery purchases, shared cook remuneration, and utility splits calculated on the 1st of every month.
+          </p>
+<div class="mt-2 pt-2 border-t border-border-subtle flex items-center justify-between text-label-sm font-label-sm text-text-secondary">
+<span>Standard Rate Base</span>
+<span class="font-tabular-data font-semibold text-text-primary">৳62.40 / meal avg</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- MODAL / DRAWER: PERSONAL MEMBER LEDGER PREVIEW -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/40 backdrop-blur-xs p-4" id="member-ledger-modal">
+<div class="bg-surface-card w-full max-w-lg rounded-xl shadow-xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-150">
+<div class="bg-surface-canvas p-space-md flex items-center justify-between border-b border-border-subtle">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">account_balance_wallet</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary leading-none" id="modal-member-name">Member Ledger</h3>
+<span class="font-label-sm text-label-sm text-text-secondary">Individual Statement - October 2024</span>
+</div>
+</div>
+<button class="p-1 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" onclick="closeMemberLedger()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-space-md">
+<!-- Quick Financial Balance Metric -->
+<div class="grid grid-cols-2 gap-space-sm bg-surface-canvas p-space-sm rounded-lg text-center">
+<div class="flex flex-col">
+<span class="text-label-sm font-label-sm text-text-secondary uppercase">Recorded Meals</span>
+<span class="font-headline-sm text-headline-sm font-bold text-text-primary font-tabular-data" id="modal-member-meals">44.0</span>
+</div>
+<div class="flex flex-col">
+<span class="text-label-sm font-label-sm text-text-secondary uppercase">Settlement Balance</span>
+<span class="font-headline-sm text-headline-sm font-bold text-secondary font-tabular-data" id="modal-member-balance">+৳557.87</span>
+</div>
+</div>
+<!-- Ledger Entries Micro-List -->
+<div class="flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase font-semibold">Recent Ledger Entries</span>
+<div class="space-y-1.5 text-body-sm font-body-sm">
+<div class="flex items-center justify-between p-2 rounded-[0.125rem] bg-surface-canvas">
+<div class="flex flex-col">
+<span class="font-medium text-text-primary">Opening Deposit (Bkash)</span>
+<span class="text-[11px] text-text-secondary">02 Oct • Ref #TX77102</span>
+</div>
+<span class="font-tabular-data font-semibold text-secondary">+৳3,000.00</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-[0.125rem] bg-surface-canvas">
+<div class="flex flex-col">
+<span class="font-medium text-text-primary">Mid-Month Bazaar Contribution</span>
+<span class="text-[11px] text-text-secondary">14 Oct • Tanvir Cashier</span>
+</div>
+<span class="font-tabular-data font-semibold text-secondary">+৳500.00</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-[0.125rem] bg-surface-canvas">
+<div class="flex flex-col">
+<span class="font-medium text-text-primary">Calculated Meal Cost (To Date)</span>
+<span class="text-[11px] text-text-secondary">44 Meals @ ৳62.40/ea</span>
+</div>
+<span class="font-tabular-data font-semibold text-status-danger">-৳2,745.60</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-[0.125rem] bg-surface-canvas">
+<div class="flex flex-col">
+<span class="font-medium text-text-primary">Fixed Utility Share (Wifi/Cook)</span>
+<span class="text-[11px] text-text-secondary">1/12th proportional share</span>
+</div>
+<span class="font-tabular-data font-semibold text-status-danger">-৳196.53</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-canvas p-space-sm px-space-md flex items-center justify-between">
+<span class="text-[11px] text-text-secondary font-tabular-data">Generated automatically by MessManager Ledger</span>
+<button class="h-8 px-space-md bg-primary text-on-primary rounded-lg font-label-md text-label-md font-medium" onclick="closeMemberLedger()">Done</button>
+</div>
+</div>
+</div>
+<!-- Notification Toast Element -->
+<div class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2 bg-text-primary text-surface-card px-space-md py-space-sm rounded-lg shadow-xl font-label-md text-label-md" id="toast-feedback">
+<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+<span id="toast-text">Action completed successfully</span>
+</div>
+</div>
+</main>

@@ -1,0 +1,440 @@
+<main class="relative pt-16 bg-surface-canvas min-h-screen w-full px-space-xl py-space-lg"><div class="flex flex-col w-full">
+<!-- Top Command & Filter Bar -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg mb-space-xl">
+<div>
+<div class="flex items-center gap-space-xs text-text-secondary font-label-sm uppercase tracking-wider mb-1">
+<span>Archives &amp; Records</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-semibold">Fiscal Cycles</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">
+        All Month Cycles </h1>
+</div>
+<!-- Period & Year Selector -->
+<div class="flex items-center gap-space-sm bg-surface-subtle p-1 rounded-lg">
+<div class="flex items-center">
+<button class="year-filter-btn px-space-md py-space-xs font-label-md text-label-md rounded-[0.125rem] bg-surface-card text-text-primary font-semibold shadow-xs transition-all" data-year="2024" type="button">
+          2024
+        </button>
+<button class="year-filter-btn px-space-md py-space-xs font-label-md text-label-md rounded-[0.125rem] text-text-secondary hover:text-text-primary transition-all" data-year="2023" type="button">
+          2023
+        </button>
+<button class="year-filter-btn px-space-md py-space-xs font-label-md text-label-md rounded-[0.125rem] text-text-secondary hover:text-text-primary transition-all" data-year="all" type="button">
+          All Eras
+        </button>
+</div>
+<div class="h-4 w-px bg-border-subtle mx-1"></div>
+<button class="flex items-center gap-1 px-space-sm py-space-xs text-text-secondary hover:text-text-primary font-label-md text-label-md transition-colors" title="Export Ledger Summary" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- Historical KPI Summary Bento -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg mb-space-xl">
+<!-- Card 1 -->
+<div class="bg-surface-card p-space-lg rounded-xl shadow-xs flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider block mb-1">Audit Horizon</span>
+<span class="font-headline-lg text-headline-lg text-text-primary tabular-nums">14 Months</span>
+</div>
+<div class="p-space-xs rounded-[0.125rem] bg-surface-mint-subtle text-primary">
+<span class="material-symbols-outlined text-[22px]">calendar_view_month</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center gap-2">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-[0.125rem] font-label-sm text-label-sm bg-surface-emerald-subtle text-secondary font-medium">
+          100% Balanced
+        </span>
+<span class="font-body-sm text-body-sm text-text-secondary">Closed ledger without discrepancies</span>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-primary/5 rounded-[0.75rem] pointer-events-none"></div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-card p-space-lg rounded-xl shadow-xs flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider block mb-1">Average Historic Meal Rate</span>
+<span class="font-headline-lg text-headline-lg text-text-primary tabular-nums">৳44.20</span>
+</div>
+<div class="p-space-xs rounded-[0.125rem] bg-surface-mint-subtle text-primary">
+<span class="material-symbols-outlined text-[22px]">trending_up</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center gap-2">
+<span class="font-tabular-data text-body-sm text-secondary font-semibold flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> -1.8%
+        </span>
+<span class="font-body-sm text-body-sm text-text-secondary">vs. Q2 aggregate median</span>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-secondary/5 rounded-[0.75rem] pointer-events-none"></div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-card p-space-lg rounded-xl shadow-xs flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider block mb-1">All-time Deposits Recorded</span>
+<span class="font-headline-lg text-headline-lg text-text-primary tabular-nums">৳492,000</span>
+</div>
+<div class="p-space-xs rounded-[0.125rem] bg-surface-mint-subtle text-primary">
+<span class="material-symbols-outlined text-[22px]">account_balance</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center gap-2">
+<span class="font-tabular-data text-body-sm text-text-primary font-medium">
+          48 Members
+        </span>
+<span class="font-body-sm text-body-sm text-text-secondary">contributed across 2 residency cohorts</span>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-primary/5 rounded-[0.75rem] pointer-events-none"></div>
+</div>
+</div>
+<!-- Primary Content Grid: Ledger Table (8 cols) + Visual Trend & Micro-Analytics (4 cols) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl">
+<!-- Historical Cycle Table Container -->
+<div class="lg:col-span-8 flex flex-col bg-surface-card rounded-xl shadow-xs overflow-hidden">
+<div class="p-space-lg flex items-center justify-between bg-surface-card">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-text-secondary text-[20px]">folder_managed</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Archived Monthly Ledgers</h2>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-text-secondary">Showing 4 closed cycles</span>
+</div>
+</div>
+<!-- Table Element with strict tabular readability -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-subtle font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">
+<th class="py-space-sm px-space-lg font-semibold" scope="col">Month &amp; Status</th>
+<th class="py-space-sm px-space-md font-semibold text-right" scope="col">Total Meals</th>
+<th class="py-space-sm px-space-md font-semibold text-right" scope="col">Meal Rate</th>
+<th class="py-space-sm px-space-md font-semibold text-right" scope="col">Bazaar Cost</th>
+<th class="py-space-sm px-space-md font-semibold text-right" scope="col">Utilities</th>
+<th class="py-space-sm px-space-md font-semibold" scope="col">Manager</th>
+<th class="py-space-sm px-space-lg font-semibold text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 font-tabular-data text-body-md text-text-primary">
+<!-- Cycle Row 1: September 2024 -->
+<tr class="hover:bg-surface-subtle transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex flex-col">
+<span class="font-semibold text-text-primary">September 2024</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-[0.75rem] bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Fully Settled</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right font-medium text-text-primary">
+                1,120
+              </td>
+<td class="py-space-md px-space-md text-right font-semibold text-primary">
+                ৳45.30
+              </td>
+<td class="py-space-md px-space-md text-right text-text-primary">
+                ৳50,736
+              </td>
+<td class="py-space-md px-space-md text-right text-text-secondary">
+                ৳8,200
+              </td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-text-secondary">badge</span>
+<span class="font-label-md text-label-md text-text-primary truncate max-w-[90px]">Tanvir Hasan</span>
+</div>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-mint-subtle transition-colors" title="View Full Details" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-mint-subtle transition-colors" title="Download PDF Ledger" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</button>
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" title="Audit Log" type="button">
+<span class="material-symbols-outlined text-[18px]">history_edu</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Cycle Row 2: August 2024 -->
+<tr class="hover:bg-surface-subtle transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex flex-col">
+<span class="font-semibold text-text-primary">August 2024</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-[0.75rem] bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Fully Settled</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right font-medium text-text-primary">
+                1,085
+              </td>
+<td class="py-space-md px-space-md text-right font-semibold text-primary">
+                ৳43.80
+              </td>
+<td class="py-space-md px-space-md text-right text-text-primary">
+                ৳47,523
+              </td>
+<td class="py-space-md px-space-md text-right text-text-secondary">
+                ৳7,900
+              </td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-text-secondary">badge</span>
+<span class="font-label-md text-label-md text-text-primary truncate max-w-[90px]">Rafiqul Islam</span>
+</div>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-mint-subtle transition-colors" title="View Full Details" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-mint-subtle transition-colors" title="Download PDF Ledger" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Cycle Row 3: July 2024 -->
+<tr class="hover:bg-surface-subtle transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex flex-col">
+<span class="font-semibold text-text-primary">July 2024</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-[0.75rem] bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Fully Settled</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right font-medium text-text-primary">
+                990
+              </td>
+<td class="py-space-md px-space-md text-right font-semibold text-primary">
+                ৳42.10
+              </td>
+<td class="py-space-md px-space-md text-right text-text-primary">
+                ৳41,679
+              </td>
+<td class="py-space-md px-space-md text-right text-text-secondary">
+                ৳7,500
+              </td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-text-secondary">badge</span>
+<span class="font-label-md text-label-md text-text-primary truncate max-w-[90px]">Rafiqul Islam</span>
+</div>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-mint-subtle transition-colors" title="View Full Details" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-mint-subtle transition-colors" title="Download PDF Ledger" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Cycle Row 4: June 2024 -->
+<tr class="hover:bg-surface-subtle transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex flex-col">
+<span class="font-semibold text-text-primary">June 2024</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-[0.75rem] bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Fully Settled</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right font-medium text-text-primary">
+                1,150
+              </td>
+<td class="py-space-md px-space-md text-right font-semibold text-primary">
+                ৳46.10
+              </td>
+<td class="py-space-md px-space-md text-right text-text-primary">
+                ৳53,015
+              </td>
+<td class="py-space-md px-space-md text-right text-text-secondary">
+                ৳8,600
+              </td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-text-secondary">badge</span>
+<span class="font-label-md text-label-md text-text-primary truncate max-w-[90px]">Farhan Ali</span>
+</div>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-mint-subtle transition-colors" title="View Full Details" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-mint-subtle transition-colors" title="Download PDF Ledger" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Archival Notice -->
+<div class="px-space-lg py-space-sm bg-surface-subtle flex items-center justify-between mt-auto">
+<span class="font-body-sm text-body-sm text-text-secondary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+          Cryptographically signed monthly audit hashes locked upon manager rotation.
+        </span>
+<button class="font-label-sm text-label-sm text-primary hover:underline font-semibold flex items-center gap-1" type="button">
+<span>View Archive Policies</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Comparative Analytics & Visual Variance Card (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Micro Chart Card: Meal Rate History SVG -->
+<div class="bg-surface-card p-space-lg rounded-xl shadow-xs flex flex-col">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">Historical Trend</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Meal Rate Curve</h3>
+</div>
+<span class="px-2 py-0.5 rounded-[0.125rem] text-label-sm font-label-sm bg-surface-mint-subtle text-primary font-medium">
+            ৳42.10 - ৳46.10
+          </span>
+</div>
+<!-- Inline SVG Sparkline / Curve -->
+<div class="w-full h-32 relative flex items-end">
+<svg class="w-full h-full overflow-visible" fill="none" preserveaspectratio="none" viewbox="0 0 300 100">
+<!-- Grid Lines -->
+<line class="text-surface-subtle" stroke="currentColor" stroke-dasharray="4 4" x1="0" x2="300" y1="20" y2="20"></line>
+<line class="text-surface-subtle" stroke="currentColor" stroke-dasharray="4 4" x1="0" x2="300" y1="50" y2="50"></line>
+<line class="text-surface-subtle" stroke="currentColor" stroke-dasharray="4 4" x1="0" x2="300" y1="80" y2="80"></line>
+<!-- Area Fill -->
+<path class="text-primary/10" d="M 10 75 Q 80 15, 110 85 T 200 60 T 290 35 L 290 100 L 10 100 Z" fill="currentColor"></path>
+<!-- Stroke Line -->
+<path class="text-primary" d="M 10 75 Q 80 15, 110 85 T 200 60 T 290 35" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Datapoints -->
+<circle class="text-primary" cx="10" cy="75" fill="currentColor" r="4"></circle>
+<circle class="text-primary" cx="110" cy="85" fill="currentColor" r="4"></circle>
+<circle class="text-primary" cx="200" cy="60" fill="currentColor" r="4"></circle>
+<circle class="text-primary" cx="290" cy="35" fill="currentColor" r="4"></circle>
+</svg>
+</div>
+<!-- X-axis Labels -->
+<div class="flex justify-between items-center mt-2 font-tabular-data text-label-sm text-text-secondary">
+<span>Jun (৳46.10)</span>
+<span>Jul (৳42.10)</span>
+<span>Aug (৳43.80)</span>
+<span class="font-semibold text-text-primary">Sep (৳45.30)</span>
+</div>
+</div>
+<!-- Comparative Variance Breakdown -->
+<div class="bg-surface-card p-space-lg rounded-xl shadow-xs flex flex-col flex-1">
+<div class="flex items-center gap-space-sm mb-space-md">
+<span class="material-symbols-outlined text-text-secondary text-[20px]">analytics</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Seasonal Shifts</h3>
+</div>
+<!-- Compact Comparison Metric Rows -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between p-space-sm bg-surface-subtle rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary font-medium">Summer Produce Index</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Jun - Aug aggregate</span>
+</div>
+<div class="text-right">
+<span class="font-tabular-data font-semibold text-text-primary">৳43.90/meal</span>
+<span class="block font-label-sm text-label-sm text-secondary">Deflated -4.2%</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-subtle rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary font-medium">Autumn Transition</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Sep - current cycle</span>
+</div>
+<div class="text-right">
+<span class="font-tabular-data font-semibold text-text-primary">৳45.30/meal</span>
+<span class="block font-label-sm text-label-sm text-status-warning">Surge +3.4%</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-subtle rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary font-medium">Utility Surcharge</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Power &amp; gas allowance</span>
+</div>
+<div class="text-right">
+<span class="font-tabular-data font-semibold text-text-primary">৳7.18/meal</span>
+<span class="block font-label-sm text-label-sm text-text-secondary">Steady trend</span>
+</div>
+</div>
+</div>
+<!-- Historical Ledger Photo Context -->
+<div class="mt-space-lg pt-space-md bg-surface-subtle/50 rounded-lg p-space-sm flex items-center gap-space-md">
+<img class="w-12 h-12 rounded-[0.125rem] object-cover shrink-0" data-alt="High quality archival photograph of clean paper accounting ledger sheets with handwritten fountain pen meal numbers and a calculator in a well-lit modernist office environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDePfblzXH7_5qIDlQeQc7OVfJW3v76adUxjl6aP7fExLAJ6EdYkDI8lefLLLRyEVYBfjO22tNopo8w5Z__4frZaDXbLRSLzee9DP3BdTI14Wt8hd5x97EFr1S72YNoHZk8-87qfyXr8BnUZm7exOc0dIvjI4n_ISWZGG9RxAzqyXDMSZ-5Odnm3t2ttYV3w3stfBJPfirIdsRG80AoRql3DLF6GzwR9qShp_yspSs"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-text-primary truncate">Physical Logs Backed Up</span>
+<span class="font-body-sm text-body-sm text-text-secondary truncate">Vault copy maintained in Office B-2</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Manager Tenure & Handover Archival Timeline -->
+<div class="bg-surface-card rounded-xl shadow-xs p-space-lg flex flex-col">
+<div class="flex items-center justify-between mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-text-secondary text-[20px]">switch_account</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Managerial Rotation Timeline</h3>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary">Democratic mess handover log</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Handover Record 1 -->
+<div class="p-space-md bg-surface-subtle rounded-lg flex items-start gap-space-md">
+<div class="p-space-xs rounded-[0.125rem] bg-surface-mint-subtle text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Oct 2024 - Present</span>
+<span class="font-headline-sm text-headline-sm text-text-primary mt-0.5">Tanvir Hasan</span>
+<span class="font-body-sm text-body-sm text-text-secondary mt-1">
+            Current active manager. 42 meals logged today.
+          </span>
+</div>
+</div>
+<!-- Handover Record 2 -->
+<div class="p-space-md bg-surface-subtle rounded-lg flex items-start gap-space-md">
+<div class="p-space-xs rounded-[0.125rem] bg-surface-card text-text-secondary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Jul 2024 - Sep 2024</span>
+<span class="font-headline-sm text-headline-sm text-text-primary mt-0.5">Rafiqul Islam</span>
+<span class="font-body-sm text-body-sm text-text-secondary mt-1">
+            Reconciled 3 cycles. Complete ledger surplus handed over cleanly.
+          </span>
+</div>
+</div>
+<!-- Handover Record 3 -->
+<div class="p-space-md bg-surface-subtle rounded-lg flex items-start gap-space-md">
+<div class="p-space-xs rounded-[0.125rem] bg-surface-card text-text-secondary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">May 2024 - Jun 2024</span>
+<span class="font-headline-sm text-headline-sm text-text-primary mt-0.5">Farhan Ali</span>
+<span class="font-body-sm text-body-sm text-text-secondary mt-1">
+            Reconciled 2 cycles. Upgraded kitchen inventory and gas meters.
+          </span>
+</div>
+</div>
+</div>
+</div>
+
+</div></main>

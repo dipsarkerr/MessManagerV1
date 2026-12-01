@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Mess Manager demo
+- Screens are the user's Stitch exports kept verbatim in `src/screens/<screen>.html` (+ original inline script in `<screen>.js`), rendered by `Screen`/`AppShell` via raw imports. Why: the user asked for exact layouts/text; editing markup by hand drifts from the design.
+- Classes in those files were converted from Tailwind v3 CDN (rounded → rounded-[0.125rem], rounded-full → rounded-[0.75rem], shadow-sm → shadow-xs, outline-none → outline-hidden); design tokens live in `src/styles.css` @theme. Why: the design's custom radius scale differs from v4 defaults.
+- Extra demo behaviour goes in `src/screens/enhance.ts` or the screen's `.js`; any button without behaviour gets the generic demo toast from `Screen`. Why: every control must respond.
+- Frontend-only fictional data; no backend. Why: user requirement.

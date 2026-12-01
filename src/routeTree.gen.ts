@@ -10,33 +10,206 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ActiveMonthRouteImport } from './routes/active-month'
+import { Route as AddCostRouteImport } from './routes/add-cost'
+import { Route as AddDepositRouteImport } from './routes/add-deposit'
+import { Route as AddMealRouteImport } from './routes/add-meal'
+import { Route as AllMonthsRouteImport } from './routes/all-months'
+import { Route as ChangeManagerRouteImport } from './routes/change-manager'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MealPollsRouteImport } from './routes/meal-polls'
+import { Route as MembersRouteImport } from './routes/members'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as StartNewMonthRouteImport } from './routes/start-new-month'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ActiveMonthRoute = ActiveMonthRouteImport.update({
+  id: '/active-month',
+  path: '/active-month',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AddCostRoute = AddCostRouteImport.update({
+  id: '/add-cost',
+  path: '/add-cost',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AddDepositRoute = AddDepositRouteImport.update({
+  id: '/add-deposit',
+  path: '/add-deposit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AddMealRoute = AddMealRouteImport.update({
+  id: '/add-meal',
+  path: '/add-meal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AllMonthsRoute = AllMonthsRouteImport.update({
+  id: '/all-months',
+  path: '/all-months',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChangeManagerRoute = ChangeManagerRouteImport.update({
+  id: '/change-manager',
+  path: '/change-manager',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MealPollsRoute = MealPollsRouteImport.update({
+  id: '/meal-polls',
+  path: '/meal-polls',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MembersRoute = MembersRouteImport.update({
+  id: '/members',
+  path: '/members',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StartNewMonthRoute = StartNewMonthRouteImport.update({
+  id: '/start-new-month',
+  path: '/start-new-month',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/active-month': typeof ActiveMonthRoute
+  '/add-cost': typeof AddCostRoute
+  '/add-deposit': typeof AddDepositRoute
+  '/add-meal': typeof AddMealRoute
+  '/all-months': typeof AllMonthsRoute
+  '/change-manager': typeof ChangeManagerRoute
+  '/login': typeof LoginRoute
+  '/meal-polls': typeof MealPollsRoute
+  '/members': typeof MembersRoute
+  '/onboarding': typeof OnboardingRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
+  '/start-new-month': typeof StartNewMonthRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/active-month': typeof ActiveMonthRoute
+  '/add-cost': typeof AddCostRoute
+  '/add-deposit': typeof AddDepositRoute
+  '/add-meal': typeof AddMealRoute
+  '/all-months': typeof AllMonthsRoute
+  '/change-manager': typeof ChangeManagerRoute
+  '/login': typeof LoginRoute
+  '/meal-polls': typeof MealPollsRoute
+  '/members': typeof MembersRoute
+  '/onboarding': typeof OnboardingRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
+  '/start-new-month': typeof StartNewMonthRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/active-month': typeof ActiveMonthRoute
+  '/add-cost': typeof AddCostRoute
+  '/add-deposit': typeof AddDepositRoute
+  '/add-meal': typeof AddMealRoute
+  '/all-months': typeof AllMonthsRoute
+  '/change-manager': typeof ChangeManagerRoute
+  '/login': typeof LoginRoute
+  '/meal-polls': typeof MealPollsRoute
+  '/members': typeof MembersRoute
+  '/onboarding': typeof OnboardingRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
+  '/start-new-month': typeof StartNewMonthRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/active-month'
+    | '/add-cost'
+    | '/add-deposit'
+    | '/add-meal'
+    | '/all-months'
+    | '/change-manager'
+    | '/login'
+    | '/meal-polls'
+    | '/members'
+    | '/onboarding'
+    | '/profile'
+    | '/settings'
+    | '/start-new-month'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/active-month'
+    | '/add-cost'
+    | '/add-deposit'
+    | '/add-meal'
+    | '/all-months'
+    | '/change-manager'
+    | '/login'
+    | '/meal-polls'
+    | '/members'
+    | '/onboarding'
+    | '/profile'
+    | '/settings'
+    | '/start-new-month'
+  id:
+    | '__root__'
+    | '/'
+    | '/active-month'
+    | '/add-cost'
+    | '/add-deposit'
+    | '/add-meal'
+    | '/all-months'
+    | '/change-manager'
+    | '/login'
+    | '/meal-polls'
+    | '/members'
+    | '/onboarding'
+    | '/profile'
+    | '/settings'
+    | '/start-new-month'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ActiveMonthRoute: typeof ActiveMonthRoute
+  AddCostRoute: typeof AddCostRoute
+  AddDepositRoute: typeof AddDepositRoute
+  AddMealRoute: typeof AddMealRoute
+  AllMonthsRoute: typeof AllMonthsRoute
+  ChangeManagerRoute: typeof ChangeManagerRoute
+  LoginRoute: typeof LoginRoute
+  MealPollsRoute: typeof MealPollsRoute
+  MembersRoute: typeof MembersRoute
+  OnboardingRoute: typeof OnboardingRoute
+  ProfileRoute: typeof ProfileRoute
+  SettingsRoute: typeof SettingsRoute
+  StartNewMonthRoute: typeof StartNewMonthRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +221,115 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/active-month': {
+      id: '/active-month'
+      path: '/active-month'
+      fullPath: '/active-month'
+      preLoaderRoute: typeof ActiveMonthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/add-cost': {
+      id: '/add-cost'
+      path: '/add-cost'
+      fullPath: '/add-cost'
+      preLoaderRoute: typeof AddCostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/add-deposit': {
+      id: '/add-deposit'
+      path: '/add-deposit'
+      fullPath: '/add-deposit'
+      preLoaderRoute: typeof AddDepositRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/add-meal': {
+      id: '/add-meal'
+      path: '/add-meal'
+      fullPath: '/add-meal'
+      preLoaderRoute: typeof AddMealRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/all-months': {
+      id: '/all-months'
+      path: '/all-months'
+      fullPath: '/all-months'
+      preLoaderRoute: typeof AllMonthsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/change-manager': {
+      id: '/change-manager'
+      path: '/change-manager'
+      fullPath: '/change-manager'
+      preLoaderRoute: typeof ChangeManagerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/meal-polls': {
+      id: '/meal-polls'
+      path: '/meal-polls'
+      fullPath: '/meal-polls'
+      preLoaderRoute: typeof MealPollsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/members': {
+      id: '/members'
+      path: '/members'
+      fullPath: '/members'
+      preLoaderRoute: typeof MembersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/start-new-month': {
+      id: '/start-new-month'
+      path: '/start-new-month'
+      fullPath: '/start-new-month'
+      preLoaderRoute: typeof StartNewMonthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ActiveMonthRoute: ActiveMonthRoute,
+  AddCostRoute: AddCostRoute,
+  AddDepositRoute: AddDepositRoute,
+  AddMealRoute: AddMealRoute,
+  AllMonthsRoute: AllMonthsRoute,
+  ChangeManagerRoute: ChangeManagerRoute,
+  LoginRoute: LoginRoute,
+  MealPollsRoute: MealPollsRoute,
+  MembersRoute: MembersRoute,
+  OnboardingRoute: OnboardingRoute,
+  ProfileRoute: ProfileRoute,
+  SettingsRoute: SettingsRoute,
+  StartNewMonthRoute: StartNewMonthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

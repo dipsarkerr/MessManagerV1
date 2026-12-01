@@ -1,0 +1,882 @@
+<main class="relative pt-16 bg-surface-canvas min-h-screen w-full px-space-xl py-space-lg"><div class="flex flex-col w-full pb-24">
+<!-- Top Action & Navigation Banner -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-1">
+<span>Mess Operations</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Meal Register</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Daily Meal Logging</h1>
+</div>
+<!-- Mode Tabs Switcher -->
+<div class="inline-flex p-1 bg-surface-subtle rounded-xl self-start md:self-auto shadow-xs">
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg font-label-md text-label-md transition-all bg-surface-card text-primary font-semibold shadow-xs" id="tab-btn-daily" onclick="switchTab('daily')" type="button">
+<span class="material-symbols-outlined text-[18px]">edit_calendar</span>
+<span>Add Daily Meal</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg font-label-md text-label-md transition-all text-text-secondary hover:text-text-primary" id="tab-btn-requests" onclick="switchTab('requests')" type="button">
+<span class="material-symbols-outlined text-[18px]">inbox</span>
+<span>Meal Requests &amp; Auto Rules</span>
+<span class="ml-1 px-1.5 py-0.2 rounded-[0.75rem] bg-status-warning text-surface-card text-[10px] font-bold">2</span>
+</button>
+</div>
+</div>
+<!-- TAB 1: ADD DAILY MEAL -->
+<div class="flex flex-col w-full space-y-space-lg" id="tab-content-daily">
+<!-- Date Navigation & Quick Pulse KPI Bento -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-stretch">
+<!-- Calendar Navigator Panel -->
+<div class="lg:col-span-5 bg-surface-card rounded-xl p-space-md shadow-xs flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary">Target Entry Cycle</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm px-2 py-0.5 rounded-[0.75rem] bg-surface-emerald-subtle text-secondary font-semibold">
+<span class="w-1.5 h-1.5 rounded-[0.75rem] bg-secondary"></span> Open Ledger
+          </span>
+</div>
+<div class="flex items-center justify-between py-space-sm">
+<button class="flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-surface-subtle hover:bg-surface-dim text-text-primary text-label-md font-label-md transition-colors" onclick="shiftDay(-1)" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+<span class="hidden sm:inline">Prev Day</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="font-headline-md text-headline-md text-text-primary" id="current-date-display">Friday, Oct 18, 2024</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold tracking-wide">Day 18 of 31 • Cycle #4B-OCT</span>
+</div>
+<button class="flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-surface-subtle hover:bg-surface-dim text-text-primary text-label-md font-label-md transition-colors" onclick="shiftDay(1)" type="button">
+<span class="hidden sm:inline">Next Day</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<div class="flex items-center justify-between pt-space-xs text-text-secondary font-label-sm text-label-sm">
+<span>Logged by: <strong>Tanvir Hasan (Mgr)</strong></span>
+<span class="text-right">Last sync: 14 mins ago</span>
+</div>
+</div>
+<!-- Quick Metrics Aggregate Strip -->
+<div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-space-sm">
+<div class="bg-surface-card rounded-xl p-space-md shadow-xs flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-secondary">
+<span class="font-label-sm text-label-sm uppercase">Breakfast</span>
+<span class="material-symbols-outlined text-primary text-[18px]">bakery_dining</span>
+</div>
+<div class="mt-2">
+<span class="font-headline-lg text-headline-lg text-text-primary tabular-nums" id="stat-breakfast">11.0</span>
+<span class="font-label-sm text-label-sm text-text-secondary block">Slots taken</span>
+</div>
+<div class="w-full bg-surface-subtle h-1 rounded-[0.75rem] mt-2 overflow-hidden">
+<div class="bg-primary h-full rounded-[0.75rem]" style="width: 91.6%"></div>
+</div>
+</div>
+<div class="bg-surface-card rounded-xl p-space-md shadow-xs flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-secondary">
+<span class="font-label-sm text-label-sm uppercase">Lunch</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">lunch_dining</span>
+</div>
+<div class="mt-2">
+<span class="font-headline-lg text-headline-lg text-text-primary tabular-nums" id="stat-lunch">13.5</span>
+<span class="font-label-sm text-label-sm text-text-secondary block">+1.5 guest extra</span>
+</div>
+<div class="w-full bg-surface-subtle h-1 rounded-[0.75rem] mt-2 overflow-hidden">
+<div class="bg-secondary h-full rounded-[0.75rem]" style="width: 100%"></div>
+</div>
+</div>
+<div class="bg-surface-card rounded-xl p-space-md shadow-xs flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-secondary">
+<span class="font-label-sm text-label-sm uppercase">Dinner</span>
+<span class="material-symbols-outlined text-primary-container text-[18px]">dinner_dining</span>
+</div>
+<div class="mt-2">
+<span class="font-headline-lg text-headline-lg text-text-primary tabular-nums" id="stat-dinner">14.0</span>
+<span class="font-label-sm text-label-sm text-text-secondary block">Full peak turn</span>
+</div>
+<div class="w-full bg-surface-subtle h-1 rounded-[0.75rem] mt-2 overflow-hidden">
+<div class="bg-primary-container h-full rounded-[0.75rem]" style="width: 100%"></div>
+</div>
+</div>
+<div class="bg-surface-mint-subtle rounded-xl p-space-md shadow-xs flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary">
+<span class="font-label-sm text-label-sm uppercase font-bold">Total Daily</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">equalizer</span>
+</div>
+<div class="mt-2">
+<span class="font-headline-lg text-headline-lg text-secondary tabular-nums" id="stat-grand">38.5</span>
+<span class="font-label-sm text-label-sm text-secondary block font-medium">Est. ৳ 2,117.50</span>
+</div>
+<div class="text-[11px] font-semibold text-secondary flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> Avg: ৳ 55 / meal
+          </div>
+</div>
+</div>
+</div>
+<!-- Bulk Presets Toolbar -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-xs flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary tracking-wider font-semibold mr-1">Bulk Shortcuts:</span>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-subtle hover:bg-surface-dim font-label-md text-label-md text-text-primary transition-all flex items-center gap-1" onclick="bulkSetAll(1)" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">done_all</span>
+<span>Set All to 1</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-subtle hover:bg-surface-dim font-label-md text-label-md text-text-primary transition-all flex items-center gap-1" onclick="bulkSetMeal('lunch', 1)" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">lunch_dining</span>
+<span>Set Lunch to 1</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-subtle hover:bg-surface-dim font-label-md text-label-md text-text-primary transition-all flex items-center gap-1" onclick="bulkSetMeal('dinner', 1)" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary-container">dinner_dining</span>
+<span>Set Dinner to 1</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg bg-error-container/40 hover:bg-error-container font-label-md text-label-md text-error transition-all flex items-center gap-1" onclick="bulkResetDay()" type="button">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+<span>Reset Day</span>
+</button>
+</div>
+<!-- Quick Filter / Search within sheet -->
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-text-secondary text-[18px]">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 text-body-md font-body-md bg-surface-subtle rounded-lg text-text-primary placeholder:text-text-secondary focus:outline-hidden focus:bg-surface-card transition-all" id="member-search" oninput="filterMembers()" placeholder="Filter member or room..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Comprehensive Member Meal Ledger Table -->
+<div class="bg-surface-card rounded-xl shadow-xs overflow-hidden flex flex-col">
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse" id="meals-table">
+<thead>
+<tr class="bg-surface-subtle text-text-secondary font-label-sm text-label-sm uppercase tracking-wider select-none">
+<th class="py-space-md px-space-md w-12 text-center">#</th>
+<th class="py-space-md px-space-md min-w-[200px]">Member Details</th>
+<th class="py-space-md px-space-md min-w-[130px] text-center">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">bakery_dining</span>
+                  Breakfast
+                </span>
+</th>
+<th class="py-space-md px-space-md min-w-[130px] text-center">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">lunch_dining</span>
+                  Lunch
+                </span>
+</th>
+<th class="py-space-md px-space-md min-w-[130px] text-center">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary-container">dinner_dining</span>
+                  Dinner
+                </span>
+</th>
+<th class="py-space-md px-space-md min-w-[110px] text-center">Guest Count</th>
+<th class="py-space-md px-space-md min-w-[130px] text-right">Daily Meals</th>
+<th class="py-space-md px-space-md min-w-[100px] text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md divide-y divide-surface-subtle" id="meal-table-body">
+<!-- Row 1: Tanvir Hasan -->
+<tr class="member-row hover:bg-surface-subtle/50 transition-colors" data-id="1" data-name="Tanvir Hasan" data-room="Room 401">
+<td class="py-space-sm px-space-md text-center text-text-secondary font-label-sm text-label-sm">01</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<img class="w-8 h-8 rounded-[0.75rem] object-cover shrink-0" data-alt="Close up sharp portrait photograph of a young South Asian university student named Tanvir Hasan wearing a casual collared navy shirt, neutral indoor lighting, photorealistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHl2dp9nO-_QNdvTQEICSdl0sCOJ0qRdsezGqPIixP92sioDjUEwypTWyb9zT54Z4wNcb6SjnfjUkJIB8vSURyP3aS-1vQW9iTK0ckR1QV8zwyUS7G2ftns3RItskBoAVAcdtKcUdruNoIzjvr-KLVcfkj_4K5K3NEkbajJrA3KYBRVpaNPtV-3Z9ZxASgSERxb2lAs8wL4BztNLx5FT4FRIVQqzHZzQzdehwm6GI"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-text-primary font-semibold truncate flex items-center gap-1">
+                      Tanvir Hasan
+                      <span class="text-[10px] px-1 py-0.2 rounded-[0.125rem] bg-surface-mint-subtle text-primary font-bold">Manager</span>
+</span>
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Room 401 • Bed A</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 1, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-bf-1">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 1, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 1, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-lu-1">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 1, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 1, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-di-1">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 1, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-14 text-center py-1 bg-surface-subtle rounded-lg font-tabular-data text-tabular-data text-text-primary font-medium focus:bg-surface-card focus:outline-hidden" id="val-gu-1" max="10" min="0" onchange="recalculateTotals()" step="1" type="number" value="0"/>
+</td>
+<td class="py-space-sm px-space-md text-right font-headline-sm text-headline-sm text-text-primary tabular-nums" id="val-tot-1">3.0</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 text-text-secondary hover:text-error hover:bg-error-container/30 rounded-[0.125rem] transition-colors" onclick="zeroRow(1)" title="Mark Absent for day" type="button">
+<span class="material-symbols-outlined text-[18px]">person_off</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Mahir Faysal -->
+<tr class="member-row hover:bg-surface-subtle/50 transition-colors" data-id="2" data-name="Mahir Faysal" data-room="Room 401">
+<td class="py-space-sm px-space-md text-center text-text-secondary font-label-sm text-label-sm">02</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<img class="w-8 h-8 rounded-[0.75rem] object-cover shrink-0" data-alt="Profile headshot of a smiling Bengali university student Mahir Faysal wearing spectacles and a green hoodie, sharp focus, clean background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3tbRhMCKW6Q39eHteSr7Ivw611OVbY3mF4loTXsHUZxEixARwJZh1lDOs00pICIdmgwpj0aNwCWR_d5ejPLwfUba6F_edqbiMWm6k8yAgl08AJQ86Heslh8SBA117uyjnb2bc6OYYgO1_TpsZq9WBldfEJnlQ8xlPXIPXRpDGYdSSTTvHEAFLSE6wH7NBbn7rIqCxc-qKLosJZnjTZXi4KRhxCyWOZBMar_ZOSY8"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-text-primary font-semibold truncate">Mahir Faysal</span>
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Room 401 • Bed B</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 2, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-bf-2">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 2, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 2, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-lu-2">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 2, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 2, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-di-2">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 2, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-14 text-center py-1 bg-surface-subtle rounded-lg font-tabular-data text-tabular-data text-text-primary font-medium focus:bg-surface-card focus:outline-hidden" id="val-gu-2" max="10" min="0" onchange="recalculateTotals()" step="1" type="number" value="0"/>
+</td>
+<td class="py-space-sm px-space-md text-right font-headline-sm text-headline-sm text-text-primary tabular-nums" id="val-tot-2">3.0</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 text-text-secondary hover:text-error hover:bg-error-container/30 rounded-[0.125rem] transition-colors" onclick="zeroRow(2)" title="Mark Absent for day" type="button">
+<span class="material-symbols-outlined text-[18px]">person_off</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Rafiqul Islam (Dinner OFF reason test) -->
+<tr class="member-row hover:bg-surface-subtle/50 transition-colors" data-id="3" data-name="Rafiqul Islam" data-room="Room 402">
+<td class="py-space-sm px-space-md text-center text-text-secondary font-label-sm text-label-sm">03</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<img class="w-8 h-8 rounded-[0.75rem] object-cover shrink-0" data-alt="Portrait photo of Rafiqul Islam, middle 20s male with beard and grey t-shirt in student dorm environment, natural ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWtk-SXcJsNzUTklXWpnSwDpbSzFNpqJo7XmG-bQPRGm74RTypQ4zjEf53FR9wS7j8zKw-KXdO_Lt73tUIklP07VeEV6XfK7tOzJOZyVUx8io6AJTRrl6qSmjmn3Dmcphme8Ebu_UUngRxNiPYgZDbE7Q4FIRvS_O4WsOJ_VCd2E3Y2mGl8WWZ1_sEJb9z6XHu8Bw_E3SphRgS3YUEkTORVMjZ_yd92polhPouNyo"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-text-primary font-semibold truncate">Rafiqul Islam</span>
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Room 402 • Bed A</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 3, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-bf-3">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 3, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 3, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-lu-3">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 3, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 3, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-error font-semibold tabular-nums" id="val-di-3">0.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 3, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-14 text-center py-1 bg-surface-subtle rounded-lg font-tabular-data text-tabular-data text-text-primary font-medium focus:bg-surface-card focus:outline-hidden" id="val-gu-3" max="10" min="0" onchange="recalculateTotals()" step="1" type="number" value="0"/>
+</td>
+<td class="py-space-sm px-space-md text-right font-headline-sm text-headline-sm text-text-primary tabular-nums" id="val-tot-3">2.0</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 text-text-secondary hover:text-error hover:bg-error-container/30 rounded-[0.125rem] transition-colors" onclick="zeroRow(3)" title="Mark Absent for day" type="button">
+<span class="material-symbols-outlined text-[18px]">person_off</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Shafiur Rahman -->
+<tr class="member-row hover:bg-surface-subtle/50 transition-colors" data-id="4" data-name="Shafiur Rahman" data-room="Room 402">
+<td class="py-space-sm px-space-md text-center text-text-secondary font-label-sm text-label-sm">04</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<img class="w-8 h-8 rounded-[0.75rem] object-cover shrink-0" data-alt="Realistic clean photograph headshot of Shafiur Rahman, male university resident with neatly groomed hair, smiling gently in casual shirt." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeakEVTOFzTLFoxwY7DjR_w9w8heKceYx91lzO2v5AmwHuV1jqMCd-dnbpN1_ekcmmOlzYHEIccl_PjkArexfir8Z7qQlRI28ufsnmoLOJELv7tO6pDmP2cH0_Xw3nmGGmh2vu103o1oDOabJ-BaUAh8aszsa6hHA2OldmnW7GzidTKpjQpm2VYyl10nwfUaMCxF6OjKQuY29I-4Jn3He3oX9IsP3SKeW49xXkiog"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-text-primary font-semibold truncate">Shafiur Rahman</span>
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Room 402 • Bed B</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 4, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-bf-4">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 4, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 4, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-lu-4">1.5</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 4, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 4, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-di-4">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 4, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-14 text-center py-1 bg-surface-subtle rounded-lg font-tabular-data text-tabular-data text-text-primary font-medium focus:bg-surface-card focus:outline-hidden" id="val-gu-4" max="10" min="0" onchange="recalculateTotals()" step="1" type="number" value="0"/>
+</td>
+<td class="py-space-sm px-space-md text-right font-headline-sm text-headline-sm text-text-primary tabular-nums" id="val-tot-4">3.5</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 text-text-secondary hover:text-error hover:bg-error-container/30 rounded-[0.125rem] transition-colors" onclick="zeroRow(4)" title="Mark Absent for day" type="button">
+<span class="material-symbols-outlined text-[18px]">person_off</span>
+</button>
+</td>
+</tr>
+<!-- Row 5: Naimur Rahman -->
+<tr class="member-row hover:bg-surface-subtle/50 transition-colors" data-id="5" data-name="Naimur Rahman" data-room="Room 403">
+<td class="py-space-sm px-space-md text-center text-text-secondary font-label-sm text-label-sm">05</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<img class="w-8 h-8 rounded-[0.75rem] object-cover shrink-0" data-alt="Portrait photo of Naimur Rahman, young male South Asian software student wearing a black t-shirt, studio lighting, crisp background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZc_Afzan3vY6NPEsyEru3ZKPTMXALlsvcsz9puAw7bOEjn7Id9n8jipzF9IiQXlK3i9Zi9aDK2o0FwY8hhb3L3pd2RJ39AKo68GDkEXEXXMZk47ZIQZp8zCT8zAoT_KnHxPKKxBPomKkezTkCWNlQR_5Ju1zOm7uxJ6qfJYCtGaO4lJTjc1ea_lw8w3evUaAjBc9NBfvvpjL_VMrf_2jHRa9E6i0XSHVBibkYUaU"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-text-primary font-semibold truncate">Naimur Rahman</span>
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Room 403 • Bed A</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 5, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-bf-5">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 5, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 5, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-lu-5">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 5, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 5, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-di-5">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 5, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-14 text-center py-1 bg-surface-subtle rounded-lg font-tabular-data text-tabular-data text-text-primary font-medium focus:bg-surface-card focus:outline-hidden" id="val-gu-5" max="10" min="0" onchange="recalculateTotals()" step="1" type="number" value="1"/>
+</td>
+<td class="py-space-sm px-space-md text-right font-headline-sm text-headline-sm text-text-primary tabular-nums" id="val-tot-5">4.0</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 text-text-secondary hover:text-error hover:bg-error-container/30 rounded-[0.125rem] transition-colors" onclick="zeroRow(5)" title="Mark Absent for day" type="button">
+<span class="material-symbols-outlined text-[18px]">person_off</span>
+</button>
+</td>
+</tr>
+<!-- Row 6: Zillur Rahman -->
+<tr class="member-row hover:bg-surface-subtle/50 transition-colors" data-id="6" data-name="Zillur Rahman" data-room="Room 403">
+<td class="py-space-sm px-space-md text-center text-text-secondary font-label-sm text-label-sm">06</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<img class="w-8 h-8 rounded-[0.75rem] object-cover shrink-0" data-alt="Portrait photo of Zillur Rahman, athletic build student in a maroon polo shirt, warm indoor room lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChC5q2lZejg6RyImZ9AlLYPAw5ZEB3QrkYZnZ5l3DPsojGvL5rmyUBENLV6m_Srgw-M9rufxKNEKhe5pbNGW5wMTnUDb8EwbeUq71dblUpD3q_s0_Bf9I3gqaEplaXcUjE3NgCxZ0rsgZzWSBeyxJCMugu8FtbWT5uDtPWiQcaqq-MwPhUulPbvamOmdqVw3hkEAlO0SomK1yYTRAjpXlnudWa2-G2RAkulDpeRgA"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-text-primary font-semibold truncate">Zillur Rahman</span>
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Room 403 • Bed B</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 6, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-bf-6">0.5</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 6, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 6, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-lu-6">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 6, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 6, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-di-6">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 6, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-14 text-center py-1 bg-surface-subtle rounded-lg font-tabular-data text-tabular-data text-text-primary font-medium focus:bg-surface-card focus:outline-hidden" id="val-gu-6" max="10" min="0" onchange="recalculateTotals()" step="1" type="number" value="0"/>
+</td>
+<td class="py-space-sm px-space-md text-right font-headline-sm text-headline-sm text-text-primary tabular-nums" id="val-tot-6">2.5</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 text-text-secondary hover:text-error hover:bg-error-container/30 rounded-[0.125rem] transition-colors" onclick="zeroRow(6)" title="Mark Absent for day" type="button">
+<span class="material-symbols-outlined text-[18px]">person_off</span>
+</button>
+</td>
+</tr>
+<!-- Row 7: Kazi Anisur -->
+<tr class="member-row hover:bg-surface-subtle/50 transition-colors" data-id="7" data-name="Kazi Anisur" data-room="Room 404">
+<td class="py-space-sm px-space-md text-center text-text-secondary font-label-sm text-label-sm">07</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<img class="w-8 h-8 rounded-[0.75rem] object-cover shrink-0" data-alt="Portrait photography of young male resident Kazi Anisur wearing round wire spectacles and light blue denim jacket." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZGEWotCRYydLV00AdWLwOqRnypkQxCirsLwsqvR-cPVVYF9R5m_tnd8AqXlN0ecAfvmEqN5d69VO6TxhcI0X9W6JvQxm6VdiDqgnnLs1Y_fi24Ky3xJf1RmgvOxGuaI9j4S47x7NH-bqpPrzb4bu6jc5VumA_IUtTOaCySY1C_dWHF6JUngZZgxXqJNwiAe_wmK4pRi5PU30jnB5Byr71SRpwzfNgaW6uOKNH9qk"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-text-primary font-semibold truncate">Kazi Anisur</span>
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Room 404 • Bed A</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 7, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-bf-7">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 7, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 7, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-lu-7">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 7, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 7, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-di-7">2.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 7, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-14 text-center py-1 bg-surface-subtle rounded-lg font-tabular-data text-tabular-data text-text-primary font-medium focus:bg-surface-card focus:outline-hidden" id="val-gu-7" max="10" min="0" onchange="recalculateTotals()" step="1" type="number" value="0"/>
+</td>
+<td class="py-space-sm px-space-md text-right font-headline-sm text-headline-sm text-text-primary tabular-nums" id="val-tot-7">4.0</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 text-text-secondary hover:text-error hover:bg-error-container/30 rounded-[0.125rem] transition-colors" onclick="zeroRow(7)" title="Mark Absent for day" type="button">
+<span class="material-symbols-outlined text-[18px]">person_off</span>
+</button>
+</td>
+</tr>
+<!-- Row 8: Tariqul Jamil -->
+<tr class="member-row hover:bg-surface-subtle/50 transition-colors" data-id="8" data-name="Tariqul Jamil" data-room="Room 404">
+<td class="py-space-sm px-space-md text-center text-text-secondary font-label-sm text-label-sm">08</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<img class="w-8 h-8 rounded-[0.75rem] object-cover shrink-0" data-alt="Portrait photo headshot of Tariqul Jamil, Bengali student hostel boarder with a quiet smile, wearing a dark olive polo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgu2_n0c5E4TVTEnE4nh3t7nT1LM2LCKmY3MiLcA9q0YqizUw8k1tFZSPlilgPRIuOwRq1B9ZPHzmc2Tl8e-Um2FgQaGNJ_mR1rJGMxh2RM0lHPwmY6MBbINA2R5E9ROGzXwYnJ4ardgh_1IObc89ZoMzB8jmE-3ccF-66IeWj22il3oXQPSS_5kBAI3hki94d2PD6By8cu6CbniHgkHvIe3MZly7ckUxZIpSoSUs"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-text-primary font-semibold truncate">Tariqul Jamil</span>
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Room 404 • Bed B</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 8, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-bf-8">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 8, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 8, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-lu-8">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 8, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 8, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-di-8">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 8, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-14 text-center py-1 bg-surface-subtle rounded-lg font-tabular-data text-tabular-data text-text-primary font-medium focus:bg-surface-card focus:outline-hidden" id="val-gu-8" max="10" min="0" onchange="recalculateTotals()" step="1" type="number" value="0"/>
+</td>
+<td class="py-space-sm px-space-md text-right font-headline-sm text-headline-sm text-text-primary tabular-nums" id="val-tot-8">3.0</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 text-text-secondary hover:text-error hover:bg-error-container/30 rounded-[0.125rem] transition-colors" onclick="zeroRow(8)" title="Mark Absent for day" type="button">
+<span class="material-symbols-outlined text-[18px]">person_off</span>
+</button>
+</td>
+</tr>
+<!-- Row 9: Ashikur Mahmud -->
+<tr class="member-row hover:bg-surface-subtle/50 transition-colors" data-id="9" data-name="Ashikur Mahmud" data-room="Room 405">
+<td class="py-space-sm px-space-md text-center text-text-secondary font-label-sm text-label-sm">09</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<img class="w-8 h-8 rounded-[0.75rem] object-cover shrink-0" data-alt="Portrait photography of Ashikur Mahmud, Asian college guy wearing a bright mustard crewneck sweatshirt, daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfGeDXRH-e7Egip8CSbqgfPfgwoP5-SeN_AGv8XGUYz5ZUV0Sy1BQo1Zq1OKeP9Fq6ZErVzqZ8VC_BP6fXQ_4Ipvd1eD6e__SnwgVkqdfXk-dPP1BE8HcX2aZOhFc7JcrHd4yFduYKnsQKNWpSOJaoxvVqZlIm02CKVIJ5m4rxKiXfkDcnTQUoeGFMJYOpqspir8jfE-JW-LRGR3yEo8u2OUZELGKkcDp0XJv4Hwo"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-text-primary font-semibold truncate">Ashikur Mahmud</span>
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Room 405 • Bed A</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 9, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-bf-9">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 9, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 9, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-lu-9">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 9, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 9, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-di-9">1.5</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 9, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-14 text-center py-1 bg-surface-subtle rounded-lg font-tabular-data text-tabular-data text-text-primary font-medium focus:bg-surface-card focus:outline-hidden" id="val-gu-9" max="10" min="0" onchange="recalculateTotals()" step="1" type="number" value="0"/>
+</td>
+<td class="py-space-sm px-space-md text-right font-headline-sm text-headline-sm text-text-primary tabular-nums" id="val-tot-9">3.5</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 text-text-secondary hover:text-error hover:bg-error-container/30 rounded-[0.125rem] transition-colors" onclick="zeroRow(9)" title="Mark Absent for day" type="button">
+<span class="material-symbols-outlined text-[18px]">person_off</span>
+</button>
+</td>
+</tr>
+<!-- Row 10: Minhajul Abedin -->
+<tr class="member-row hover:bg-surface-subtle/50 transition-colors" data-id="10" data-name="Minhajul Abedin" data-room="Room 405">
+<td class="py-space-sm px-space-md text-center text-text-secondary font-label-sm text-label-sm">10</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<img class="w-8 h-8 rounded-[0.75rem] object-cover shrink-0" data-alt="Portrait photo of Minhajul Abedin, male engineering student with short haircut, smiling softly wearing an off-white henley." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrO-XTOWfmVSWPRnxL3vQKQWMIdTkXn89i_glthbl225z4wBZ8JaxkAhX_av8jDso6ThKvFDYscFLQ-psvUveDbzb-b_5oCYVdghcQfxieP7jqDYHeCwaYovK3G2ZeGRsbcCvBiROPjWtwy2YlWyrnd8s11R6nRRlzAEfqJsDNS_p5kTdwnX6i4IADOmA87iqFLuMLQKlK4G2uQYzjTitlhe72WuHnwujr23s8Rmc"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-text-primary font-semibold truncate">Minhajul Abedin</span>
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Room 405 • Bed B</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 10, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-bf-10">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 10, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 10, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-lu-10">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 10, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 10, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-di-10">1.5</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 10, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-14 text-center py-1 bg-surface-subtle rounded-lg font-tabular-data text-tabular-data text-text-primary font-medium focus:bg-surface-card focus:outline-hidden" id="val-gu-10" max="10" min="0" onchange="recalculateTotals()" step="1" type="number" value="0"/>
+</td>
+<td class="py-space-sm px-space-md text-right font-headline-sm text-headline-sm text-text-primary tabular-nums" id="val-tot-10">3.5</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 text-text-secondary hover:text-error hover:bg-error-container/30 rounded-[0.125rem] transition-colors" onclick="zeroRow(10)" title="Mark Absent for day" type="button">
+<span class="material-symbols-outlined text-[18px]">person_off</span>
+</button>
+</td>
+</tr>
+<!-- Row 11: Farhan Shakil -->
+<tr class="member-row hover:bg-surface-subtle/50 transition-colors" data-id="11" data-name="Farhan Shakil" data-room="Room 406">
+<td class="py-space-sm px-space-md text-center text-text-secondary font-label-sm text-label-sm">11</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<img class="w-8 h-8 rounded-[0.75rem] object-cover shrink-0" data-alt="Portrait photography of young male student Farhan Shakil wearing a charcoal zip hoodie, warm soft library background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTAXyfTxU6AIQRlucxAWwnLEW6Ejq_uiW4vIox9R7sl-xhPiPScNqSCisxJsybDf8w4NwKaW0ecD-feX5kkKU8y7A6i0UHlyfE-mmOX2EuNknqE0OmTszfFXG7sZZJh7Y0Wk0B2ugDCPkztw53TCWGi55t377LvbM3hTPgV3JYSxe52cxaeiimWKqcxnv5hym4uGmUOfr6g81WUf0tDkQpFaYyE16nn2mWZQ36gB8"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-text-primary font-semibold truncate">Farhan Shakil</span>
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Room 406 • Bed A</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 11, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-bf-11">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 11, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 11, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-lu-11">1.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 11, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 11, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-di-11">1.5</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 11, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-14 text-center py-1 bg-surface-subtle rounded-lg font-tabular-data text-tabular-data text-text-primary font-medium focus:bg-surface-card focus:outline-hidden" id="val-gu-11" max="10" min="0" onchange="recalculateTotals()" step="1" type="number" value="0"/>
+</td>
+<td class="py-space-sm px-space-md text-right font-headline-sm text-headline-sm text-text-primary tabular-nums" id="val-tot-11">3.5</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 text-text-secondary hover:text-error hover:bg-error-container/30 rounded-[0.125rem] transition-colors" onclick="zeroRow(11)" title="Mark Absent for day" type="button">
+<span class="material-symbols-outlined text-[18px]">person_off</span>
+</button>
+</td>
+</tr>
+<!-- Row 12: Salman Farsi -->
+<tr class="member-row hover:bg-surface-subtle/50 transition-colors" data-id="12" data-name="Salman Farsi" data-room="Room 406">
+<td class="py-space-sm px-space-md text-center text-text-secondary font-label-sm text-label-sm">12</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<img class="w-8 h-8 rounded-[0.75rem] object-cover shrink-0" data-alt="Portrait shot of Salman Farsi, smiling male young adult hostel resident with stylish hair in maroon cotton button-down shirt." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6f-RtnzgOm5RkFsXiIDyGv-0oNPe5R_R9S2Anx_uZ5EoYhlmXFY2xdg4yTrr446_iNSs3WqLplatZ5-2PfUA9Cs_tGrV-dDP-HwyqRlHnPN7G13mRGUDDhIvOyw5zqnILTge0Dt9g6Vc2kOT9__mkq7PAFb_-xaiDPdqiY3PLWRZh6KjwOOrmmsy2EAmab3Dn_Witc8SHmlVpkSxfCfTqn-Khbv35520wYrA4R1c"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-text-primary font-semibold truncate">Salman Farsi</span>
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Room 406 • Bed B</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 12, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-bf-12">1.5</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('bf', 12, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 12, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-lu-12">2.0</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('lu', 12, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center justify-center bg-surface-subtle rounded-lg p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 12, -0.5)" type="button">-</button>
+<span class="w-10 text-center font-tabular-data text-tabular-data text-text-primary font-semibold tabular-nums" id="val-di-12">1.5</span>
+<button class="w-6 h-6 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-card rounded-[0.125rem] transition-colors text-sm font-bold" onclick="stepVal('di', 12, 0.5)" type="button">+</button>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-14 text-center py-1 bg-surface-subtle rounded-lg font-tabular-data text-tabular-data text-text-primary font-medium focus:bg-surface-card focus:outline-hidden" id="val-gu-12" max="10" min="0" onchange="recalculateTotals()" step="1" type="number" value="0"/>
+</td>
+<td class="py-space-sm px-space-md text-right font-headline-sm text-headline-sm text-text-primary tabular-nums" id="val-tot-12">5.0</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 text-text-secondary hover:text-error hover:bg-error-container/30 rounded-[0.125rem] transition-colors" onclick="zeroRow(12)" title="Mark Absent for day" type="button">
+<span class="material-symbols-outlined text-[18px]">person_off</span>
+</button>
+</td>
+</tr>
+</tbody>
+<!-- Ledger Tabular Footnote & Summary Row -->
+<tfoot class="bg-surface-subtle font-tabular-data text-tabular-data text-text-primary border-t-2 border-surface-dim">
+<tr class="font-bold">
+<td class="py-space-md px-space-md text-right uppercase tracking-wider text-text-secondary font-label-sm text-label-sm" colspan="2">
+                Day Aggregate (12 Members)
+              </td>
+<td class="py-space-md px-space-md text-center font-headline-sm text-headline-sm text-primary tabular-nums" id="sum-bf">11.0</td>
+<td class="py-space-md px-space-md text-center font-headline-sm text-headline-sm text-secondary tabular-nums" id="sum-lu">13.5</td>
+<td class="py-space-md px-space-md text-center font-headline-sm text-headline-sm text-primary-container tabular-nums" id="sum-di">14.0</td>
+<td class="py-space-md px-space-md text-center font-headline-sm text-headline-sm text-text-primary tabular-nums" id="sum-gu">1.0</td>
+<td class="py-space-md px-space-md text-right font-headline-md text-headline-md text-secondary tabular-nums" id="sum-grand">38.5</td>
+<td class="py-space-md px-space-md text-center text-label-sm text-text-secondary">Meals</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+</div>
+<!-- TAB 2: MEAL REQUESTS & AUTO RULES (Hidden by default) -->
+<div class="hidden flex-col w-full space-y-space-lg" id="tab-content-requests">
+<!-- Quick Request Context Header -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-xl bg-surface-mint-subtle flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[24px]">notifications_active</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Member Self-Service Requests</h2>
+<p class="font-body-md text-body-md text-text-secondary">Requests submitted before the 10:00 AM cutoff automatically update daily headcounts.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm text-label-sm text-text-secondary bg-surface-subtle px-3 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-status-warning">schedule</span>
+<span>Cut-offs: Lunch 10:00 AM | Dinner 04:00 PM</span>
+</div>
+</div>
+<!-- Outstanding Action Items Queue -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Request Item 1 -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-xs flex flex-col justify-between transition-all" id="request-card-1">
+<div>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm px-2 py-0.5 rounded-[0.75rem] bg-surface-emerald-subtle text-secondary font-semibold">
+<span class="w-1.5 h-1.5 rounded-[0.75rem] bg-secondary"></span> Meal Addition
+            </span>
+<span class="font-label-sm text-label-sm text-text-secondary">Today, 08:42 AM</span>
+</div>
+<div class="flex items-center gap-space-sm mt-space-sm">
+<img class="w-10 h-10 rounded-[0.75rem] object-cover shrink-0" data-alt="Portrait photograph of young university student Mahir Faysal, casual attire with spectacles, warm student hostel vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCigr3SE7jl_onEszLrSS1zgdHFsnnXpl4tPdeD4dCxZDDMKkzIrzEb7H3Y4yxzVkqnTWcZHVMtI9Ig1hw6fbcbVJYWKpusXhz5cuh9XHQNINcSzDoIaDdUgJJN6XxvtetiJMHOy8eM7E4319FRxta4M6Am-_DKoh5k8a4KlIzgCgnirhRvPnrhG7wu4CF1o9zVRpIgoVLNElWRI7v7CbM3mA7dpJb2xdd0e2-s-HQ"/>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary">Mahir Faysal</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Room 401 • Bed B</span>
+</div>
+</div>
+<div class="mt-space-md p-space-sm bg-surface-subtle rounded-lg flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Meal Affected</span>
+<div class="flex items-center gap-1.5 text-text-primary font-bold font-body-md mt-0.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">lunch_dining</span>
+<span>Lunch (Turn ON: +1.0)</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Notice Note</span>
+<span class="block font-body-md text-body-md text-text-primary font-medium">"Classes rescheduled, lunch in mess."</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm mt-space-md pt-space-sm border-t border-surface-subtle">
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-primary hover:bg-surface-tint text-on-primary font-label-md text-label-md transition-colors flex items-center justify-center gap-1" onclick="resolveRequest(1, 'approved', 'Mahir Faysal Lunch added')" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Approve Request</span>
+</button>
+<button class="py-1.5 px-3 rounded-lg bg-surface-subtle hover:bg-error-container hover:text-error text-text-secondary font-label-md text-label-md transition-colors flex items-center justify-center gap-1" onclick="resolveRequest(1, 'rejected', 'Mahir Faysal Lunch denied')" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+<span>Reject</span>
+</button>
+</div>
+</div>
+<!-- Request Item 2 -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-xs flex flex-col justify-between transition-all" id="request-card-2">
+<div>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm px-2 py-0.5 rounded-[0.75rem] bg-error-container/60 text-error font-semibold">
+<span class="w-1.5 h-1.5 rounded-[0.75rem] bg-error"></span> Meal Cancellation
+            </span>
+<span class="font-label-sm text-label-sm text-text-secondary">Today, 09:15 AM</span>
+</div>
+<div class="flex items-center gap-space-sm mt-space-sm">
+<img class="w-10 h-10 rounded-[0.75rem] object-cover shrink-0" data-alt="Portrait photo of hostel boarder Rafiqul Islam, 24 years old, neutral facial expression, dark jacket." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjIEjW6T92PLaW9dzYgI8-A_ATi2-svXiQ2pbqYvh55jpwh7hKNkFTLAKMRnbgrktoGdlnQOMuFFCS6NQab5bmZybdUyabMSN2u-lQhUO0xfQQnJ_7NHU3JP4B4qEpKAfcRm3woKQSV61vtedlOKhMpIFP91JHy_-FkPqjnNVruMhNPL1IVCB36mWYeyHTZDFaLMXVFtLeDk_N7UPWkVhJAVzjfbHMPfDktaRExGg"/>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary">Rafiqul Islam</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Room 402 • Bed A</span>
+</div>
+</div>
+<div class="mt-space-md p-space-sm bg-surface-subtle rounded-lg flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Meal Affected</span>
+<div class="flex items-center gap-1.5 text-text-primary font-bold font-body-md mt-0.5">
+<span class="material-symbols-outlined text-error text-[18px]">dinner_dining</span>
+<span>Dinner (Turn OFF: -1.0)</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Reason Provided</span>
+<span class="block font-body-md text-body-md text-text-primary font-medium">"Attending Family dinner outside."</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm mt-space-md pt-space-sm border-t border-surface-subtle">
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-primary hover:bg-surface-tint text-on-primary font-label-md text-label-md transition-colors flex items-center justify-center gap-1" onclick="resolveRequest(2, 'approved', 'Rafiqul dinner dropped to 0')" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Approve &amp; Zero Dinner</span>
+</button>
+<button class="py-1.5 px-3 rounded-lg bg-surface-subtle hover:bg-error-container hover:text-error text-text-secondary font-label-md text-label-md transition-colors flex items-center justify-center gap-1" onclick="resolveRequest(2, 'rejected', 'Rafiqul dinner request dismissed')" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+<span>Reject</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Automatic Scheduling Rules Card -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-xs">
+<div class="flex items-center justify-between mb-space-md">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Standing Weekly Default Rules</h3>
+<p class="font-body-md text-body-md text-text-secondary">Recurring auto-fills applied at midnight if no custom daily changes occur.</p>
+</div>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-subtle hover:bg-surface-dim text-text-primary font-label-md text-label-md font-semibold transition-colors" type="button">
+          Configure Default Template
+        </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pt-space-sm">
+<div class="p-space-sm bg-surface-subtle rounded-lg flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[24px]">toggle_on</span>
+<div>
+<span class="font-label-md text-label-md text-text-primary font-bold block">Friday Feast Mode</span>
+<span class="font-body-sm text-body-sm text-text-secondary">All lunch tokens locked at 1.5 default count.</span>
+</div>
+</div>
+<div class="p-space-sm bg-surface-subtle rounded-lg flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[24px]">lock_clock</span>
+<div>
+<span class="font-label-md text-label-md text-text-primary font-bold block">Late Fine Grace Limit</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Modifications after cut-off charge ৳ 20 fine.</span>
+</div>
+</div>
+<div class="p-space-sm bg-surface-subtle rounded-lg flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary-container text-[24px]">shield</span>
+<div>
+<span class="font-label-md text-label-md text-text-primary font-bold block">Negative Balance Guard</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Members with dues &gt; ৳ 1,500 blocked from auto-adding.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Execution Footer Bar -->
+<div class="fixed bottom-4 left-4 right-4 md:left-72 md:right-8 z-40">
+<div class="bg-surface-card rounded-xl p-space-md shadow-xl flex flex-col sm:flex-row items-center justify-between gap-space-md border border-surface-subtle">
+<div class="flex items-center gap-space-md w-full sm:w-auto">
+<div class="w-10 h-10 rounded-[0.75rem] bg-surface-emerald-subtle flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-text-primary">Ready to Reconcile</span>
+<span class="px-2 py-0.5 rounded-[0.75rem] bg-surface-mint-subtle text-primary font-label-sm text-label-sm font-bold">Unsaved Edits</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary">12 tenants recorded • Total: <strong class="text-text-primary" id="bar-total-meals">38.5 meals</strong></span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm w-full sm:w-auto justify-end">
+<button class="px-space-md py-2 rounded-lg bg-surface-subtle hover:bg-surface-dim font-label-md text-label-md text-text-primary transition-all" onclick="bulkSetAll(1)" type="button">
+          Discard Changes
+        </button>
+<button class="flex-1 sm:flex-none px-space-lg py-2 rounded-lg bg-primary hover:bg-surface-tint text-on-primary font-label-md text-label-md font-semibold transition-all shadow-md flex items-center justify-center gap-1.5" onclick="saveMealsConfirm()" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Save Daily Meals</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Toast Notification Overlay -->
+<div class="fixed top-20 right-8 z-50 bg-inverse-surface text-inverse-on-surface px-space-md py- space-sm rounded-xl shadow-lg transition-all duration-300 opacity-0 pointer-events-none translate-y-2 flex items-center gap-space-sm" id="toast-notify">
+<span class="material-symbols-outlined text-[20px] text-primary-fixed" id="toast-icon">check_circle</span>
+<span class="font-body-md text-body-md font-medium" id="toast-msg">Daily meals successfully logged to ledger!</span>
+</div>
+</div>
+</main>

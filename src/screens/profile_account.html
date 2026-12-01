@@ -1,0 +1,339 @@
+<main class="relative pt-16 bg-surface-canvas min-h-screen w-full px-space-xl py-space-lg"><div class="flex flex-col w-full pb-16">
+<!-- Top Breadcrumb & Action Bar -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+<div class="flex flex-col gap-1">
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">My Profile &amp; Account</h1>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="px-space-md py-space-sm rounded-lg bg-surface-subtle text-text-primary hover:bg-surface-variant/40 font-label-md text-label-md transition-colors shadow-xs" type="button">
+        Discard
+      </button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md transition-all shadow-xs" id="save-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span>Save Changes</span>
+</button>
+</div>
+</section>
+<!-- Two-Column Master Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- LEFT COLUMN (8 Columns) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Card 1: Personal Details & Identity -->
+<section class="bg-surface-card rounded-xl p-space-xl shadow-xs relative overflow-hidden">
+<div class="flex items-center justify-between pb-space-md mb-space-lg bg-surface-subtle/40 -mx-space-xl -mt-space-xl px-space-xl pt-space-lg">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">badge</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Personal Details &amp; Identity</h2>
+</div>
+</div>
+<span class="px-space-sm py-space-xs rounded-[0.75rem] bg-surface-mint-subtle text-secondary font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-[0.75rem] bg-secondary"></span> Verified Resident
+          </span>
+</div>
+<!-- Avatar & Quick Bio Row -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-space-lg pb-space-lg mb-space-lg bg-surface-canvas p-space-md rounded-lg">
+<div class="relative shrink-0 group cursor-pointer">
+<img class="w-20 h-20 rounded-[0.75rem] object-cover shadow-xs ring-2 ring-primary/20 group-hover:opacity-90 transition-opacity" data-alt="Sharp high-contrast editorial portrait photograph of Tanvir Hasan, a 23-year-old South Asian male university student wearing clean minimal dark casual attire against a clean architectural concrete studio wall, soft rim lighting, natural skin texture, realistic and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPMU9gblBqjSwdudTqCWfSMGlNBTPUwmkDDF0f22BEfUyBzXfcjZUXAt1K6v_4sEM8feumRpU8uPAsXgFAEA1-JSQFvq2KmDMcNigwpfY-sfdkO3_f_VGZFiuMA0OG3Bb8LU1RyQg9X0QbCd2RihbfFjRel3ifCX7CSX4EKvMWCWbdC8zclR6tggFtKe1Bf5McJLLu71xmIhUfoKF82tCpdFi5YFsFLcohI2y_a88"/>
+<button class="absolute bottom-0 right-0 p-1.5 bg-primary text-on-primary rounded-[0.75rem] shadow-md hover:bg-primary-container transition-transform hover:scale-105" title="Update Profile Picture" type="button">
+<span class="material-symbols-outlined text-[15px] block">photo_camera</span>
+</button>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-headline-sm text-headline-sm text-text-primary">Tanvir Hasan</span>
+<span class="px-space-xs py-0.5 rounded-[0.125rem] bg-primary/10 text-primary font-label-sm text-label-sm">Manager</span>
+<span class="px-space-xs py-0.5 rounded-[0.125rem] bg-surface-subtle text-text-secondary font-label-sm text-label-sm">Room 402-A</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Resident since Jan 2023 · Department of Computer Science &amp; Engineering, University of Dhaka</p>
+</div>
+</div>
+<!-- Form Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Full Name -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-text-primary font-medium">Full Name</label>
+<input class="h-9 px-space-sm rounded-[0.125rem] bg-surface-card text-text-primary font-body-md text-body-md focus:bg-surface-subtle transition-all outline-hidden" type="text" value="Tanvir Hasan"/>
+</div>
+<!-- Email with Google Identity Badge -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-text-primary font-medium">Account Email</label>
+<span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-1">
+<svg class="w-3 h-3" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"></path>
+</svg>
+                Google Synced
+              </span>
+</div>
+<input class="h-9 px-space-sm rounded-[0.125rem] bg-surface-subtle text-text-secondary font-tabular-data text-tabular-data outline-hidden cursor-not-allowed" readonly="" type="email" value="tanvir.hasan.mess@gmail.com"/>
+</div>
+<!-- Phone Number -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-text-primary font-medium">Personal Phone</label>
+</div>
+<div class="relative flex items-center">
+<input class="w-full h-9 px-space-sm rounded-[0.125rem] bg-surface-card text-text-primary font-tabular-data text-tabular-data focus:bg-surface-subtle outline-hidden" type="tel" value="+880 1711-904581"/>
+</div>
+</div>
+<!-- Emergency Contact -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-text-primary font-medium">Emergency / Guardian Phone</label>
+<span class="font-label-sm text-label-sm text-text-secondary">Brother (Farhan Hasan)</span>
+</div>
+<input class="h-9 px-space-sm rounded-[0.125rem] bg-surface-card text-text-primary font-tabular-data text-tabular-data focus:bg-surface-subtle outline-hidden" type="tel" value="+880 1819-223344"/>
+</div>
+<!-- Academic ID -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-text-primary font-medium">Student / University Roll ID</label>
+<input class="h-9 px-space-sm rounded-[0.125rem] bg-surface-card text-text-primary font-tabular-data text-tabular-data focus:bg-surface-subtle outline-hidden" type="text" value="DU / CSE / 2020-412"/>
+</div>
+<!-- Permanent Address -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-text-primary font-medium">Permanent Home Address</label>
+<input class="h-9 px-space-sm rounded-[0.125rem] bg-surface-card text-text-primary font-body-md text-body-md focus:bg-surface-subtle outline-hidden" placeholder="Dhanmondi, Dhaka - 1205" type="text" value="House 12, Road 4, Dhanmondi, Dhaka - 1205"/>
+</div>
+</div>
+</section>
+<!-- Card 2: Mess Residency & Accommodation Structure -->
+<section class="bg-surface-card rounded-xl p-space-xl shadow-xs relative">
+<div class="flex items-center justify-between pb-space-md mb-space-lg bg-surface-subtle/40 -mx-space-xl -mt-space-xl px-space-xl pt-space-lg">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">roofing</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Mess Residency &amp; Role</h2>
+</div>
+</div>
+<span class="px-space-sm py-space-xs rounded-[0.75rem] bg-surface-emerald-subtle text-primary font-label-sm text-label-sm font-semibold">
+            Oct–Dec 2024 Cycle
+          </span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-space-md mb-space-lg">
+<!-- Room Info -->
+<div class="p-space-md rounded-lg bg-surface-canvas flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">Unit &amp; Allocation</span>
+<span class="font-tabular-data text-headline-sm text-text-primary font-semibold">Room 402-A</span>
+<span class="font-body-sm text-body-sm text-text-secondary">North Window Seat · Single Bed</span>
+</div>
+<!-- Tenure -->
+<div class="p-space-md rounded-lg bg-surface-canvas flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">Managerial Term</span>
+<span class="font-tabular-data text-headline-sm text-primary font-semibold">Q4 2024</span>
+<span class="font-body-sm text-body-sm text-text-secondary">01 Oct 2024 – 31 Dec 2024</span>
+</div>
+<!-- Audit Level -->
+<div class="p-space-md rounded-lg bg-surface-canvas flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">Governance Rights</span>
+<span class="font-tabular-data text-headline-sm text-secondary font-semibold">Full Admin</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Bazar, Ledger &amp; Seat Authority</span>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-mint-subtle/80 flex items-start gap-space-md">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5">verified_user</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md text-on-secondary-fixed font-semibold">Audit Level: Full Administrative Access</span>
+<p class="font-body-sm text-body-sm text-text-secondary">As the current elected manager of Greenwood Hall - Flat 4B, you have write access to daily bazar entry approvals, guest meal surcharges, and monthly cycle reconciliations.</p>
+</div>
+</div>
+</section>
+<!-- Card 3: Dining & Meal Preferences (Mess Automation) -->
+<section class="bg-surface-card rounded-xl p-space-xl shadow-xs">
+<div class="flex items-center justify-between pb-space-md mb-space-lg bg-surface-subtle/40 -mx-space-xl -mt-space-xl px-space-xl pt-space-lg">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">restaurant_menu</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Dining &amp; Meal Automation</h2>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary">Auto-applied daily at 10:00 PM</span>
+</div>
+<!-- Meal Schedule Stepper / Toggles -->
+<div class="flex flex-col gap-space-sm mb-space-lg">
+<label class="font-label-md text-label-md text-text-primary font-medium">Default Daily Schedule (Auto-Turn On)</label>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<!-- Breakfast -->
+<label class="flex items-center justify-between p-space-md rounded-lg bg-surface-canvas hover:bg-surface-mint-subtle/50 transition-colors cursor-pointer group">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">free_breakfast</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary font-medium">Breakfast</span>
+<span class="font-label-sm text-label-sm text-text-secondary">08:00 - 09:30 AM</span>
+</div>
+</div>
+<input checked="" class="w-4 h-4 rounded-[0.125rem] text-primary focus:ring-primary/20 accent-primary cursor-pointer" type="checkbox"/>
+</label>
+<!-- Lunch -->
+<label class="flex items-center justify-between p-space-md rounded-lg bg-surface-canvas hover:bg-surface-mint-subtle/50 transition-colors cursor-pointer group">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">lunch_dining</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary font-medium">Lunch</span>
+<span class="font-label-sm text-label-sm text-text-secondary">01:30 - 03:00 PM</span>
+</div>
+</div>
+<input checked="" class="w-4 h-4 rounded-[0.125rem] text-primary focus:ring-primary/20 accent-primary cursor-pointer" type="checkbox"/>
+</label>
+<!-- Dinner -->
+<label class="flex items-center justify-between p-space-md rounded-lg bg-surface-canvas hover:bg-surface-mint-subtle/50 transition-colors cursor-pointer group">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">dinner_dining</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary font-medium">Dinner</span>
+<span class="font-label-sm text-label-sm text-text-secondary">08:30 - 10:00 PM</span>
+</div>
+</div>
+<input checked="" class="w-4 h-4 rounded-[0.125rem] text-primary focus:ring-primary/20 accent-primary cursor-pointer" type="checkbox"/>
+</label>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Dietary Restrictions -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-text-primary font-medium">Dietary Restrictions &amp; Notes</label>
+<input class="h-9 px-space-sm rounded-[0.125rem] bg-surface-card text-text-primary font-body-md text-body-md focus:bg-surface-subtle outline-hidden" type="text" value="Halal Only · Low Spice · No Prawns"/>
+</div>
+<!-- Preferred Payment Gateway -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-text-primary font-medium">Deposit &amp; Settlement Wallet</label>
+<div class="flex items-center gap-space-sm">
+<div class="flex-1 flex items-center gap-space-sm h-9 px-space-sm rounded-[0.125rem] bg-surface-card">
+<span class="px-1.5 py-0.5 rounded-[0.125rem] bg-error-container text-error font-label-sm text-label-sm font-bold">bKash</span>
+<input class="w-full font-tabular-data text-tabular-data text-text-primary bg-transparent outline-hidden" type="text" value="+880 1711-904581 (Personal)"/>
+</div>
+<button class="h-9 px-space-sm rounded-[0.125rem] bg-surface-subtle text-text-primary hover:bg-surface-variant/40 font-label-md text-label-md transition-colors shrink-0" type="button">
+                Change
+              </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Card 4: Security & Authentication -->
+</div>
+<!-- RIGHT COLUMN (4 Columns) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Card A: Personal Fiscal Ledger Summary (Strict Tabular Density) -->
+<section class="bg-surface-card rounded-xl p-space-lg shadow-xs">
+<div class="flex items-center justify-between pb-space-sm mb-space-md bg-surface-subtle/40 -mx-space-lg -mt-space-lg px-space-lg pt-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">account_balance_wallet</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Personal Fiscal Ledger</h3>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary">Oct 2024</span>
+</div>
+<!-- Big Highlight Metric -->
+<div class="p-space-md rounded-lg bg-surface-canvas flex flex-col gap-1 mb-space-md">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">Net Settlement Position</span>
+<div class="flex items-baseline justify-between">
+<span class="font-tabular-data text-headline-lg text-secondary font-bold">+৳557.87</span>
+<span class="px-space-sm py-0.5 rounded-[0.75rem] bg-surface-mint-subtle text-secondary font-label-sm text-label-sm font-semibold">
+              Refund Due
+            </span>
+</div>
+</div>
+<!-- Mathematical Balance Breakdown -->
+<div class="flex flex-col gap-space-sm font-tabular-data text-tabular-data mb-space-md">
+<div class="flex items-center justify-between py-1 bg-surface-canvas/50 px-space-xs rounded-[0.125rem]">
+<span class="text-text-secondary font-body-sm text-body-sm">Total Deposit Paid</span>
+<span class="text-text-primary font-semibold text-right">+৳3,500.00</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-canvas/50 px-space-xs rounded-[0.125rem]">
+<span class="text-text-secondary font-body-sm text-body-sm">Meal Accruals </span>
+<span class="text-status-danger text-right">-৳2,248.80</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-canvas/50 px-space-xs rounded-[0.125rem]">
+<span class="text-text-secondary font-body-sm text-body-sm">Shared Utilities </span>
+<span class="text-status-danger text-right">-৳443.33</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-canvas/50 px-space-xs rounded-[0.125rem]">
+<span class="text-text-secondary font-body-sm text-body-sm">Personal Add-ons </span>
+<span class="text-status-danger text-right">-৳250.00</span>
+</div>
+</div>
+<a class="w-full flex items-center justify-center gap-1.5 py-space-sm rounded-lg bg-surface-subtle hover:bg-surface-variant/40 text-primary font-label-md text-label-md font-semibold transition-colors" href="#">
+<span>View Detailed Ledger History</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</section>
+<!-- Card B: Mess Memberships & History -->
+<!-- Card C: Notification & Reminder Alerts -->
+<section class="bg-surface-card rounded-xl p-space-lg shadow-xs">
+<div class="flex items-center justify-between pb-space-sm mb-space-md bg-surface-subtle/40 -mx-space-lg -mt-space-lg px-space-lg pt-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">notifications_active</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Alert Preferences</h3>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Active</span>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Meal Cut-off -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col pr-2">
+<span class="font-label-md text-label-md text-text-primary font-medium">Meal Cut-Off Ping</span>
+<span class="font-body-sm text-body-sm text-text-secondary">1 hr before 10 PM lock</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-variant peer-focus:outline-hidden rounded-[0.75rem] peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-[0.75rem] after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Weekend Feast Poll -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col pr-2">
+<span class="font-label-md text-label-md text-text-primary font-medium">Weekend Feast Polls</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Notifications when Friday menu opens</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-variant peer-focus:outline-hidden rounded-[0.75rem] peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-[0.75rem] after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Deposit Approvals -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col pr-2">
+<span class="font-label-md text-label-md text-text-primary font-medium">Deposit Approvals</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Manager instant ping when residents deposit</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-variant peer-focus:outline-hidden rounded-[0.75rem] peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-[0.75rem] after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Audit Releases -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col pr-2">
+<span class="font-label-md text-label-md text-text-primary font-medium">Monthly Hisab Release</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Final ledger settlement statements</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-variant peer-focus:outline-hidden rounded-[0.75rem] peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-[0.75rem] after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Danger Zone Card -->
+<section class="bg-surface-card rounded-xl p-space-lg shadow-xs">
+<div class="flex items-center gap-space-xs text-status-danger mb-space-sm">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<h3 class="font-headline-sm text-headline-sm font-semibold">Residency Governance</h3>
+</div>
+<div class="flex flex-col gap-space-sm">
+<button class="w-full flex items-center justify-center gap-space-xs py-space-sm rounded-lg bg-surface-subtle hover:bg-surface-variant/40 text-text-primary font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+<span>Transfer Management Role</span>
+</button>
+<button class="w-full flex items-center justify-center gap-space-xs py-space-sm rounded-lg bg-error-container hover:bg-error-container/80 text-on-error-container font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Request Mess Leave</span>
+</button>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>

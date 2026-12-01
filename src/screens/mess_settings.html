@@ -1,0 +1,549 @@
+<main class="relative pt-16 bg-surface-canvas min-h-screen w-full px-space-xl py-space-lg"><div class="flex flex-col w-full">
+<!-- Top Context Header Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md mb-space-xl">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold bg-surface-mint-subtle px-space-sm py-0.5 rounded-[0.75rem] inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-[0.75rem] bg-primary"></span>
+          System Governance
+        </span>
+<span class="text-text-secondary font-body-sm text-body-sm">· Version 3.4.2</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Mess Settings &amp; Rules</h1>
+</div>
+<!-- Global Save/Discard CTA Bar -->
+<div class="flex items-center gap-space-sm self-start lg:self-center">
+<button class="flex items-center gap-1.5 px-space-md py-space-sm rounded-lg bg-surface-subtle text-text-secondary hover:text-text-primary hover:bg-border-subtle transition-all font-label-md text-label-md" id="reset-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+        Reset to Defaults
+      </button>
+<button class="flex items-center gap-1.5 px-space-lg py-space-sm rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md transition-all shadow-xs" id="save-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Save Changes</span>
+</button>
+</div>
+</div>
+<!-- Tabbed Controller Navigation -->
+<div class="bg-surface-card rounded-xl shadow-xs p-1.5 mb-space-xl flex items-center gap-1 overflow-x-auto">
+<button class="tab-trigger flex items-center gap-2 px-space-md py-2 rounded-lg font-label-md text-label-md transition-colors bg-surface-mint-subtle text-primary font-bold" data-tab-target="tab-general" type="button">
+<span class="material-symbols-outlined text-[18px]">domain</span>
+<span>General &amp; Hostel Info</span>
+</button>
+<button class="tab-trigger flex items-center gap-2 px-space-md py-2 rounded-lg font-label-md text-label-md transition-colors text-text-secondary hover:text-text-primary hover:bg-surface-subtle" data-tab-target="tab-cutoff" type="button">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>Meal Cut-Off Timing</span>
+<span class="px-1.5 py-0.5 rounded-[0.75rem] bg-surface-emerald-subtle text-secondary font-label-sm text-label-sm">Active Strict</span>
+</button>
+<button class="tab-trigger flex items-center gap-2 px-space-md py-2 rounded-lg font-label-md text-label-md transition-colors text-text-secondary hover:text-text-primary hover:bg-surface-subtle" data-tab-target="tab-billing" type="button">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+<span>Billing &amp; Expense Rules</span>
+</button>
+<button class="tab-trigger flex items-center gap-2 px-space-md py-2 rounded-lg font-label-md text-label-md transition-colors text-text-secondary hover:text-text-primary hover:bg-surface-subtle" data-tab-target="tab-notifications" type="button">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+<span>Notifications &amp; Alerts</span>
+</button>
+</div>
+<!-- FORM CONTAINER -->
+<form class="space-y-space-xl" id="settings-form">
+<!-- ================= TAB 1: GENERAL & HOSTEL INFO ================= -->
+<div class="tab-content block space-y-space-xl" id="tab-general">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- Left: Core Property Specs -->
+<div class="lg:col-span-8 flex flex-col gap-space-xl">
+<div class="bg-surface-card rounded-xl p-space-xl shadow-xs">
+<div class="flex items-center justify-between pb-space-md mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Hostel Identity &amp; Physical Premises</h2>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Verified Unit</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="md:col-span-2">
+<label class="block font-label-sm text-label-sm text-text-secondary uppercase tracking-wider mb-1.5" for="mess_name">Mess / Unit Name</label>
+<div class="relative">
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-subtle text-text-primary font-body-md text-body-md focus:bg-surface-card focus:outline-hidden focus:ring-2 focus:ring-primary/20 transition-all" id="mess_name" type="text" value="Greenwood Hall - Flat 4B"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-text-secondary text-[20px]">badge</span>
+</div>
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-sm text-label-sm text-text-secondary uppercase tracking-wider mb-1.5" for="mess_address">Physical Address</label>
+<textarea class="w-full p-space-md rounded-lg bg-surface-subtle text-text-primary font-body-md text-body-md focus:bg-surface-card focus:outline-hidden focus:ring-2 focus:ring-primary/20 transition-all resize-none" id="mess_address" rows="2">House 42, Road 11, Sector 4, Uttara Model Town, Dhaka 1230</textarea>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary uppercase tracking-wider mb-1.5" for="total_rooms">Total Dedicated Rooms</label>
+<div class="flex items-center gap-space-sm">
+<div class="relative flex-1">
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-subtle text-text-primary font-tabular-data text-tabular-data focus:bg-surface-card focus:outline-hidden focus:ring-2 focus:ring-primary/20" id="total_rooms" max="20" min="1" type="number" value="4"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-text-secondary text-[20px]">meeting_room</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary shrink-0">Habitable Units</span>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary uppercase tracking-wider mb-1.5" for="total_capacity">Maximum Boarder Capacity</label>
+<div class="flex items-center gap-space-sm">
+<div class="relative flex-1">
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-subtle text-text-primary font-tabular-data text-tabular-data focus:bg-surface-card focus:outline-hidden focus:ring-2 focus:ring-primary/20" id="total_capacity" max="50" min="1" type="number" value="14"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-text-secondary text-[20px]">group</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary shrink-0">Pax Max</span>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary uppercase tracking-wider mb-1.5" for="currency_code">Default Currency Token</label>
+<select class="w-full h-10 px-space-md rounded-lg bg-surface-subtle text-text-primary font-label-md text-label-md focus:bg-surface-card focus:outline-hidden focus:ring-2 focus:ring-primary/20" id="currency_code">
+<option selected="" value="BDT">BDT (৳) - Bangladeshi Taka</option>
+<option value="INR">INR (₹) - Indian Rupee</option>
+<option value="PKR">PKR (Rs) - Pakistani Rupee</option>
+<option value="USD">USD ($) - US Dollar</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary uppercase tracking-wider mb-1.5" for="fiscal_cycle">Fiscal Cycle Anchor</label>
+<select class="w-full h-10 px-space-md rounded-lg bg-surface-subtle text-text-primary font-label-md text-label-md focus:bg-surface-card focus:outline-hidden focus:ring-2 focus:ring-primary/20" id="fiscal_cycle">
+<option selected="" value="1">1st of Every Month (Standard)</option>
+<option value="5">5th of Every Month</option>
+<option value="10">10th of Every Month (Post-Payday)</option>
+</select>
+</div>
+</div>
+</div>
+<!-- In-Charge Manager Snapshot -->
+<div class="bg-surface-card rounded-xl p-space-xl shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-lg">
+<div class="flex items-center gap-space-md">
+<img class="w-14 h-14 rounded-[0.75rem] object-cover shadow-xs" data-alt="Close up architectural photographic portrait of a modern young male university hostel administrator with glasses reviewing kitchen inventory records" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmkYq5jS9xayPHnHWpT1ugjRlSO6Vaoqf8Ay3v_aw80q-gd6WVvwqlBZ85c_49E8KkoHhCZVX-3hf04Jpamcc_wJyixq16trfuHQpwCW59UKVqrqhOymv_D3VY02WCQu9XBDhDEeCqB1uoXL2hUhLWf-7gxn0NmidDAlFLAOnrtRYlomngCni44K1biw8RkcdjXU2ZeWsYEvBSX9hQ1RHTkuf-aWFnXeInBC7V3MI"/>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">Current Designated Manager</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">Tanvir Hasan</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Manager term: Oct 1, 2024 - Dec 31, 2024 (Elected)</span>
+</div>
+</div>
+<a class="flex items-center gap-1.5 px-space-md py-space-sm rounded-lg bg-surface-subtle hover:bg-border-subtle text-text-primary font-label-md text-label-md transition-colors shrink-0" data-path="change-manager" href="/change-manager">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+              Handover Role
+            </a>
+</div>
+</div>
+<!-- Right: Mess Capacity & Occupancy Matrix -->
+<div class="lg:col-span-4 flex flex-col gap-space-xl">
+<!-- Room Occupancy Card -->
+<div class="bg-surface-card rounded-xl p-space-xl shadow-xs flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Occupancy Quota</h3>
+<span class="font-tabular-data text-tabular-data text-primary font-bold">12 / 14 Enrolled</span>
+</div>
+<!-- Custom Progress Bar -->
+<div class="w-full bg-surface-subtle h-2 rounded-[0.75rem] overflow-hidden">
+<div class="bg-primary h-full rounded-[0.75rem]" style="width: 85.7%;"></div>
+</div>
+<div class="space-y-space-sm pt-space-xs">
+<div class="flex items-center justify-between py-1.5 px-space-sm rounded-[0.125rem] bg-surface-subtle text-text-primary font-label-md text-label-md">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-[0.75rem] bg-secondary"></span>Room 101 (Master Bed)</span>
+<span class="font-tabular-data text-tabular-data">4 / 4 Pax</span>
+</div>
+<div class="flex items-center justify-between py-1.5 px-space-sm rounded-[0.125rem] bg-surface-subtle text-text-primary font-label-md text-label-md">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-[0.75rem] bg-secondary"></span>Room 102 (Balcony)</span>
+<span class="font-tabular-data text-tabular-data">3 / 3 Pax</span>
+</div>
+<div class="flex items-center justify-between py-1.5 px-space-sm rounded-[0.125rem] bg-surface-subtle text-text-primary font-label-md text-label-md">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-[0.75rem] bg-secondary"></span>Room 103 (East Wing)</span>
+<span class="font-tabular-data text-tabular-data">3 / 3 Pax</span>
+</div>
+<div class="flex items-center justify-between py-1.5 px-space-sm rounded-[0.125rem] bg-surface-mint-subtle text-primary font-label-md text-label-md">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-[0.75rem] bg-status-warning"></span>Room 104 (Attached Bath)</span>
+<span class="font-tabular-data text-tabular-data">2 / 4 Pax (2 Vacant)</span>
+</div>
+</div>
+<div class="pt-space-sm">
+<div class="p-space-md rounded-lg bg-surface-container-low flex items-start gap-space-sm text-text-secondary">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-text-secondary leading-snug">Fixed utility expenses (Wi-Fi, Cook, Waste management) split based on the active member ledger count.</p>
+</div>
+</div>
+</div>
+<!-- Property Visual Banner -->
+<div class="bg-surface-card rounded-xl overflow-hidden shadow-xs flex flex-col">
+</div>
+</div>
+</div>
+</div>
+<!-- ================= TAB 2: MEAL CUT-OFF TIMING ================= -->
+<div class="tab-content hidden space-y-space-xl" id="tab-cutoff">
+<!-- Top Alert Context -->
+<div class="bg-surface-card rounded-xl p-space-lg shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-mint-subtle text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">timer</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Kitchen Cut-Off Lock Enforcement</h3>
+<p class="font-body-sm text-body-sm text-text-secondary">Automatic schedule locking prevents unbudgeted market purchases and food wastage.</p>
+</div>
+</div>
+<div class="flex items-center gap-3 self-stretch md:self-auto justify-between bg-surface-subtle px-space-md py-space-sm rounded-lg">
+<span class="font-label-md text-label-md text-text-primary font-medium">Global Cut-Off Lock</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="global_lock_toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-border-subtle peer-focus:outline-hidden rounded-[0.75rem] peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-[0.75rem] after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Cutoff Schedulers Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-xl">
+<!-- Breakfast Card -->
+<div class="bg-surface-card rounded-xl p-space-xl shadow-xs flex flex-col justify-between gap-space-lg">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">bakery_dining</span>
+<h4 class="font-headline-sm text-headline-sm text-text-primary">Breakfast</h4>
+</div>
+<span class="px-2 py-0.5 rounded-[0.75rem] bg-surface-emerald-subtle text-secondary font-label-sm text-label-sm">Morning Slot</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Cook departs for early bazar at 6:30 AM. Must lock entry on preceding evening.</p>
+<div class="space-y-space-sm pt-2">
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary uppercase mb-1" for="breakfast_time">Cut-Off Threshold</label>
+<div class="relative">
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-subtle font-tabular-data text-tabular-data text-text-primary focus:bg-surface-card focus:outline-hidden focus:ring-2 focus:ring-primary/20" id="breakfast_time" type="time" value="22:00"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-text-secondary text-[18px] pointer-events-none">schedule</span>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary uppercase mb-1" for="breakfast_reference">Day Anchor</label>
+<select class="w-full h-10 px-space-md rounded-lg bg-surface-subtle font-label-md text-label-md text-text-primary focus:bg-surface-card focus:outline-hidden" id="breakfast_reference">
+<option selected="" value="prev_night">Previous Night (T-1 Day)</option>
+<option value="same_morning">Same Day Early Dawn</option>
+</select>
+</div>
+</div>
+</div>
+<div class="pt-space-md bg-surface-subtle p-space-sm rounded-lg flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-secondary">Enforce Strict Zero-Entry</span>
+<input checked="" class="w-4 h-4 rounded-[0.125rem] text-primary focus:ring-primary accent-primary" type="checkbox"/>
+</div>
+</div>
+<!-- Lunch Card -->
+<div class="bg-surface-card rounded-xl p-space-xl shadow-xs flex flex-col justify-between gap-space-lg">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">lunch_dining</span>
+<h4 class="font-headline-sm text-headline-sm text-text-primary">Lunch</h4>
+</div>
+<span class="px-2 py-0.5 rounded-[0.75rem] bg-surface-mint-subtle text-primary font-label-sm text-label-sm">Midday Slot</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Meat, fish, and greens prep begins strictly at 09:30 AM in the kitchen.</p>
+<div class="space-y-space-sm pt-2">
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary uppercase mb-1" for="lunch_time">Cut-Off Threshold</label>
+<div class="relative">
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-subtle font-tabular-data text-tabular-data text-text-primary focus:bg-surface-card focus:outline-hidden focus:ring-2 focus:ring-primary/20" id="lunch_time" type="time" value="08:00"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-text-secondary text-[18px] pointer-events-none">schedule</span>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary uppercase mb-1" for="lunch_reference">Day Anchor</label>
+<select class="w-full h-10 px-space-md rounded-lg bg-surface-subtle font-label-md text-label-md text-text-primary focus:bg-surface-card focus:outline-hidden" id="lunch_reference">
+<option selected="" value="same_morning">Same Morning (08:00 AM)</option>
+<option value="prev_night">Previous Night (23:00 PM)</option>
+</select>
+</div>
+</div>
+</div>
+<div class="pt-space-md bg-surface-subtle p-space-sm rounded-lg flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-secondary">Enforce Strict Zero-Entry</span>
+<input checked="" class="w-4 h-4 rounded-[0.125rem] text-primary focus:ring-primary accent-primary" type="checkbox"/>
+</div>
+</div>
+<!-- Dinner Card -->
+<div class="bg-surface-card rounded-xl p-space-xl shadow-xs flex flex-col justify-between gap-space-lg">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">dinner_dining</span>
+<h4 class="font-headline-sm text-headline-sm text-text-primary">Dinner</h4>
+</div>
+<span class="px-2 py-0.5 rounded-[0.75rem] bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Night Slot</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Evening rice boiling and bread dough preparation begins promptly at 5:00 PM.</p>
+<div class="space-y-space-sm pt-2">
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary uppercase mb-1" for="dinner_time">Cut-Off Threshold</label>
+<div class="relative">
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-subtle font-tabular-data text-tabular-data text-text-primary focus:bg-surface-card focus:outline-hidden focus:ring-2 focus:ring-primary/20" id="dinner_time" type="time" value="16:00"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-text-secondary text-[18px] pointer-events-none">schedule</span>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary uppercase mb-1" for="dinner_reference">Day Anchor</label>
+<select class="w-full h-10 px-space-md rounded-lg bg-surface-subtle font-label-md text-label-md text-text-primary focus:bg-surface-card focus:outline-hidden" id="dinner_reference">
+<option selected="" value="same_afternoon">Same Afternoon (04:00 PM)</option>
+<option value="same_midday">Same Midday (02:00 PM)</option>
+</select>
+</div>
+</div>
+</div>
+<div class="pt-space-md bg-surface-subtle p-space-sm rounded-lg flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-secondary">Enforce Strict Zero-Entry</span>
+<input checked="" class="w-4 h-4 rounded-[0.125rem] text-primary focus:ring-primary accent-primary" type="checkbox"/>
+</div>
+</div>
+</div>
+<!-- Late Cancellation & Penalty Policy Engine -->
+<div class="bg-surface-card rounded-xl p-space-xl shadow-xs space-y-space-lg">
+<div class="flex items-center gap-space-sm pb-space-sm">
+<div class="w-8 h-8 rounded-lg bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Late Cancellation Penalty &amp; Wastage Rules</h3>
+<p class="font-body-sm text-body-sm text-text-secondary">Set financial deterrents for turning off meals after market procurement.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<label class="flex flex-col p-space-md rounded-lg bg-surface-subtle cursor-pointer hover:bg-surface-mint-subtle transition-all relative">
+<input checked="" class="peer sr-only" name="cancellation_penalty" type="radio" value="50"/>
+<div class="peer-checked:text-primary flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md font-bold">50% Penalty Fee (Current)</span>
+<span class="w-4 h-4 rounded-[0.75rem] border-2 border-primary flex items-center justify-center"><span class="w-2 h-2 rounded-[0.75rem] bg-primary"></span></span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Charge 50% penalty if cancelled past deadline. Raw grocery cost remains charged; cooking effort spared.</p>
+</label>
+<label class="flex flex-col p-space-md rounded-lg bg-surface-subtle cursor-pointer hover:bg-surface-mint-subtle transition-all relative">
+<input class="peer sr-only" name="cancellation_penalty" type="radio" value="100"/>
+<div class="peer-checked:text-primary flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md font-bold">100% Full Meal Charge</span>
+<span class="w-4 h-4 rounded-[0.75rem] border-2 border-outline-variant flex items-center justify-center"></span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Zero-tolerance policy. Once locked, full individual meal cost is registered to ledger regardless.</p>
+</label>
+<label class="flex flex-col p-space-md rounded-lg bg-surface-subtle cursor-pointer hover:bg-surface-mint-subtle transition-all relative">
+<input class="peer sr-only" name="cancellation_penalty" type="radio" value="0"/>
+<div class="peer-checked:text-primary flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md font-bold">No Financial Penalty</span>
+<span class="w-4 h-4 rounded-[0.75rem] border-2 border-outline-variant flex items-center justify-center"></span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Lenient mode. Cancellation allowed up until food is served (Hostel absorbs grocery discrepancy).</p>
+</label>
+</div>
+</div>
+</div>
+<!-- ================= TAB 3: BILLING & EXPENSE RULES ================= -->
+<div class="tab-content hidden space-y-space-xl" id="tab-billing">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- Left: Fixed Utilities Distribution Logic -->
+<div class="lg:col-span-7 flex flex-col gap-space-xl">
+<div class="bg-surface-card rounded-xl p-space-xl shadow-xs space-y-space-lg">
+<div class="flex items-center gap-space-sm pb-space-xs">
+<div class="w-8 h-8 rounded-lg bg-surface-mint-subtle text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">call_split</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Fixed Utilities Apportionment Mode</h3>
+<p class="font-body-sm text-body-sm text-text-secondary">How non-grocery overhead is divided among boarders.</p>
+</div>
+</div>
+<div class="space-y-space-sm">
+<label class="flex items-start gap-space-md p-space-md rounded-lg bg-surface-mint-subtle cursor-pointer">
+<input checked="" class="mt-1 text-primary focus:ring-primary accent-primary" name="utility_split_method" type="radio" value="equal"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">Divided equally among all active members</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Regardless of vacations, temporary travel, or zero meals taken, permanent room occupants share equally.</span>
+</div>
+</label>
+<label class="flex items-start gap-space-md p-space-md rounded-lg bg-surface-subtle cursor-pointer hover:bg-surface-mint-subtle transition-colors">
+<input class="mt-1 text-primary focus:ring-primary accent-primary" name="utility_split_method" type="radio" value="days_stayed"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">Based on days stayed (Pro-rated Attendance)</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Calculated via daily presence registry. Members away with prior notice pay pro-rated utility fractions.</span>
+</div>
+</label>
+</div>
+<!-- Pre-Configured Recurring Fixed Charges -->
+<div class="pt-space-md">
+<h4 class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider mb-space-sm">Automated Recurring Charges</h4>
+<div class="space-y-space-sm">
+<!-- Cook Salary -->
+<div class="flex items-center justify-between p-space-md rounded-lg bg-surface-subtle">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-text-secondary text-[20px]">person_apron</span>
+<div>
+<div class="font-label-md text-label-md text-text-primary font-semibold">Cook Salary (Bua Bil)</div>
+<div class="font-body-sm text-body-sm text-text-secondary">Auto-posted on the 1st of every month</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-tabular-data text-tabular-data text-text-secondary">৳</span>
+<input class="w-24 h-9 px-space-sm rounded-[0.125rem] bg-surface-card text-right font-tabular-data text-tabular-data text-text-primary focus:outline-hidden focus:ring-1 focus:ring-primary" type="number" value="5000"/>
+</div>
+</div>
+<!-- WiFi -->
+<div class="flex items-center justify-between p-space-md rounded-lg bg-surface-subtle">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-text-secondary text-[20px]">wifi</span>
+<div>
+<div class="font-label-md text-label-md text-text-primary font-semibold">High-Speed Optical WiFi</div>
+<div class="font-body-sm text-body-sm text-text-secondary">50 Mbps Fiber Dedicated Lease</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-tabular-data text-tabular-data text-text-secondary">৳</span>
+<input class="w-24 h-9 px-space-sm rounded-[0.125rem] bg-surface-card text-right font-tabular-data text-tabular-data text-text-primary focus:outline-hidden focus:ring-1 focus:ring-primary" type="number" value="1200"/>
+</div>
+</div>
+<!-- Trash / Cleaner -->
+<div class="flex items-center justify-between p-space-md rounded-lg bg-surface-subtle">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-text-secondary text-[20px]">delete_sweep</span>
+<div>
+<div class="font-label-md text-label-md text-text-primary font-semibold">Building Cleaner &amp; Waste Disposal</div>
+<div class="font-body-sm text-body-sm text-text-secondary">City corporation municipal pass</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-tabular-data text-tabular-data text-text-secondary">৳</span>
+<input class="w-24 h-9 px-space-sm rounded-[0.125rem] bg-surface-card text-right font-tabular-data text-tabular-data text-text-primary focus:outline-hidden focus:ring-1 focus:ring-primary" type="number" value="350"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Guest Meal Policies & Rate Formula -->
+<div class="lg:col-span-5 flex flex-col gap-space-xl">
+<!-- Guest Meal Rules Card -->
+<div class="bg-surface-card rounded-xl p-space-xl shadow-xs space-y-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Guest Meal Rules</h3>
+<p class="font-body-sm text-body-sm text-text-secondary">Policy for hosting friends and visiting family members.</p>
+</div>
+</div>
+<div class="space-y-space-md">
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary uppercase mb-1.5" for="guest_pricing_strategy">Guest Meal Valuation Basis</label>
+<select class="w-full h-10 px-space-md rounded-lg bg-surface-subtle font-label-md text-label-md text-text-primary focus:bg-surface-card focus:outline-hidden" id="guest_pricing_strategy">
+<option selected="" value="fixed">Fixed Standard Surcharge (৳60 / meal)</option>
+<option value="dynamic">Dynamic: Base Active Meal Rate + 10% Overhead</option>
+<option value="double">Dynamic: 2x Active Daily Meal Rate</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary uppercase mb-1.5" for="fixed_guest_rate">Fixed Guest Rate (when enabled)</label>
+<div class="relative">
+<span class="absolute left-3 top-2.5 font-tabular-data text-tabular-data text-text-secondary">৳</span>
+<input class="w-full h-10 pl-8 pr-space-md rounded-lg bg-surface-subtle font-tabular-data text-tabular-data text-text-primary focus:bg-surface-card focus:outline-hidden" id="fixed_guest_rate" type="number" value="60"/>
+<span class="absolute right-3 top-2.5 font-label-sm text-label-sm text-text-secondary">per guest plate</span>
+</div>
+</div>
+<div class="pt-space-sm space-y-space-sm">
+<div class="flex items-center justify-between p-space-sm bg-surface-subtle rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary font-medium">Guest Notice Period</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Require at least 4 hrs advance log</span>
+</div>
+<input checked="" class="w-4 h-4 rounded-[0.125rem] text-primary accent-primary" type="checkbox"/>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-subtle rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary font-medium">Auto-Charge Inviting Host</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Deduct instantly from host balance</span>
+</div>
+<input checked="" class="w-4 h-4 rounded-[0.125rem] text-primary accent-primary" type="checkbox"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Formula Explainer Pill Card -->
+<div class="bg-surface-subtle rounded-xl p-space-lg flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Formula in effect</span>
+<div class="p-space-sm rounded-[0.125rem] bg-surface-card font-tabular-data text-tabular-data text-text-primary text-xs leading-relaxed">
+<code>Individual Balance = Total Deposit - [(Individual Meals × Base Meal Rate) + (Shared Fixed Overhead ÷ Total Active Members) + Guest Surcharges + Late Penalties]</code>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Recalculated automatically on every market purchase voucher entry.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- ================= TAB 4: NOTIFICATIONS & ALERTS ================= -->
+<div class="tab-content hidden space-y-space-xl" id="tab-notifications">
+<div class="bg-surface-card rounded-xl p-space-xl shadow-xs space-y-space-lg">
+<div class="flex items-center gap-space-sm pb-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-mint-subtle text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">forward_to_inbox</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Automated Ledger Dispatches &amp; SMS Relays</h3>
+<p class="font-body-sm text-body-sm text-text-secondary">Automated reminders sent to members via WhatsApp &amp; In-app Push notification.</p>
+</div>
+</div>
+<div class="divide-y divide-border-subtle">
+<!-- Item 1 -->
+<div class="py-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<div class="font-headline-sm text-headline-sm text-text-primary text-[16px]">Low Deposit Warning Threshold</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Send warning to member when prepaid balance drops below ৳500 or 5 days of average meals.</p>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="px-2 py-0.5 rounded-[0.75rem] bg-surface-emerald-subtle text-secondary font-label-sm text-label-sm">Active Trigger</span>
+<input checked="" class="w-5 h-5 rounded-[0.125rem] text-primary accent-primary" type="checkbox"/>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="py-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<div class="font-headline-sm text-headline-sm text-text-primary text-[16px]">Cut-Off Approaching Warning (30 Min Alarm)</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Alert members who have unset meal statuses 30 minutes before kitchen order lock.</p>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="px-2 py-0.5 rounded-[0.75rem] bg-surface-emerald-subtle text-secondary font-label-sm text-label-sm">Active Trigger</span>
+<input checked="" class="w-5 h-5 rounded-[0.125rem] text-primary accent-primary" type="checkbox"/>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="py-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<div class="font-headline-sm text-headline-sm text-text-primary text-[16px]">Daily Bazar Cost Receipt Broadcast</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Broadcast breakdown receipt to WhatsApp group whenever manager submits market expenses.</p>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="px-2 py-0.5 rounded-[0.75rem] bg-surface-emerald-subtle text-secondary font-label-sm text-label-sm">Active Trigger</span>
+<input checked="" class="w-5 h-5 rounded-[0.125rem] text-primary accent-primary" type="checkbox"/>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="py-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<div class="font-headline-sm text-headline-sm text-text-primary text-[16px]">Weekly Meal Audit Summary Digest</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Email PDF ledger to all 12 flat members every Friday evening after Juma prayer.</p>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="px-2 py-0.5 rounded-[0.75rem] bg-surface-subtle text-text-secondary font-label-sm text-label-sm">Disabled</span>
+<input class="w-5 h-5 rounded-[0.125rem] text-primary accent-primary" type="checkbox"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</form>
+<!-- Interactive Toast Notification Component -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none" id="status-toast">
+<div class="bg-inverse-surface text-inverse-on-surface px-space-lg py-space-md rounded-xl shadow-xl flex items-center gap-space-md">
+<span class="material-symbols-outlined text-primary-fixed text-[24px]">task_alt</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-[15px] leading-tight">Mess Rules Updated</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Rules propagated across all 12 member devices immediately.</span>
+</div>
+</div>
+</div>
+
+</div></main>

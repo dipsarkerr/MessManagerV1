@@ -1,0 +1,212 @@
+<div class="bg-surface-canvas font-body-md text-on-surface antialiased min-h-screen flex flex-col justify-center items-center"><main class="w-full flex-1 flex flex-col items-center justify-center p-space-lg"><div class="flex flex-col w-full max-w-6xl mx-auto px-4 py-8">
+<!-- Top Identity Header Bar -->
+<header class="w-full flex items-center justify-between pb-8 border-b border-border-subtle mb-10">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-xs">
+<span class="material-symbols-outlined text-[20px]" style='font-variation-settings: "FILL" 1;'>pie_chart</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-text-primary tracking-tight">MessManager</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider bg-surface-subtle text-text-secondary px-2 py-0.5 rounded-[0.125rem]">v2.4 Ledger</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Hostel &amp; Bachelor Dining Accounting System</p>
+</div>
+</div>
+<!-- Active User Profile Pill -->
+<div class="flex items-center gap-3 bg-surface-card border border-border-subtle rounded-[0.75rem] pl-2 pr-4 py-1.5 shadow-xs">
+<div class="w-7 h-7 rounded-[0.75rem] bg-primary-container text-on-primary-container font-headline-sm text-xs flex items-center justify-center font-bold">
+        TH
+      </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary leading-none">Tanvir Hasan</span>
+<span class="font-body-sm text-[11px] text-text-secondary leading-tight">tanvir.hasan.mess@gmail.com</span>
+</div>
+<span class="text-text-secondary text-xs">•</span>
+<button class="font-label-sm text-label-sm text-text-secondary hover:text-error transition-colors flex items-center gap-1 cursor-pointer">
+<span>Sign Out</span>
+<span class="material-symbols-outlined text-sm">logout</span>
+</button>
+</div>
+</header>
+<!-- Welcome / Intro Heading -->
+<div class="text-center max-w-2xl mx-auto mb-10">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[0.75rem] bg-surface-mint-subtle text-primary font-label-sm text-label-sm mb-3">
+<span class="w-1.5 h-1.5 rounded-[0.75rem] bg-primary animate-pulse"></span>
+      Authenticated via Google OAuth
+    </div>
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight mb-2">
+      Welcome to Mess Manager, Tanvir!
+    </h1>
+<p class="font-body-lg text-body-lg text-text-secondary">
+      Get started with your bachelor flat or hostel hisab. Select an option below to proceed.
+    </p>
+</div>
+<!-- Primary Choice Bento: Create vs Join Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
+<!-- Option 1: Create a Mess -->
+<div class="lg:col-span-6 bg-surface-card border border-border-subtle rounded-xl p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-12 h-12 rounded-lg bg-surface-mint-subtle text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" style='font-variation-settings: "FILL" 1;'>holiday_village</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary bg-surface-emerald-subtle px-2.5 py-1 rounded-[0.75rem] border border-secondary-container/50">
+            For Managers &amp; Flat Admins
+          </span>
+</div>
+<h2 class="font-headline-md text-headline-md text-text-primary mb-2">
+          Create a Mess &amp; Invite Roommates
+        </h2>
+<!-- Feature Points -->
+<div class="space-y-2.5 mb-7 bg-surface-subtle/60 p-4 rounded-lg">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-base mt-0.5">check_circle</span>
+<span class="font-body-sm text-body-sm text-text-primary">Automatic dynamic meal rate calculation (Total Bazaar ÷ Total Meals)</span>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-base mt-0.5">check_circle</span>
+<span class="font-body-sm text-body-sm text-text-primary">Daily breakfast, lunch, and dinner attendance register</span>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-base mt-0.5">check_circle</span>
+<span class="font-body-sm text-body-sm text-text-primary">Bazaar vouchers, cash vault &amp; bKash deposits tracking</span>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-base mt-0.5">check_circle</span>
+<span class="font-body-sm text-body-sm text-text-primary">Democratic weekend special feast &amp; guest meal polling</span>
+</div>
+</div>
+<!-- Quick Form Fields -->
+<div class="space-y-4 mb-8">
+<div>
+<label class="block font-label-md text-label-md text-text-primary mb-1.5">Mess / Hostel Name</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-text-secondary text-lg">apartment</span>
+<input class="w-full pl-9 pr-3 py-2 text-sm bg-surface-card border border-border-subtle rounded-[0.125rem] focus:outline-hidden focus:border-primary text-text-primary" placeholder="e.g. Greenwood Hall - Flat 4B" type="text" value="Greenwood Hall - Flat 4B"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block font-label-md text-label-md text-text-primary mb-1.5">Flat Location</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-text-secondary text-lg">location_on</span>
+<input class="w-full pl-9 pr-3 py-2 text-sm bg-surface-card border border-border-subtle rounded-[0.125rem] focus:outline-hidden focus:border-primary text-text-primary" placeholder="e.g. Uttara Sector 4, Dhaka" type="text" value="Uttara Sector 4, Dhaka"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text-primary mb-1.5">Initial Capacity</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-text-secondary text-lg">group</span>
+<input class="w-full pl-9 pr-3 py-2 text-sm bg-surface-card border border-border-subtle rounded-[0.125rem] focus:outline-hidden focus:border-primary text-text-primary" placeholder="e.g. 4 Rooms • 14 Members" type="text" value="4 Rooms • 14 Members"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full py-3 px-4 bg-primary text-on-primary font-label-md text-label-md rounded-[0.125rem] flex items-center justify-center gap-2 hover:bg-primary-container transition-colors shadow-xs cursor-pointer">
+<span class="material-symbols-outlined text-lg">add_business</span>
+<span>Create Mess &amp; Open Dashboard</span>
+</button>
+</div>
+<!-- Option 2: Join Existing Mess -->
+<div class="lg:col-span-6 bg-surface-card border border-border-subtle rounded-xl p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 h-1 bg-secondary"></div>
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-12 h-12 rounded-lg bg-surface-emerald-subtle text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" style='font-variation-settings: "FILL" 1;'>key</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary bg-surface-mint-subtle px-2.5 py-1 rounded-[0.75rem] border border-secondary-fixed">
+            For Residents &amp; Boarders
+          </span>
+</div>
+<h2 class="font-headline-md text-headline-md text-text-primary mb-2">
+          Join a Mess with Code
+        </h2>
+<p class="font-body-md text-body-md text-text-secondary mb-6">
+          Your mess manager or roommate gave you an invite code? Enter it below to link your account to your flat's active dining ledger.
+        </p>
+<!-- Code Input Section -->
+<div class="bg-surface-canvas border border-border-subtle rounded-lg p-5 mb-6">
+<div class="flex items-center justify-between mb-2">
+<label class="font-label-md text-label-md text-text-primary">Enter 6-Digit Mess Code</label>
+<span class="font-body-sm text-[11px] text-text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">lock</span> Case-insensitive
+            </span>
+</div>
+<!-- Stylized spaced code input boxes -->
+<div class="flex items-center justify-center gap-2 sm:gap-2.5 py-2 my-1" id="otp-container">
+<input class="w-11 h-12 text-center text-lg font-headline-md font-bold bg-surface-card border border-border-subtle rounded-[0.125rem] focus:border-primary focus:ring-1 focus:ring-primary text-text-primary uppercase" maxlength="1" type="text" value="M"/>
+<input class="w-11 h-12 text-center text-lg font-headline-md font-bold bg-surface-card border border-border-subtle rounded-[0.125rem] focus:border-primary focus:ring-1 focus:ring-primary text-text-primary uppercase" maxlength="1" type="text" value="S"/>
+<input class="w-11 h-12 text-center text-lg font-headline-md font-bold bg-surface-card border border-border-subtle rounded-[0.125rem] focus:border-primary focus:ring-1 focus:ring-primary text-text-primary uppercase" maxlength="1" type="text" value="S"/>
+<span class="text-text-secondary font-bold text-xl px-0.5">-</span>
+<input class="w-11 h-12 text-center text-lg font-headline-md font-bold bg-surface-card border border-border-subtle rounded-[0.125rem] focus:border-primary focus:ring-1 focus:ring-primary text-text-primary uppercase" maxlength="1" type="text" value="4"/>
+<input class="w-11 h-12 text-center text-lg font-headline-md font-bold bg-surface-card border border-border-subtle rounded-[0.125rem] focus:border-primary focus:ring-1 focus:ring-primary text-text-primary uppercase" maxlength="1" type="text" value="B"/>
+<input class="w-11 h-12 text-center text-lg font-headline-md font-bold bg-surface-card border border-border-subtle rounded-[0.125rem] focus:border-primary focus:ring-1 focus:ring-primary text-text-primary uppercase" maxlength="1" type="text" value="2"/>
+</div>
+<p class="font-body-sm text-[12px] text-text-secondary mt-2 flex items-center gap-1.5 justify-center">
+<span class="material-symbols-outlined text-sm text-primary">info</span>
+            Ask your mess manager for the code (Mess Settings &gt; Share Code).
+          </p>
+</div>
+<!-- Room & Bed Selection Field -->
+<div class="space-y-4 mb-8">
+<div>
+<label class="block font-label-md text-label-md text-text-primary mb-1.5">Select Assigned Room</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-text-secondary text-lg">bed</span>
+<input class="w-full pl-9 pr-3 py-2 text-sm bg-surface-card border border-border-subtle rounded-[0.125rem] focus:outline-hidden focus:border-primary text-text-primary" placeholder="Room 402" type="text" value="Room 402, Bed A"/>
+</div>
+</div>
+<!-- Mess Preview Card (Simulated found match) -->
+<div class="p-3 bg-surface-mint-subtle/50 border border-secondary-container/40 rounded-[0.125rem] flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-xl">verified</span>
+<div>
+<p class="font-label-md text-label-md text-text-primary">Detected: Greenwood Hall - Flat 4B</p>
+<p class="font-body-sm text-[11px] text-text-secondary">Manager: Farhan Ahmed • 13 Active Boarders</p>
+</div>
+</div>
+<span class="font-label-sm text-xs bg-surface-emerald-subtle text-secondary px-2 py-0.5 rounded-[0.125rem] font-medium">Valid Code</span>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full py-3 px-4 bg-surface-card border-2 border-primary text-primary font-label-md text-label-md rounded-[0.125rem] flex items-center justify-center gap-2 hover:bg-surface-mint-subtle transition-colors shadow-xs cursor-pointer">
+<span class="material-symbols-outlined text-lg">login</span>
+<span>Join Mess </span>
+</button>
+</div>
+</div>
+<!-- Bottom Help Section & Transparency Note -->
+<div class="w-full bg-surface-card border border-border-subtle rounded-xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-8 h-8 rounded-[0.75rem] bg-surface-subtle flex items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined text-lg">help_outline</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-text-primary font-medium">
+          New to hostel mess calculations?
+        </p>
+<p class="font-body-sm text-body-sm text-text-secondary">
+          Check out our quick 2-minute guide on how daily meal rate, individual deposits, and shared utilities are reconciled.
+        </p>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto justify-end">
+<a class="font-label-md text-label-md text-primary hover:underline flex items-center gap-1 whitespace-nowrap" href="#">
+<span>Read Mess Guide</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+<span class="text-border-subtle">|</span>
+<a class="font-label-md text-label-md text-text-secondary hover:text-text-primary whitespace-nowrap" href="#">
+        Contact Building Manager
+      </a>
+</div>
+</div>
+</div>
+</main>
+</div>

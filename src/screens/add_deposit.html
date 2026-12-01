@@ -1,0 +1,490 @@
+<main class="relative pt-16 bg-surface-canvas min-h-screen w-full px-space-xl py-space-lg"><div class="flex flex-col w-full pb-space-xl">
+<!-- Page Header & Breadcrumb Context -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm mb-space-lg">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-text-secondary font-body-sm text-body-sm mb-1">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-text-primary font-medium">Add Deposit</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-md text-headline-md text-text-primary tracking-tight">Record Member Deposit</h1>
+<span class="hidden sm:inline-flex items-center px-space-xs py-0.5 rounded-[0.125rem] bg-surface-emerald-subtle text-secondary font-label-sm text-label-sm uppercase font-semibold">Ledger Entry</span>
+</div>
+</div>
+<!-- Top Ledger Snapshot Status -->
+<div class="flex items-center gap-space-md bg-surface-card px-space-md py-space-sm rounded-xl shadow-xs">
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Active Cycle Deposit</span>
+<span class="font-tabular-data text-tabular-data font-bold text-text-primary">৳ 38,500.00</span>
+</div>
+<div class="w-8 h-8 rounded-[0.75rem] bg-surface-mint-subtle flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+</div>
+</div>
+</div>
+<!-- Primary Asymmetric Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column: Add Deposit Form (5 cols on Desktop) -->
+<div class="lg:col-span-5 bg-surface-card rounded-xl shadow-xs p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">add_circle</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">New Deposit Form</h2>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary">Mandatory fields *</span>
+</div>
+<form class="flex flex-col gap-space-md" id="deposit-form" onsubmit="event.preventDefault();">
+<!-- Member Selection with Balance Preview -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-text-primary font-semibold flex justify-between" for="member-select">
+<span>Select Member <span class="text-status-danger">*</span></span>
+<span class="font-label-sm text-label-sm text-text-secondary font-normal" id="selected-member-preview">Select a resident</span>
+</label>
+<div class="relative">
+<select class="w-full h-10 px-3 pr-8 rounded-lg bg-surface-subtle text-text-primary font-body-md text-body-md appearance-none focus:bg-surface-card focus:outline-hidden focus:ring-1 focus:ring-primary transition-all cursor-pointer" id="member-select">
+<option disabled="" selected="" value="">Choose hostel resident...</option>
+<option data-balance="+৳1,250.00" data-room="Room 401" data-status="positive" value="1">Arifatul Islam (Room 401) — Cr: ৳1,250.00</option>
+<option data-balance="-৳420.00" data-room="Room 402" data-status="due" value="2">Shadman Sakib (Room 402) — Due: ৳420.00</option>
+<option data-balance="+৳3,100.00" data-room="Room 402" data-status="positive" value="3">Mahmudul Hasan (Room 402) — Cr: ৳3,100.00</option>
+<option data-balance="-৳1,800.00" data-room="Room 403" data-status="due" value="4">Zubair Ahmed (Room 403) — Due: ৳1,800.00</option>
+<option data-balance="৳0.00" data-room="Room 404" data-status="neutral" value="5">Tanvir Hasan [Mgr] (Room 404) — Bal: ৳0.00</option>
+<option data-balance="-৳250.00" data-room="Room 405" data-status="due" value="6">Fahim Muntashir (Room 405) — Due: ৳250.00</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-text-secondary pointer-events-none text-[20px]">expand_more</span>
+</div>
+<!-- Member Quick Context Pill Bar -->
+<div class="hidden flex items-center justify-between px-space-sm py-1.5 rounded-lg bg-surface-subtle" id="member-context-card">
+<div class="flex items-center gap-space-xs text-text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px]">meeting_room</span>
+<span id="member-room-tag">Room 401</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-text-secondary">Current Balance:</span>
+<span class="px-2 py-0.5 rounded-[0.75rem] font-tabular-data text-body-sm font-semibold bg-surface-emerald-subtle text-secondary" id="member-bal-badge">+৳1,250.00</span>
+</div>
+</div>
+</div>
+<!-- Deposit Amount & Quick Preset Increment Chips -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-text-primary font-semibold" for="deposit-amount">
+            Deposit Amount <span class="text-status-danger">*</span>
+</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 font-headline-sm text-headline-sm text-primary font-bold">৳</span>
+<input class="w-full h-11 pl-9 pr-3 rounded-lg bg-surface-subtle text-text-primary font-tabular-data text-headline-sm font-semibold focus:bg-surface-card focus:outline-hidden focus:ring-1 focus:ring-primary transition-all" id="deposit-amount" min="50" placeholder="0.00" step="50" type="number"/>
+</div>
+<!-- Quick Preset Increment Buttons -->
+<div class="flex items-center gap-1.5 pt-1">
+<button class="flex-1 py-1 rounded-[0.125rem] bg-surface-subtle hover:bg-surface-mint-subtle hover:text-primary font-label-sm text-label-sm text-text-secondary font-medium transition-colors" onclick="setAmount(1000)" type="button">+৳1,000</button>
+<button class="flex-1 py-1 rounded-[0.125rem] bg-surface-subtle hover:bg-surface-mint-subtle hover:text-primary font-label-sm text-label-sm text-text-secondary font-medium transition-colors" onclick="setAmount(2000)" type="button">+৳2,000</button>
+<button class="flex-1 py-1 rounded-[0.125rem] bg-surface-subtle hover:bg-surface-mint-subtle hover:text-primary font-label-sm text-label-sm text-text-secondary font-medium transition-colors" onclick="setAmount(3000)" type="button">+৳3,000</button>
+<button class="flex-1 py-1 rounded-[0.125rem] bg-surface-subtle hover:bg-surface-mint-subtle hover:text-primary font-label-sm text-label-sm text-text-secondary font-medium transition-colors" onclick="setAmount(5000)" type="button">+৳5,000</button>
+</div>
+</div>
+<!-- Date & Payment Method Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<!-- Payment Date -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-text-primary font-semibold" for="payment-date">
+              Payment Date <span class="text-status-danger">*</span>
+</label>
+<div class="relative">
+<input class="w-full h-10 px-3 rounded-lg bg-surface-subtle text-text-primary font-tabular-data text-body-md focus:bg-surface-card focus:outline-hidden focus:ring-1 focus:ring-primary transition-all" id="payment-date" type="date" value="2024-10-24"/>
+</div>
+</div>
+<!-- Payment Method Segment Selection -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-text-primary font-semibold">
+              Payment Channel <span class="text-status-danger">*</span>
+</label>
+<div class="relative">
+<select class="w-full h-10 px-3 pr-8 rounded-lg bg-surface-subtle text-text-primary font-body-md text-body-md appearance-none focus:bg-surface-card focus:outline-hidden focus:ring-1 focus:ring-primary transition-all cursor-pointer" id="payment-channel">
+<option selected="" value="Cash">Cash In-Hand</option>
+<option value="bKash">bKash Personal</option>
+<option value="Nagad">Nagad Personal</option>
+<option value="Bank">Bank Transfer</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-text-secondary pointer-events-none text-[20px]">account_balance</span>
+</div>
+</div>
+</div>
+<!-- Trx ID & Voucher Upload Details -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-text-primary font-semibold flex items-center justify-between" for="trx-id">
+<span>TrxID / Reference Note</span>
+<span class="font-label-sm text-label-sm text-text-secondary font-normal">Optional</span>
+</label>
+<input class="w-full h-10 px-3 rounded-lg bg-surface-subtle text-text-primary font-body-md text-body-md placeholder:text-text-secondary/60 focus:bg-surface-card focus:outline-hidden focus:ring-1 focus:ring-primary transition-all" id="trx-id" placeholder="e.g. BKASH-9K8L2M or Handed in Hall" type="text"/>
+</div>
+<!-- Receipt / Voucher Image Upload Zone -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-text-primary font-semibold flex items-center justify-between">
+<span>Receipt / Voucher Attachment</span>
+<span class="font-label-sm text-label-sm text-text-secondary font-normal">PNG, JPG up to 5MB</span>
+</label>
+<div class="relative group flex flex-col items-center justify-center p-4 rounded-xl bg-surface-subtle hover:bg-surface-mint-subtle/50 transition-colors cursor-pointer text-center">
+<input accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" id="receipt-file" onchange="updateUploadLabel(this)" type="file"/>
+<span class="material-symbols-outlined text-primary text-[28px] mb-1 group-hover:scale-110 transition-transform">cloud_upload</span>
+<p class="font-body-sm text-body-sm text-text-primary font-medium" id="upload-status-text">Click to upload screenshot or slip</p>
+<p class="font-label-sm text-label-sm text-text-secondary">Audit verified digital voucher trail</p>
+</div>
+</div>
+<!-- Form Actions Button Bar -->
+<div class="flex items-center gap-space-sm pt-space-xs">
+<button class="px-space-md h-10 rounded-lg bg-surface-subtle hover:bg-surface-dim text-text-secondary hover:text-text-primary font-label-md text-label-md font-medium transition-colors" onclick="resetDepositForm()" type="button">
+            Clear
+          </button>
+<button class="flex-1 h-10 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-space-xs shadow-xs transition-colors" onclick="submitDeposit()" type="button">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+            Save Deposit Entry
+          </button>
+</div>
+</form>
+</div>
+<!-- Right Column: Recent Deposits Log Table (7 cols on Desktop) -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<!-- Top Overview Metrics Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<div class="bg-surface-card p-space-md rounded-xl shadow-xs flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Deposits Today</span>
+<span class="font-tabular-data text-headline-sm font-bold text-text-primary mt-1">৳ 5,500.00</span>
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 3 transactions
+          </span>
+</div>
+<div class="bg-surface-card p-space-md rounded-xl shadow-xs flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Average Deposit</span>
+<span class="font-tabular-data text-headline-sm font-bold text-text-primary mt-1">৳ 1,604.16</span>
+<span class="font-label-sm text-label-sm text-text-secondary mt-0.5">Across 18 members</span>
+</div>
+<div class="bg-surface-card p-space-md rounded-xl shadow-xs flex flex-col bg-linear-to-br from-surface-card to-surface-mint-subtle">
+<span class="font-label-sm text-label-sm text-primary uppercase font-semibold">Monthly Total</span>
+<span class="font-tabular-data text-headline-sm font-bold text-secondary mt-1">৳ 38,500.00</span>
+<span class="font-label-sm text-label-sm text-text-secondary mt-0.5">24 total records</span>
+</div>
+</div>
+<!-- Main Ledger Table Container -->
+<div class="bg-surface-card rounded-xl shadow-xs overflow-hidden flex flex-col">
+<!-- Table Toolbar & Search Filter -->
+<div class="p-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm bg-surface-card">
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined absolute left-2.5 top-2 text-text-secondary text-[18px]">search</span>
+<input class="w-full h-8 pl-8 pr-3 rounded-[0.125rem] bg-surface-subtle font-body-sm text-body-sm text-text-primary placeholder:text-text-secondary focus:bg-surface-card focus:outline-hidden focus:ring-1 focus:ring-primary transition-all" id="member-search" onkeyup="filterLedgerTable()" placeholder="Filter by member name..." type="text"/>
+</div>
+<div class="flex items-center gap-space-xs w-full sm:w-auto justify-end">
+<!-- Filter Dropdown -->
+<select class="h-8 px-2 rounded-[0.125rem] bg-surface-subtle text-text-secondary font-label-sm text-label-sm focus:outline-hidden focus:ring-1 focus:ring-primary" id="channel-filter" onchange="filterLedgerTable()">
+<option value="ALL">All Methods</option>
+<option value="bKash">bKash</option>
+<option value="Cash">Cash</option>
+<option value="Nagad">Nagad</option>
+<option value="Bank">Bank Transfer</option>
+</select>
+<!-- Export / Quick Print Action -->
+<button class="h-8 px-2.5 rounded-[0.125rem] bg-surface-subtle hover:bg-surface-dim text-text-secondary hover:text-text-primary flex items-center gap-1 font-label-sm text-label-sm transition-colors" title="Export Ledger to CSV" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span class="hidden md:inline">Export</span>
+</button>
+</div>
+</div>
+<!-- Scrollable Table Body with Sticky Headers -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left font-body-md text-body-md" id="deposit-records-table">
+<thead>
+<tr class="bg-surface-subtle text-text-secondary font-label-sm text-label-sm uppercase tracking-wider h-9">
+<th class="px-space-md py-1.5 font-semibold">Date</th>
+<th class="px-space-md py-1.5 font-semibold">Member</th>
+<th class="px-space-md py-1.5 font-semibold">Method &amp; Ref</th>
+<th class="px-space-md py-1.5 font-semibold text-right">Amount</th>
+<th class="px-space-md py-1.5 font-semibold">Logged By</th>
+<th class="px-space-md py-1.5 font-semibold text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0" id="deposit-tbody">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-subtle/70 transition-colors group">
+<td class="px-space-md py-2.5 font-tabular-data text-body-sm whitespace-nowrap text-text-secondary">24 Oct, 11:20</td>
+<td class="px-space-md py-2.5 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-[0.75rem] object-cover" data-alt="Close-up portrait of student resident wearing casual shirt, soft natural campus lighting, sharp focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUzOaot5ph37PvJ0IGPOAIbCvlDuawWAwqnGPn3XAAaOe_o8sibE2jCbWfc6db7I0GsLauqOAN38HEoOJP8MHQAfBBIRu5jewbz4mn1p1fG37NT9EIge_YtCl9Do_azZVjBZShgYhPhAxrqeX4503Y5T2cWswcfokpgXd1dU5kNKnANit0OazH1a8KGmXjvhI8sp7oqealV54BN7ebVOiOtYZC2RJFwFRtG8ZU4_I"/>
+<div class="flex flex-col">
+<span class="font-tabular-data text-body-sm font-semibold text-text-primary member-name">Arifatul Islam</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Room 401</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-2.5 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-text-primary font-medium">
+<span class="w-1.5 h-1.5 rounded-[0.75rem] bg-secondary"></span>
+<span class="method-tag">bKash</span>
+</span>
+<span class="font-label-sm text-label-sm text-text-secondary font-mono">BK98204X</span>
+</div>
+</td>
+<td class="px-space-md py-2.5 text-right whitespace-nowrap font-tabular-data text-body-md font-bold text-secondary">
+                  +৳ 2,000.00
+                </td>
+<td class="px-space-md py-2.5 whitespace-nowrap font-label-sm text-label-sm text-text-secondary">
+                  Tanvir H.
+                </td>
+<td class="px-space-md py-2.5 text-center whitespace-nowrap">
+<div class="flex items-center justify-center gap-1 opacity-90 group-hover:opacity-100">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-mint-subtle transition-colors" onclick="openReceiptModal('Receipt #BK98204X', 'Arifatul Islam', '৳2,000.00', 'bKash')" title="View Receipt Attachment" type="button">
+<span class="material-symbols-outlined text-[17px]">receipt</span>
+</button>
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" title="Edit Entry" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-status-danger hover:bg-error-container/30 transition-colors" onclick="confirmDelete(this)" title="Delete Entry" type="button">
+<span class="material-symbols-outlined text-[17px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-subtle/70 transition-colors group">
+<td class="px-space-md py-2.5 font-tabular-data text-body-sm whitespace-nowrap text-text-secondary">24 Oct, 09:45</td>
+<td class="px-space-md py-2.5 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-[0.75rem] object-cover" data-alt="Portrait photo of young university student wearing glasses with bright daylight lighting in dorm room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVLIjykSnlkqKa7NqydYmYMOkCrziswE9-bt3_SlaXWOX8hsam-wlGP7CATaH1lZgXgHPAyAzdV08Z8DOYuYYZ52sKmVD-uYM-EaLK3iIsGQk4g6fRthQ7t05gyak1gszjF1T_T2d3SHne-uJ3Jz94zRexF7gzJI62A-2tseTnvYpvWzlwKbDhNr-GsdBLFLPJ_FXruS5-SmZGof6XzTR56kUikwDhBVbhkLPlRmw"/>
+<div class="flex flex-col">
+<span class="font-tabular-data text-body-sm font-semibold text-text-primary member-name">Mahmudul Hasan</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Room 402</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-2.5 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-text-primary font-medium">
+<span class="w-1.5 h-1.5 rounded-[0.75rem] bg-status-warning"></span>
+<span class="method-tag">Cash</span>
+</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Handover (Mess Box)</span>
+</div>
+</td>
+<td class="px-space-md py-2.5 text-right whitespace-nowrap font-tabular-data text-body-md font-bold text-secondary">
+                  +৳ 3,000.00
+                </td>
+<td class="px-space-md py-2.5 whitespace-nowrap font-label-sm text-label-sm text-text-secondary">
+                  Tanvir H.
+                </td>
+<td class="px-space-md py-2.5 text-center whitespace-nowrap">
+<div class="flex items-center justify-center gap-1 opacity-90 group-hover:opacity-100">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-mint-subtle transition-colors" onclick="openReceiptModal('Cash Voucher #442', 'Mahmudul Hasan', '৳3,000.00', 'Cash')" title="View Receipt Attachment" type="button">
+<span class="material-symbols-outlined text-[17px]">receipt</span>
+</button>
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" title="Edit Entry" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-status-danger hover:bg-error-container/30 transition-colors" onclick="confirmDelete(this)" title="Delete Entry" type="button">
+<span class="material-symbols-outlined text-[17px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-subtle/70 transition-colors group">
+<td class="px-space-md py-2.5 font-tabular-data text-body-sm whitespace-nowrap text-text-secondary">23 Oct, 18:15</td>
+<td class="px-space-md py-2.5 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-[0.75rem] object-cover" data-alt="Headshot of a male student with short hair smiling in indoor university mess environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUzanzhUNEphh4IGTwtSmY5MqSp27CyUT5t7rcmwlvAIzIwSnZbf2S2HhboK2-pLKsVEXgm2L5WHYdyeSs4R3V7uo7BNcF633GQg-amVLEwXN0JH2GaLi95NeHZgX59STSdhXuTM7_6KYGND3NppFPO53NEE9_Ecm6RpTslvD8a9UXqHy5m3enmCw3OlX8888OydV0wwJDS36O2_D4vxCL4sdRD6Q8r1gYCrimLEI"/>
+<div class="flex flex-col">
+<span class="font-tabular-data text-body-sm font-semibold text-text-primary member-name">Shadman Sakib</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Room 402</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-2.5 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-text-primary font-medium">
+<span class="w-1.5 h-1.5 rounded-[0.75rem] bg-secondary"></span>
+<span class="method-tag">Nagad</span>
+</span>
+<span class="font-label-sm text-label-sm text-text-secondary font-mono">NGD-74811</span>
+</div>
+</td>
+<td class="px-space-md py-2.5 text-right whitespace-nowrap font-tabular-data text-body-md font-bold text-secondary">
+                  +৳ 1,500.00
+                </td>
+<td class="px-space-md py-2.5 whitespace-nowrap font-label-sm text-label-sm text-text-secondary">
+                  Tanvir H.
+                </td>
+<td class="px-space-md py-2.5 text-center whitespace-nowrap">
+<div class="flex items-center justify-center gap-1 opacity-90 group-hover:opacity-100">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-mint-subtle transition-colors" onclick="openReceiptModal('Receipt #NGD-74811', 'Shadman Sakib', '৳1,500.00', 'Nagad')" title="View Receipt Attachment" type="button">
+<span class="material-symbols-outlined text-[17px]">receipt</span>
+</button>
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" title="Edit Entry" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-status-danger hover:bg-error-container/30 transition-colors" onclick="confirmDelete(this)" title="Delete Entry" type="button">
+<span class="material-symbols-outlined text-[17px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-subtle/70 transition-colors group">
+<td class="px-space-md py-2.5 font-tabular-data text-body-sm whitespace-nowrap text-text-secondary">22 Oct, 14:02</td>
+<td class="px-space-md py-2.5 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-[0.75rem] object-cover" data-alt="Student with stylish haircut in a bright library context, professional studio look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC56XiJRXfzl64NcTxoWWo9SZwv9QMULbVIQTZYIXiJX0JEvYje2cXBFRsYx--hu5vMOBuzOwY1AIJdLDvZve-gbyVl6hCVzZuLkZQZKUuRFxMpHjWr1OFnhQJfZQKxCSczOlifqchts4Xuln7V_6lkSx5u0RRPWdLH8APNyvD3oDPzZCl59BNoX1scyBVEVI7lPt9q3GxaOS6U2jM53rX6SKqi6vEBt7xqM64VXAA"/>
+<div class="flex flex-col">
+<span class="font-tabular-data text-body-sm font-semibold text-text-primary member-name">Zubair Ahmed</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Room 403</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-2.5 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-text-primary font-medium">
+<span class="w-1.5 h-1.5 rounded-[0.75rem] bg-primary"></span>
+<span class="method-tag">Bank</span>
+</span>
+<span class="font-label-sm text-label-sm text-text-secondary font-mono">EBL-TRX-091</span>
+</div>
+</td>
+<td class="px-space-md py-2.5 text-right whitespace-nowrap font-tabular-data text-body-md font-bold text-secondary">
+                  +৳ 5,000.00
+                </td>
+<td class="px-space-md py-2.5 whitespace-nowrap font-label-sm text-label-sm text-text-secondary">
+                  Tanvir H.
+                </td>
+<td class="px-space-md py-2.5 text-center whitespace-nowrap">
+<div class="flex items-center justify-center gap-1 opacity-90 group-hover:opacity-100">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-mint-subtle transition-colors" onclick="openReceiptModal('Bank Voucher #EBL-091', 'Zubair Ahmed', '৳5,000.00', 'Bank')" title="View Receipt Attachment" type="button">
+<span class="material-symbols-outlined text-[17px]">receipt</span>
+</button>
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" title="Edit Entry" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-status-danger hover:bg-error-container/30 transition-colors" onclick="confirmDelete(this)" title="Delete Entry" type="button">
+<span class="material-symbols-outlined text-[17px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-subtle/70 transition-colors group">
+<td class="px-space-md py-2.5 font-tabular-data text-body-sm whitespace-nowrap text-text-secondary">21 Oct, 20:30</td>
+<td class="px-space-md py-2.5 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-[0.75rem] object-cover" data-alt="Young male student wearing a hoodie in dormitory room corridor, warm ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATPwdCAmXWnc4N_Bk0Y4I581KlDos90tGfit48gpGlpOH64XMOcNN766I0zNFal1qhRiwUA5yJevWZqJelYYINCkI4NGGABJK2LF338zvhQaqJ-xcnP_EOqmU1kv4go7kWHxN3MsOS741wZDEecfnzdSIjQLhrwlp_XoQhLwAVPK6Z01_flVNB3Mix_WoCVho42WAXkdS80Wa4XieczHHVt_-Xd3WXaATwEU-RDuU"/>
+<div class="flex flex-col">
+<span class="font-tabular-data text-body-sm font-semibold text-text-primary member-name">Fahim Muntashir</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Room 405</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-2.5 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-text-primary font-medium">
+<span class="w-1.5 h-1.5 rounded-[0.75rem] bg-secondary"></span>
+<span class="method-tag">bKash</span>
+</span>
+<span class="font-label-sm text-label-sm text-text-secondary font-mono">BK33109Z</span>
+</div>
+</td>
+<td class="px-space-md py-2.5 text-right whitespace-nowrap font-tabular-data text-body-md font-bold text-secondary">
+                  +৳ 1,000.00
+                </td>
+<td class="px-space-md py-2.5 whitespace-nowrap font-label-sm text-label-sm text-text-secondary">
+                  Tanvir H.
+                </td>
+<td class="px-space-md py-2.5 text-center whitespace-nowrap">
+<div class="flex items-center justify-center gap-1 opacity-90 group-hover:opacity-100">
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-primary hover:bg-surface-mint-subtle transition-colors" onclick="openReceiptModal('Receipt #BK33109Z', 'Fahim Muntashir', '৳1,000.00', 'bKash')" title="View Receipt Attachment" type="button">
+<span class="material-symbols-outlined text-[17px]">receipt</span>
+</button>
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-text-primary hover:bg-surface-subtle transition-colors" title="Edit Entry" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="p-1 rounded-[0.125rem] text-text-secondary hover:text-status-danger hover:bg-error-container/30 transition-colors" onclick="confirmDelete(this)" title="Delete Entry" type="button">
+<span class="material-symbols-outlined text-[17px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Ledger Footer Summary & Pagination -->
+<div class="p-space-md bg-surface-subtle flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-text-secondary">
+<span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+<span>Total Deposits This Month: <strong class="text-text-primary font-bold">৳38,500.00</strong> (24 entries recorded)</span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm">
+<button class="px-2 py-1 rounded-[0.125rem] bg-surface-card text-text-secondary hover:text-text-primary transition-colors disabled:opacity-50" disabled="">Previous</button>
+<span class="px-2 py-1 rounded-[0.125rem] bg-primary text-on-primary font-bold">1</span>
+<button class="px-2 py-1 rounded-[0.125rem] bg-surface-card text-text-secondary hover:text-text-primary transition-colors">2</button>
+<button class="px-2 py-1 rounded-[0.125rem] bg-surface-card text-text-secondary hover:text-text-primary transition-colors">3</button>
+<button class="px-2 py-1 rounded-[0.125rem] bg-surface-card text-text-secondary hover:text-text-primary transition-colors">Next</button>
+</div>
+</div>
+</div>
+<!-- Quick Ledger Policy Notice -->
+<div class="p-space-md rounded-xl bg-surface-mint-subtle flex items-start gap-space-sm text-text-secondary">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">info</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary font-semibold">Immediate Balance Impact</span>
+<p class="font-body-sm text-body-sm mt-0.5 leading-relaxed">
+            Deposits are credited in real-time to the member's cycle ledger. Meal cost deductions automatically balance against this deposit pool at each weekly grocery reconcilation.
+          </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Receipt Preview Modal / Overlay -->
+<div class="fixed inset-0 bg-on-surface/40 z-50 hidden flex items-center justify-center p-4" id="receipt-modal">
+<div class="bg-surface-card rounded-xl max-w-md w-full p-space-lg shadow-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">receipt_long</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary" id="modal-title">Receipt Voucher</h3>
+</div>
+<button class="p-1 rounded-lg text-text-secondary hover:bg-surface-subtle transition-colors" onclick="closeReceiptModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-space-md rounded-lg bg-surface-subtle flex flex-col gap-2">
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-text-secondary">Resident Member:</span>
+<span class="font-semibold text-text-primary" id="modal-member">Arifatul Islam</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-text-secondary">Verified Amount:</span>
+<span class="font-bold text-secondary font-tabular-data" id="modal-amount">৳2,000.00</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-text-secondary">Payment Method:</span>
+<span class="font-medium text-text-primary" id="modal-method">bKash</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-text-secondary">Hostel Manager Stamp:</span>
+<span class="text-primary font-semibold">Tanvir Hasan [Verified]</span>
+</div>
+</div>
+<!-- Voucher Graphic Placeholder -->
+<div class="relative w-full h-48 rounded-lg overflow-hidden bg-surface-subtle flex flex-col items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A clean photographed paper invoice slip with university hostel seal stamp and green approved stamp on desk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAikNE_SPwavf9XIMLe5VWWEAWecwO9qmIapyY1w2uBN50ZCrCzuw1ucIZ8KfNTlxgogE1tu-6aaTPVAlUeJN4QZrfm20dYuTwEFuXS2ElzJix380hVdDJRSx-EVR2I4TgqMt3kvSe2YvA1fNi_uMVPnQ8lx4UtR1mkc3SRAbXaj9Ia29Af5gmhQaO5ZeE2sCwO5wxZkD7_lH54h2MrtIlFX594nxxhtcYYpwRdScw"/>
+<div class="absolute bottom-2 right-2 bg-on-surface/75 text-on-primary px-2 py-0.5 rounded-[0.125rem] text-[11px] font-mono">Digital Signature Valid</div>
+</div>
+<div class="flex justify-end gap-2 pt-space-xs">
+<button class="px-space-md h-9 rounded-lg bg-surface-subtle text-text-primary font-label-md text-label-md font-medium hover:bg-surface-dim transition-colors" onclick="closeReceiptModal()" type="button">Close</button>
+<button class="px-space-md h-9 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-container transition-colors flex items-center gap-1" onclick="window.print()" type="button">
+<span class="material-symbols-outlined text-[16px]">print</span>
+          Print Slip
+        </button>
+</div>
+</div>
+</div>
+<!-- Notification Toast Container -->
+<div class="fixed bottom-6 right-6 hidden z-50 bg-text-primary text-on-primary px-4 py-3 rounded-lg shadow-xl flex items-center gap-3 transition-transform" id="toast-notification">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">check_circle</span>
+<span class="font-body-md text-body-md" id="toast-message">Deposit logged successfully into ledger.</span>
+</div>
+</div>
+</main>
